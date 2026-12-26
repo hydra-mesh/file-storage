@@ -5,15 +5,21 @@ export async function directory(name: string) {
   const dir = await (
     await navigator.storage.getDirectory()
   ).getDirectoryHandle(name, { create: true });
-  const probe = "probe-" + crypto.randomUUID();
-  try {
-    await stage(dir, probe, new Uint8Array([37]), 1);
-    const file = await (await dir.getFileHandle(probe)).getFile();
-    if (new Uint8Array(await file.arrayBuffer())[0] !== 37)
-      throw new StorageError("UNSUPPORTED", "OPFS probe failed");
-  } finally {
-    await dir.removeEntry(probe).catch(() => {});
-  }
+  await navigator.locks.request(name + ":probe", async () => {
+    try {
+      const probe = await dir.getDirectoryHandle("probe", { create: true });
+      await stage(probe, "test", new Uint8Array([37]), 1);
+      const file = await (await probe.getFileHandle("test")).getFile();
+      if (new Uint8Array(await file.arrayBuffer())[0] !== 37)
+        throw new StorageError("UNSUPPORTED", "OPFS probe failed");
+    } catch (e) {
+      // A full origin must still let the caller read and remove its files.
+      if (!(e instanceof DOMException && e.name === "QuotaExceededError"))
+        throw e;
+    } finally {
+      await dir.removeEntry("probe", { recursive: true }).catch(() => {});
+    }
+  });
   return dir;
 }
 

@@ -35,7 +35,9 @@
   },
   "types": "./lib/index.d.ts",
   "files": [
-    "lib",
+    "lib/index.js",
+    "lib/index.d.ts",
+    "lib/contract.d.ts",
     "THIRD_PARTY.md",
     "src/library/README.md"
   ],

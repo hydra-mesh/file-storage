@@ -80,7 +80,7 @@ class Local {
     if (!/^[a-f0-9-]{36}$/.test(id))
       throw new StorageError("CORRUPT", "Bad journal entry");
     try {
-      await this.dir.removeEntry(id);
+      await this.dir.removeEntry(id, { recursive: true });
     } catch (e) {
       if (!(e instanceof DOMException && e.name === "NotFoundError")) throw e;
     }
@@ -127,7 +127,9 @@ class Local {
         } else {
           try {
             const file = await (
-              await this.dir.getFileHandle(entry.version)
+              await (
+                await this.dir.getDirectoryHandle(entry.version)
+              ).getFileHandle("data")
             ).getFile();
             blob = file.slice(0, file.size, entry.type);
           } catch (e) {
@@ -248,7 +250,10 @@ class Local {
           if (backend === "opfs") {
             const tx = this.db.transaction("pending", "readwrite", strict);
             await Promise.all([tx.done, tx.store.add(key, version)]);
-            length = await stage(this.dir, version, source, size, signal);
+            const folder = await this.dir.getDirectoryHandle(version, {
+              create: true,
+            });
+            length = await stage(folder, "data", source, size, signal);
           } else {
             if (source instanceof ReadableStream)
               throw new StorageError("INVALID", "Unexpected stream");

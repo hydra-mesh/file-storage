@@ -9,12 +9,13 @@ import {
   type Asset,
 } from "./contract.js";
 function validate(asset: Asset) {
+  check(asset && typeof asset === "object", "asset");
   keyOf(asset.id);
   keyOf(asset.version);
   check(Array.isArray(asset.parts) && asset.parts.length, "parts");
   const keys = new Set<string>();
   for (const part of asset.parts) {
-    check(!keys.has(keyOf(part.key)) && isBytes(part.bytes), "part");
+    check(part && !keys.has(keyOf(part.key)) && isBytes(part.bytes), "part");
     keys.add(part.key);
     if (part.digest !== undefined) keyOf(part.digest);
   }
@@ -101,6 +102,15 @@ export class Registry {
       throw new StorageError("PROVIDER", "Cannot open provider part", e);
     }
   }
+  private async change(task: () => Promise<void>, signal?: AbortSignal) {
+    try {
+      await task();
+    } catch (e) {
+      active(signal);
+      if (e instanceof StorageError) throw e;
+      throw new StorageError("PROVIDER", "Provider update failed", e);
+    }
+  }
   async transfer(
     id: string,
     asset: Asset,
@@ -112,12 +122,15 @@ export class Registry {
       throw new StorageError("UNSUPPORTED", "Provider has no import");
     validate(asset);
     check(typeof open === "function", "open");
-    await p.import(asset, open, signal);
+    await this.change(() => p.import!(asset, open, signal), signal);
   }
   async remove(id: string, key: string, version: string, signal?: AbortSignal) {
     const p = this.source(id);
     if (!p.remove)
       throw new StorageError("UNSUPPORTED", "Provider has no remove");
-    await p.remove(keyOf(key), keyOf(version), signal);
+    await this.change(
+      () => p.remove!(keyOf(key), keyOf(version), signal),
+      signal,
+    );
   }
 }
