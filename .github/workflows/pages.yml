@@ -21,8 +21,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - run: node scripts/check-results.mjs
+      - run: node scripts/analyse.mjs && git diff --exit-code results/TABLES.md
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run e2e
+      - run: node scripts/fuzz.mjs chromium 1729 12 results/ci.local
+      - run: node scripts/offline.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
