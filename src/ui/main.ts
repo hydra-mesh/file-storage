@@ -237,7 +237,7 @@ function choose(i: number) {
 function refresh() {
   $("empty").hidden = !!reports.length;
   field("save").disabled = !reports.length;
-  render(reports);
+  render(reports, download);
 }
 function busy(value: boolean) {
   for (const el of document.querySelectorAll<HTMLButtonElement>(
@@ -375,17 +375,18 @@ $("clean").onclick = async () => {
   start.disabled = false;
   field("clean").disabled = false;
 };
-$("save").onclick = () => {
+$("save").onclick = () => download(reports[0]);
+function download(report: Report) {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(
-    new Blob([JSON.stringify(reports[0], null, 2)], {
+    new Blob([JSON.stringify(report, null, 2)], {
       type: "application/json",
     }),
   );
   link.download = "hydra-" + Date.now() + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-};
+}
 $("import").onclick = () => field("file").click();
 field("file").onchange = async () => {
   const file = field("file").files?.[0];
@@ -403,6 +404,10 @@ field("file").onchange = async () => {
 };
 $("info").onclick = () => document.querySelector("dialog")!.showModal();
 async function init() {
+  for (const field of document.querySelectorAll<HTMLInputElement>(
+    "input[type=number]",
+  ))
+    field.required = true;
   start.disabled = true;
   redraw();
   supported = await capabilities();

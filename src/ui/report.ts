@@ -1,3 +1,4 @@
+import { validate } from "../core/plan";
 import type { Config, Status, Row } from "../core";
 import type { RecoveryResult } from "../recovery";
 export interface Report {
@@ -28,12 +29,14 @@ const statuses = [
 export function parse(text: string): Report {
   const x = JSON.parse(text);
   const str = (s: unknown) => typeof s === "string" && s.length < 4096;
+  if (x?.config !== null) validate(x?.config);
   const valid =
     x &&
     x.version === 1 &&
     str(x.title) &&
     str(x.device) &&
     str(x.date) &&
+    (x.error === undefined || str(x.error)) &&
     statuses.includes(x.status) &&
     Number.isFinite(x.elapsedMs) &&
     Array.isArray(x.rows) &&
@@ -43,11 +46,15 @@ export function parse(text: string): Report {
         r &&
         typeof r === "object" &&
         statuses.includes(r.status) &&
-        (!r.error || str(r.error)) &&
+        (r.error === undefined || str(r.error)) &&
         ("case" in r
-          ? str(r.case) && Number.isFinite(r.ms)
+          ? !("operation" in r) &&
+            !("mbps" in r) &&
+            str(r.case) &&
+            Number.isFinite(r.ms)
           : str(r.operation) &&
             str(r.backend) &&
+            Array.isArray(r.samples) &&
             [r.medianMs, r.p95Ms, r.mbps].every(Number.isFinite)),
     );
   if (!valid) throw Error("Geen geldig Hydra-rapport (versie 1).");
@@ -56,7 +63,7 @@ export function parse(text: string): Report {
 const fmt = (n: number) =>
   n.toLocaleString("nl-NL", { maximumFractionDigits: 3 });
 /** Render data as plain text with bars scaled to the largest throughput in the comparison. */
-export function render(reports: Report[]) {
+export function render(reports: Report[], download: (report: Report) => void) {
   const area = document.querySelector("#reports")!;
   area.replaceChildren();
   const peak = Math.max(
@@ -123,7 +130,10 @@ export function render(reports: Report[]) {
         cell.append(bar);
       }
     }
-    el.append(intro, detail, table);
+    const save = document.createElement("button");
+    save.textContent = "Dit rapport downloaden";
+    save.onclick = () => download(report);
+    el.append(intro, detail, table, save);
     area.append(el);
   }
 }
