@@ -1,3 +1,4 @@
+import { clearProbe } from "./probe";
 import { cleanupStore, exclusive } from "./store";
 import { validate } from "./plan";
 import {
@@ -75,6 +76,11 @@ export async function cleanup(): Promise<void> {
       } catch (error) {
         errors.push(backend + ": " + String(error));
       }
+    try {
+      await clearProbe();
+    } catch (e) {
+      errors.push("probe: " + String(e));
+    }
     if (errors.length) throw new Error(errors.join(", "));
   });
 }
