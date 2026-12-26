@@ -57,11 +57,14 @@ async function invoke(
   } finally {
     if (cancel) signal?.removeEventListener("abort", cancel);
     clearTimeout(timeout);
+    worker.onmessage = null;
+    worker.onerror = null;
+    worker.onmessageerror = null;
     worker.terminate();
   }
 }
 
-/** Probe feature presence in a dedicated worker. A successful write is a stronger test. */
+/** Probe feature presence and exercise both OPFS byte paths in a dedicated worker. */
 export async function capabilities(): Promise<Record<Backend, boolean>> {
   return (await invoke({ kind: "detect" })) as Record<Backend, boolean>;
 }

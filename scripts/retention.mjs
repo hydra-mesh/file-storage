@@ -129,5 +129,8 @@ try {
   }
 } finally {
   await server.close();
-  writeFileSync("results/retention.json", JSON.stringify(report, null, 2));
+  writeFileSync(
+    process.argv[3] || "results/retention.json",
+    JSON.stringify(report, null, 2),
+  );
 }
