@@ -34,8 +34,20 @@ try {
   for (const gib of [1, 2, 4, 8, 16]) {
     const fs = statfsSync(tmpdir());
     const free = fs.bavail * fs.bsize;
-    if (free < 2 * (gib * 2 ** 30 + 2 ** 20) && gib <= 4)
-      throw Error("Not enough free disk");
+    if (free < 2 * (gib * 2 ** 30 + 2 ** 20)) {
+      appendFileSync(
+        process.argv[2] || "results/boundary.jsonl",
+        JSON.stringify({
+          gib,
+          size: gib * 2 ** 30 + 4097,
+          status: "BLOCKED",
+          free,
+          reason: "physical disk reserve",
+          revision: execSync("git rev-parse HEAD").toString().trim(),
+        }) + "\n",
+      );
+      continue;
+    }
     const start = await snapshot();
     let peak = start.rss,
       n = 0,

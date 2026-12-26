@@ -94,6 +94,10 @@ test("keyboard, integrity, local report, import, isolation and cleanup", async (
   await expect(page.locator("#status")).toContainText(/Error/);
   await page.locator("#file").setInputFiles(file);
   await expect(page.locator("article")).toHaveCount(2);
+  await page.getByLabel("Maatstaf in grafiek").selectOption("p95Ms");
+  await expect(page.locator(".series")).toHaveCount(2 * selected);
+  await page.getByLabel("Proef in grafiek").selectOption("read");
+  await expect(page.locator(".series")).toHaveCount(2 * selected);
   await page.locator("#clean").click();
   await expect(page.locator("#status")).toContainText("gewist");
   expect(

@@ -176,6 +176,11 @@ try {
       let index = 0;
       for (const settings of cases()) {
         const id = engine + "-" + suite + "-" + index++;
+        if (
+          process.env.CASE_IDS &&
+          !process.env.CASE_IDS.split(",").includes(id)
+        )
+          continue;
         if (previous.some((x) => x.id === id)) continue;
         const list = settings.backends || all;
         const config = {

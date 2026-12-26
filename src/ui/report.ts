@@ -1,3 +1,4 @@
+import { chart } from "./chart";
 import { validate } from "../core/plan";
 import type { Config, Status, Row } from "../core";
 import type { RecoveryResult } from "../recovery";
@@ -55,7 +56,15 @@ export function parse(text: string): Report {
           : str(r.operation) &&
             str(r.backend) &&
             Array.isArray(r.samples) &&
-            [r.medianMs, r.p95Ms, r.mbps].every(Number.isFinite)),
+            r.samples.length <= 1000 &&
+            r.samples.every(
+              (s) =>
+                s &&
+                typeof s === "object" &&
+                Number.isFinite(s.ms) &&
+                Object.values(s).every(Number.isFinite),
+            ) &&
+            [r.medianMs, r.p95Ms, r.p99Ms, r.mbps].every(Number.isFinite)),
     );
   if (!valid) throw Error("Geen geldig Hydra-rapport (versie 1).");
   return x;
@@ -64,18 +73,21 @@ const fmt = (n: number) =>
   n.toLocaleString("nl-NL", { maximumFractionDigits: 3 });
 /** Render data as plain text with bars scaled to the largest throughput in the comparison. */
 export function render(reports: Report[], download: (report: Report) => void) {
-  const area = document.querySelector("#reports")!;
+  const area = document.querySelector<HTMLElement>("#reports")!;
   area.replaceChildren();
+  if (!document.querySelector("progress:not([hidden])")) chart(reports, area);
   const peak = Math.max(
     1,
     ...reports.flatMap((r) => r.rows.map((x) => ("mbps" in x ? x.mbps : 0))),
   );
-  for (const report of reports) {
+  for (const [index, report] of reports.entries()) {
     const el = document.createElement("article");
     const intro = document.createElement("h3");
-    intro.textContent = [report.title, report.device, report.status].join(
-      " · ",
-    );
+    intro.textContent = [
+      "#" + (index + 1) + " " + report.title,
+      report.device,
+      report.status,
+    ].join(" · ");
     const detail = document.createElement("p");
     const c = report.config;
     detail.textContent = [
@@ -100,6 +112,7 @@ export function render(reports: Report[], download: (report: Report) => void) {
       "Status",
       "Mediaan (ms)",
       "p95 (ms)",
+      "p99 (ms)",
       "MB/s",
     ]) {
       const th = document.createElement("th");
@@ -121,6 +134,8 @@ export function render(reports: Report[], download: (report: Report) => void) {
         : fmt(row.ms);
       tr.insertCell().textContent =
         normal && row.samples?.length ? fmt(row.p95Ms) : "–";
+      tr.insertCell().textContent =
+        normal && row.samples.length ? fmt(row.p99Ms) : "–";
       const cell = tr.insertCell();
       cell.textContent = normal && row.mbps ? fmt(row.mbps) : "–";
       if (normal && row.mbps > 0) {
