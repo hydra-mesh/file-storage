@@ -1,3 +1,5 @@
+> Dit voorstel is opgevolgd door het [opslagbesluit](../DECISIONS.md). Een expliciete vervanging creëert een nieuwe versie met een eigen plaatsingskeuze.
+
 # Welke module beheert het bestand?
 
 **Voorstel voor bespreking.** Bij initialisatie geeft de app twee optionele bronnen mee, één uit Distributed LLM en één uit Transcription. File Storage beheert zelf de eigen OPFS-map en de eigen IndexedDB. De app vereist bruikbare OPFS. De concrete modelbibliotheken blijven achter de interface van hun eigen repository.

@@ -9,20 +9,24 @@
     "check": "tsc --noEmit",
     "e2e": "playwright test",
     "build:lib": "vite build --config vite.library.mjs && tsc -p tsconfig.library.json",
-    "prepack": "npm run build:lib"
+    "prepack": "npm run build:lib",
+    "lint": "prettier --check src/library/*.ts scripts/*-library.mjs vite.library.mjs tsconfig.library.json",
+    "test:consumer": "node scripts/consumer-library.mjs",
+    "test:faults": "node scripts/fault-library.mjs",
+    "test:load": "node scripts/load-library.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@hydra-mesh/brand": "https://codeload.github.com/hydra-mesh/brand/tar.gz/b229e93b1b0d4abc189ca8d7bb0b669104193e28",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "fast-check": "^5.0.1",
+    "idb": "^8.0.4",
+    "lucide": "^1.96.0",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2",
-    "@hydra-mesh/brand": "https://codeload.github.com/hydra-mesh/brand/tar.gz/b229e93b1b0d4abc189ca8d7bb0b669104193e28",
-    "idb": "^8.0.4",
-    "lucide": "^1.96.0"
+    "vitest": "^5.1.2"
   },
   "version": "0.1.0",
   "description": "Versioned browser file storage with IndexedDB, OPFS and external providers",

@@ -1,8 +1,41 @@
 # Hydra Mesh · File Storage
 
-Onderzoek naar lokale bestandsopslag in de browser. **Fase 1**, met werkende experimenten. Geen productie-API.
+Eén browser-API voor lokale bestanden en bestanden uit aangemelde modelbibliotheken. De library vereist HTTPS of localhost, werkende OPFS, IndexedDB en Web Locks. **0.1.0 is een interne kandidaat** voor integratie. Het pakket is niet op npm gepubliceerd.
 
-[Start de benchmark](https://hydra-mesh.github.io/file-storage/) · [Lees het advies](REPORT.md) · [Vergelijk de cijfers](results/TABLES.md)
+[API en garanties](src/library/README.md) · [Testverslag](tests/library.md) · [Opslagbesluit](DECISIONS.md) · [Publieke benchmark](https://hydra-mesh.github.io/file-storage/)
+
+## Installeren en gebruiken
+
+Bouw met Node 24 vanuit een checkout. De tarball bevat één ESM-bundel met idb, TypeScript-declaraties en documentatie. Voer de laatste opdracht uit vanuit het consumerproject met het juiste pad.
+
+```sh
+npm ci
+npm pack
+npm install /pad/naar/hydra-mesh-file-storage-0.1.0.tgz
+```
+
+Gebruik in een browsermodule met een bundler of importmap.
+
+```ts
+import { createFileStorage } from "@hydra-mesh/file-storage";
+
+const storage = await createFileStorage({ namespace: "demo" });
+try {
+  const entry = await storage.save("kaart", new Blob(["Maanvallei"]));
+  const file = await storage.get(entry);
+  console.log(await file.text());
+} finally {
+  await storage.close();
+}
+```
+
+Dezelfde sleutel opnieuw opslaan vervangt de versie. Gebruik `expectedVersion: null` voor uitsluitend aanmaken. Voor onmisbare gegevens blijft een onafhankelijke kopie nodig. De browser of gebruiker kan de volledige lokale opslag wissen.
+
+## Onderzoek en benchmark
+
+De publieke site draait de experimentele fase 1-adapters in een eigen opslagruimte. De hieronder beschreven snelheden zijn onderzoeksresultaten. De [libraryproeven](tests/library.md) draaien op de afzonderlijke pakketbuild.
+
+[Oorspronkelijk onderzoek](REPORT.md) · [Historische meettabellen](results/TABLES.md)
 
 ## Zelf testen
 

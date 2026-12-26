@@ -1,3 +1,5 @@
+> Historisch ontwerp uit fase 1. Zie [het huidige contract](src/library/README.md) voor de geïmplementeerde API.
+
 # Voorstel voor een klein publiek contract
 
 **Beslispunt voor de eigenaar.** Dit bestand beschrijft een mogelijk productiecontract. Er bestaat nog geen productie-export of npm-pakket. De uitvoerbare [JS- en TS-voorbeelden](examples/) gebruiken de experimentele interface. De [adaptertypen](src/core/types.ts) en de [herstelproef](src/recovery/) zijn afzonderlijk getest.
