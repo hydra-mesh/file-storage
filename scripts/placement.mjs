@@ -3,7 +3,9 @@ import { chromium, firefox, webkit } from "playwright";
 import { execSync } from "node:child_process";
 import { cpus, platform, release } from "node:os";
 import { appendFileSync } from "node:fs";
-const mode = process.argv[4] === "publish" ? "publish" : "placement";
+const mode = ["publish", "threshold"].includes(process.argv[4])
+  ? process.argv[4]
+  : "placement";
 const server = await createServer({
   server: { port: 5198, strictPort: true, hmr: false, watch: null },
 });
