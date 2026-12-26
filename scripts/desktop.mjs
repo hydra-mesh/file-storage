@@ -4,10 +4,12 @@ import { spawn } from "node:child_process";
 import { preview } from "vite";
 import { setTimeout as delay } from "node:timers/promises";
 import { platform, release } from "node:os";
-import { writeFileSync } from "node:fs";
+import { copyFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const port = 4161,
   base = "http://localhost:" + port + "/file-storage/";
+copyFileSync("lib/index.js", "dist/lib.js");
+copyFileSync("scripts/vendor-check.mjs", "dist/check.js");
 const server = await preview({ preview: { port, strictPort: true } });
 const results = [];
 for (const channel of platform() === "darwin"
@@ -128,6 +130,11 @@ for (const channel of platform() === "darwin"
       row.rawStatus = String(row.subview.raw) === "2,3" ? "PASS" : "FAIL";
       assert.deepEqual(row.subview.compact, [2, 3]);
     }
+    row.library = await evaluate(async () => {
+      const { createFileStorage } = await import("/file-storage/lib.js");
+      const { check } = await import("/file-storage/check.js");
+      return check(createFileStorage);
+    });
     row.status = "PASS";
   } catch (e) {
     row.error = String(e).slice(0, 400);
