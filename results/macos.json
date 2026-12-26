@@ -1,0 +1,232 @@
+[
+  {
+    "channel": "chrome",
+    "platform": "darwin",
+    "release": "24.6.0",
+    "revision": "9bfad31e2b42a5899e57e45fd297cf99cc3902ac",
+    "status": "PASS",
+    "version": "159.0.8154.59",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "selected": [
+      "use-opfs",
+      "use-sync",
+      "use-indexeddb",
+      "use-idb",
+      "use-cache",
+      "use-memory"
+    ],
+    "rows": [
+      [
+        "opfs · write",
+        "PASS",
+        "3,7",
+        "27,1",
+        "27,1",
+        "17,712"
+      ],
+      [
+        "opfs · read",
+        "PASS",
+        "1,7",
+        "1,8",
+        "1,8",
+        "38,551"
+      ],
+      [
+        "sync · write",
+        "PASS",
+        "3,3",
+        "6,7",
+        "6,7",
+        "19,859"
+      ],
+      [
+        "sync · read",
+        "PASS",
+        "2,3",
+        "2,6",
+        "2,6",
+        "28,494"
+      ],
+      [
+        "indexeddb · write",
+        "PASS",
+        "4,1",
+        "4,8",
+        "4,8",
+        "15,984"
+      ],
+      [
+        "indexeddb · read",
+        "PASS",
+        "0,5",
+        "0,8",
+        "0,8",
+        "131,072"
+      ],
+      [
+        "idb · write",
+        "PASS",
+        "3,2",
+        "3,8",
+        "3,8",
+        "20,48"
+      ],
+      [
+        "idb · read",
+        "PASS",
+        "0,6",
+        "0,7",
+        "0,7",
+        "109,227"
+      ],
+      [
+        "cache · write",
+        "PASS",
+        "2,8",
+        "3,3",
+        "3,3",
+        "23,406"
+      ],
+      [
+        "cache · read",
+        "PASS",
+        "1",
+        "1,2",
+        "1,2",
+        "65,536"
+      ],
+      [
+        "memory · write",
+        "PASS",
+        "0,1",
+        "0,2",
+        "0,2",
+        "327,68"
+      ],
+      [
+        "memory · read",
+        "PASS",
+        "0",
+        "0",
+        "0",
+        "–"
+      ]
+    ]
+  },
+  {
+    "channel": "safari",
+    "platform": "darwin",
+    "release": "24.6.0",
+    "revision": "9bfad31e2b42a5899e57e45fd297cf99cc3902ac",
+    "status": "PASS",
+    "version": "27.2",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "selected": [
+      "use-opfs",
+      "use-sync",
+      "use-indexeddb",
+      "use-idb",
+      "use-cache",
+      "use-memory"
+    ],
+    "rows": [
+      [
+        "opfs · write",
+        "PASS",
+        "3",
+        "3",
+        "3",
+        "21,845"
+      ],
+      [
+        "opfs · read",
+        "PASS",
+        "2",
+        "7",
+        "7",
+        "32,768"
+      ],
+      [
+        "sync · write",
+        "PASS",
+        "2",
+        "6",
+        "6",
+        "32,768"
+      ],
+      [
+        "sync · read",
+        "PASS",
+        "1",
+        "1",
+        "1",
+        "65,536"
+      ],
+      [
+        "indexeddb · write",
+        "PASS",
+        "3",
+        "4",
+        "4",
+        "21,845"
+      ],
+      [
+        "indexeddb · read",
+        "PASS",
+        "2",
+        "4",
+        "4",
+        "32,768"
+      ],
+      [
+        "idb · write",
+        "PASS",
+        "2",
+        "3",
+        "3",
+        "32,768"
+      ],
+      [
+        "idb · read",
+        "PASS",
+        "5",
+        "5",
+        "5",
+        "13,107"
+      ],
+      [
+        "cache · write",
+        "PASS",
+        "3",
+        "4",
+        "4",
+        "21,845"
+      ],
+      [
+        "cache · read",
+        "PASS",
+        "2",
+        "2",
+        "2",
+        "32,768"
+      ],
+      [
+        "memory · write",
+        "PASS",
+        "0",
+        "2",
+        "2",
+        "–"
+      ],
+      [
+        "memory · read",
+        "PASS",
+        "0",
+        "0",
+        "0",
+        "–"
+      ]
+    ]
+  }
+]

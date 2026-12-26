@@ -32,3 +32,17 @@ rssBase en rssPeak zijn op Linux sommen van VmRSS voor de door CDP gerapporteerd
 ## Verbinding en eerste fout
 
 De [eerste run](../results/peer-initial.json) liep na 30 s vast bij het wachten op de verbinding. Er waren nog geen bestandsbytes verzonden. Een gerichte diagnose wees op `ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS` bij openen van de lokale WebSocket. De test gebruikte een door Playwright nagebootst HTTP-antwoord. Aanpassingen aan alleen de ICE-kandidaten losten de fout niet op. De runner serveert nu de pagina en de twee JS-modules vanaf een echte loopback-HTTP-server op een vrije poort. De gewone browserinstellingen blijven intact. De WebSocket-relay is eveneens alleen op loopback bereikbaar. [De nieuwe meting](../results/peer.json) vermeldt de hashes van de gebundelde code en de gestarte Chromium-versie.
+
+## Gemeten overdracht op Linux
+
+**PASS** op revisie `02bb3f6`. Chromium 161.0.8219.4 op de gedeelde AMD EPYC-VM voltooide 14 controles, inclusief één opwarming en twee verwachte onderbrekingen. Alle negen volledige overdrachten na opwarming van 4 194 957 bytes hadden 17 schrijfacties. Er was steeds hoogstens één actieve sink-write met maximaal 262 144 bytes. Zowel de vertraagde bron als de vertraagde ontvanger remde de overdracht.
+
+| Variant | Mediaan totaal in ms | Min–max in ms | Mediaan wachten op writer.write in ms | Mediaan controle in ms |
+| --- | ---: | ---: | ---: | ---: |
+| Normaal | 275,2 | 212,6–322,5 | 36,5 | 26,2 |
+| Trage bron | 550,1 | 421,7–933,6 | 74,7 | 32,4 |
+| Trage ontvanger | 509,8 | 421,9–544,3 | 67,2 | 24,9 |
+
+De som van de gemeten RSS van de ontvangende browser bereikte over de hele reeks maximaal 473,1 MiB. Bij de negen volledige overdrachten lag de hoogste waarneming per poging 4,9–19,3 MiB boven de bijbehorende beginwaarde. Deze variatie laat zien waarom de zichtbare blokgrens onvoldoende is als procesbudget. Met drie metingen per variant is de spreiding informatiever dan een p99.
+
+Annulering en de geforceerde bronfout stopten beide na exact 1 048 576 bytes zonder publicatie. In beide vervolgproeven bevestigde de ontvanger eerst dat prefix en accepteerde hij nog 3 146 381 bytes in 13 writes. De hele versie werd daarna geverifieerd. Hervatten duurde respectievelijk 627,8 en 199,6 ms. De besparing in netwerkpayload staat vast, een kortere totale looptijd niet.

@@ -1,0 +1,232 @@
+[
+  {
+    "channel": "chrome",
+    "platform": "win32",
+    "release": "10.0.26100",
+    "revision": "9bfad31e2b42a5899e57e45fd297cf99cc3902ac",
+    "status": "PASS",
+    "version": "159.0.8154.59",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "selected": [
+      "use-opfs",
+      "use-sync",
+      "use-indexeddb",
+      "use-idb",
+      "use-cache",
+      "use-memory"
+    ],
+    "rows": [
+      [
+        "opfs · write",
+        "PASS",
+        "2,6",
+        "2,6",
+        "2,6",
+        "25,206"
+      ],
+      [
+        "opfs · read",
+        "PASS",
+        "1,2",
+        "1,3",
+        "1,3",
+        "54,613"
+      ],
+      [
+        "sync · write",
+        "PASS",
+        "15,9",
+        "31,4",
+        "31,4",
+        "4,122"
+      ],
+      [
+        "sync · read",
+        "PASS",
+        "1,9",
+        "2,1",
+        "2,1",
+        "34,493"
+      ],
+      [
+        "indexeddb · write",
+        "PASS",
+        "16,1",
+        "21,5",
+        "21,5",
+        "4,071"
+      ],
+      [
+        "indexeddb · read",
+        "PASS",
+        "1",
+        "1",
+        "1",
+        "65,536"
+      ],
+      [
+        "idb · write",
+        "PASS",
+        "8,9",
+        "9,8",
+        "9,8",
+        "7,364"
+      ],
+      [
+        "idb · read",
+        "PASS",
+        "0,7",
+        "0,8",
+        "0,8",
+        "93,623"
+      ],
+      [
+        "cache · write",
+        "PASS",
+        "3,7",
+        "4,1",
+        "4,1",
+        "17,712"
+      ],
+      [
+        "cache · read",
+        "PASS",
+        "0,6",
+        "1",
+        "1",
+        "109,227"
+      ],
+      [
+        "memory · write",
+        "PASS",
+        "0",
+        "0,1",
+        "0,1",
+        "–"
+      ],
+      [
+        "memory · read",
+        "PASS",
+        "0",
+        "0",
+        "0",
+        "–"
+      ]
+    ]
+  },
+  {
+    "channel": "msedge",
+    "platform": "win32",
+    "release": "10.0.26100",
+    "revision": "9bfad31e2b42a5899e57e45fd297cf99cc3902ac",
+    "status": "PASS",
+    "version": "159.0.4402.55",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "selected": [
+      "use-opfs",
+      "use-sync",
+      "use-indexeddb",
+      "use-idb",
+      "use-cache",
+      "use-memory"
+    ],
+    "rows": [
+      [
+        "opfs · write",
+        "PASS",
+        "2,8",
+        "5,8",
+        "5,8",
+        "23,406"
+      ],
+      [
+        "opfs · read",
+        "PASS",
+        "1,2",
+        "1,3",
+        "1,3",
+        "54,613"
+      ],
+      [
+        "sync · write",
+        "PASS",
+        "6,9",
+        "9,1",
+        "9,1",
+        "9,498"
+      ],
+      [
+        "sync · read",
+        "PASS",
+        "2",
+        "2,5",
+        "2,5",
+        "32,768"
+      ],
+      [
+        "indexeddb · write",
+        "PASS",
+        "7,9",
+        "9,7",
+        "9,7",
+        "8,296"
+      ],
+      [
+        "indexeddb · read",
+        "PASS",
+        "0,7",
+        "0,8",
+        "0,8",
+        "93,623"
+      ],
+      [
+        "idb · write",
+        "PASS",
+        "7,2",
+        "8,3",
+        "8,3",
+        "9,102"
+      ],
+      [
+        "idb · read",
+        "PASS",
+        "0,7",
+        "0,8",
+        "0,8",
+        "93,623"
+      ],
+      [
+        "cache · write",
+        "PASS",
+        "3,5",
+        "4,1",
+        "4,1",
+        "18,725"
+      ],
+      [
+        "cache · read",
+        "PASS",
+        "0,5",
+        "1,1",
+        "1,1",
+        "131,072"
+      ],
+      [
+        "memory · write",
+        "PASS",
+        "0,1",
+        "0,1",
+        "0,1",
+        "655,36"
+      ],
+      [
+        "memory · read",
+        "PASS",
+        "0",
+        "0",
+        "0",
+        "–"
+      ]
+    ]
+  }
+]

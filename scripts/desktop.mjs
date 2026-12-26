@@ -11,8 +11,8 @@ const port = 4161,
 const server = await preview({ preview: { port, strictPort: true } });
 const results = [];
 for (const channel of platform() === "darwin"
-  ? ["chrome", "safari"]
-  : ["chrome", "msedge"]) {
+  ? ["chrome", "safari", "firefox"]
+  : ["chrome", "msedge", "firefox"]) {
   const row = {
     channel,
     platform: platform(),
@@ -37,13 +37,24 @@ for (const channel of platform() === "darwin"
   }
   try {
     let evaluate;
-    if (channel === "safari") {
-      driver = spawn("/usr/bin/safaridriver", ["-p", "4451"], {
-        stdio: "inherit",
-      });
+    if (channel === "safari" || channel === "firefox") {
+      const gecko = channel === "firefox";
+      driver = spawn(
+        gecko ? "geckodriver" : "/usr/bin/safaridriver",
+        ["-p", "4451"],
+        {
+          stdio: "inherit",
+        },
+      );
+      driver.on("error", (e) => console.log(e.message));
       await delay(2400);
       const response = await command("/session", {
-        capabilities: { alwaysMatch: { browserName: "safari" } },
+        capabilities: {
+          alwaysMatch: {
+            browserName: channel,
+            ...(gecko ? { "moz:firefoxOptions": { args: ["-headless"] } } : {}),
+          },
+        },
       });
       session = "/session/" + response.sessionId;
       row.version = response.capabilities.browserVersion;
@@ -91,6 +102,32 @@ for (const channel of platform() === "darwin"
     assert.ok(
       row.selected.length >= 4 && row.rows.every((c) => c[1] === "PASS"),
     );
+    if (row.selected.includes("use-opfs")) {
+      row.subview = await evaluate(async () => {
+        const root = await navigator.storage.getDirectory();
+        const key = "hm-test-" + crypto.randomUUID();
+        const file = await root.getFileHandle(key, { create: true });
+        const check = async (bytes) => {
+          const sink = await file.createWritable();
+          await sink.write(bytes);
+          await sink.close();
+          return [
+            ...new Uint8Array(await (await file.getFile()).arrayBuffer()),
+          ];
+        };
+        try {
+          const bytes = Uint8Array.of(1, 2, 3, 4);
+          return {
+            raw: await check(bytes.subarray(1, 3)),
+            compact: await check(bytes.slice(1, 3)),
+          };
+        } finally {
+          await root.removeEntry(key);
+        }
+      });
+      row.rawStatus = String(row.subview.raw) === "2,3" ? "PASS" : "FAIL";
+      assert.deepEqual(row.subview.compact, [2, 3]);
+    }
     row.status = "PASS";
   } catch (e) {
     row.error = String(e).slice(0, 400);
