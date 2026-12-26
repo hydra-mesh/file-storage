@@ -1,18 +1,15 @@
 {
-  "name": "hydra-file-storage-lab",
+  "name": "@hydra-mesh/file-storage",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm run check && npm run build:lib && vite build",
     "test": "vitest run src",
     "check": "tsc --noEmit",
-    "e2e": "playwright test"
-  },
-  "dependencies": {
-    "@hydra-mesh/brand": "https://codeload.github.com/hydra-mesh/brand/tar.gz/b229e93b1b0d4abc189ca8d7bb0b669104193e28",
-    "idb": "^8.0.4",
-    "lucide": "^1.96.0"
+    "e2e": "playwright test",
+    "build:lib": "vite build --config vite.library.mjs && tsc -p tsconfig.library.json",
+    "prepack": "npm run build:lib"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -22,6 +19,26 @@
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
-  }
+    "vitest": "^5.1.2",
+    "@hydra-mesh/brand": "https://codeload.github.com/hydra-mesh/brand/tar.gz/b229e93b1b0d4abc189ca8d7bb0b669104193e28",
+    "idb": "^8.0.4",
+    "lucide": "^1.96.0"
+  },
+  "version": "0.1.0",
+  "description": "Versioned browser file storage with IndexedDB, OPFS and external providers",
+  "license": "UNLICENSED",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    }
+  },
+  "types": "./lib/index.d.ts",
+  "files": [
+    "lib",
+    "THIRD_PARTY.md",
+    "src/library/README.md"
+  ],
+  "sideEffects": false,
+  "repository": "github:hydra-mesh/file-storage"
 }

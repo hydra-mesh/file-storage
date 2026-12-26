@@ -1,0 +1,285 @@
+import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import {
+  StorageError,
+  active,
+  check,
+  choose,
+  isBytes,
+  keyOf,
+  type Condition,
+  type Entry,
+  type Source,
+  type WriteOptions,
+} from "./contract.js";
+import { directory, stage } from "./io.js";
+
+interface Schema extends DBSchema {
+  entries: { key: string; value: Entry };
+  bytes: { key: string; value: Uint8Array<ArrayBuffer> };
+  pending: { key: string; value: string };
+}
+type DB = IDBPDatabase<Schema>;
+const strict = { durability: "strict" } as const;
+function match(old: Entry | undefined, expected?: string | null) {
+  if (expected !== undefined && (old?.version ?? null) !== expected)
+    throw new StorageError("CONFLICT", "Version changed");
+}
+
+export async function connect(name: string, threshold: number) {
+  if (
+    !globalThis.navigator?.storage?.getDirectory ||
+    !navigator.locks ||
+    !globalThis.indexedDB ||
+    !globalThis.crypto?.randomUUID
+  )
+    throw new StorageError(
+      "UNSUPPORTED",
+      "Secure OPFS, Web Locks and IndexedDB required",
+    );
+  const dir = await directory(name);
+  const db = await openDB<Schema>(name, 1, {
+    upgrade(db) {
+      db.createObjectStore("entries");
+      db.createObjectStore("bytes");
+      db.createObjectStore("pending");
+    },
+    blocking() {
+      db.close();
+    },
+  });
+  const local = new Local(db, dir, name, threshold);
+  try {
+    await local.recover();
+    return local;
+  } catch (e) {
+    db.close();
+    throw e;
+  }
+}
+
+/** Writers stage concurrently on different keys. Readers block only publication. */
+class Local {
+  constructor(
+    private db: DB,
+    private dir: FileSystemDirectoryHandle,
+    private name: string,
+    private threshold: number,
+  ) {}
+  close() {
+    this.db.close();
+  }
+  list() {
+    return this.db.getAll("entries");
+  }
+  private lock(key: string, slot: "write" | "publish") {
+    return this.name + ":" + slot + ":" + keyOf(key);
+  }
+
+  // Only the journal authorizes deletion. An absent catalog must never imply an empty volume.
+  private async clean(id: string) {
+    if (!/^[a-f0-9-]{36}$/.test(id))
+      throw new StorageError("CORRUPT", "Bad journal entry");
+    try {
+      await this.dir.removeEntry(id);
+    } catch (e) {
+      if (!(e instanceof DOMException && e.name === "NotFoundError")) throw e;
+    }
+    await this.db.delete("pending", id);
+  }
+  async recover() {
+    for (const id of await this.db.getAllKeys("pending")) {
+      const key = await this.db.get("pending", id);
+      if (!key) continue;
+      await navigator.locks.request(
+        this.lock(key, "write"),
+        { ifAvailable: true },
+        async (lock) => {
+          if (
+            lock &&
+            (await this.db.get("pending", id)) === key &&
+            (await this.db.get("entries", key))?.version !== id
+          )
+            await this.clean(id).catch(() => {}); // Leave the journal for a later open.
+        },
+      );
+    }
+  }
+  async read<T>(
+    key: string,
+    version: string | undefined,
+    use: (blob: Blob) => Promise<T>,
+    signal?: AbortSignal,
+  ): Promise<T> {
+    return navigator.locks.request(
+      this.lock(key, "publish"),
+      { mode: "shared", signal },
+      async () => {
+        active(signal);
+        const entry = await this.db.get("entries", key);
+        if (!entry) throw new StorageError("NOT_FOUND", "Unknown file");
+        match(entry, version);
+        let blob: Blob;
+        if (entry.backend === "indexeddb") {
+          const data = await this.db.get("bytes", key);
+          if (!(data instanceof Uint8Array))
+            throw new StorageError("CORRUPT", "Missing bytes");
+          blob = new Blob([data], { type: entry.type });
+        } else {
+          try {
+            const file = await (
+              await this.dir.getFileHandle(entry.version)
+            ).getFile();
+            blob = file.slice(0, file.size, entry.type);
+          } catch (e) {
+            if (e instanceof DOMException && e.name === "NotFoundError")
+              throw new StorageError("CORRUPT", "Missing version", e);
+            throw e;
+          }
+        }
+        if (blob.size !== entry.size)
+          throw new StorageError("CORRUPT", "Wrong file length");
+        active(signal);
+        return use(blob);
+      },
+    );
+  }
+
+  /** A strict transaction transfers ownership from the journal to the live catalog. */
+  private async publish(
+    key: string,
+    old?: Entry,
+    next?: Entry,
+    bytes?: Uint8Array<ArrayBuffer>,
+  ) {
+    const tx = this.db.transaction(
+      ["entries", "bytes", "pending"],
+      "readwrite",
+      strict,
+    );
+    const jobs: Promise<unknown>[] = [tx.done];
+    try {
+      jobs.push(
+        next
+          ? tx.objectStore("entries").put(next, key)
+          : tx.objectStore("entries").delete(key),
+      );
+      if (bytes) jobs.push(tx.objectStore("bytes").put(bytes, key));
+      else if (old?.backend === "indexeddb")
+        jobs.push(tx.objectStore("bytes").delete(key));
+      if (next?.backend === "opfs")
+        jobs.push(tx.objectStore("pending").delete(next.version));
+      if (old?.backend === "opfs")
+        jobs.push(tx.objectStore("pending").put(key, old.version));
+      await Promise.all(jobs);
+    } catch (e) {
+      try {
+        tx.abort();
+      } catch {
+        /* already aborted */
+      }
+      await Promise.allSettled(jobs);
+      throw e;
+    }
+  }
+  private async commit(
+    key: string,
+    signal: AbortSignal | undefined,
+    old?: Entry,
+    next?: Entry,
+    bytes?: Uint8Array<ArrayBuffer>,
+  ) {
+    await navigator.locks.request(this.lock(key, "publish"), { signal }, () => {
+      active(signal);
+      return this.publish(key, old, next, bytes);
+    });
+    if (old?.backend === "opfs") await this.clean(old.version).catch(() => {});
+  }
+  async remove(key: string, { expectedVersion, signal }: Condition) {
+    return navigator.locks.request(
+      this.lock(key, "write"),
+      { signal },
+      async () => {
+        const old = await this.db.get("entries", key);
+        match(old, expectedVersion);
+        if (!old) return false;
+        await this.commit(key, signal, old);
+        return true;
+      },
+    );
+  }
+  async save(key: string, input: Source, options: WriteOptions) {
+    const {
+      signal,
+      expectedVersion,
+      size,
+      requiresRandomAccess = false,
+    } = options;
+    check(typeof requiresRandomAccess === "boolean", "requiresRandomAccess");
+    check(size === undefined || isBytes(size), "size");
+    check(
+      input instanceof Blob ||
+        (input instanceof ReadableStream && !input.locked) ||
+        (input instanceof Uint8Array && input.buffer instanceof ArrayBuffer),
+      "source",
+    );
+    const source = input instanceof Uint8Array ? new Uint8Array(input) : input;
+    const known =
+      source instanceof Blob
+        ? source.size
+        : source instanceof Uint8Array
+          ? source.length
+          : undefined;
+    check(
+      size === undefined || known === undefined || size === known,
+      "source length",
+    );
+    const backend = choose(known, requiresRandomAccess, this.threshold);
+    return navigator.locks.request(
+      this.lock(key, "write"),
+      { signal },
+      async () => {
+        const old = await this.db.get("entries", key);
+        match(old, expectedVersion);
+        active(signal);
+        const version = crypto.randomUUID();
+        let bytes: Uint8Array<ArrayBuffer> | undefined;
+        let length: number;
+        try {
+          if (backend === "opfs") {
+            const tx = this.db.transaction("pending", "readwrite", strict);
+            await Promise.all([tx.done, tx.store.add(key, version)]);
+            length = await stage(this.dir, version, source, size, signal);
+          } else {
+            if (source instanceof ReadableStream)
+              throw new StorageError("INVALID", "Unexpected stream");
+            bytes =
+              source instanceof Blob
+                ? new Uint8Array(await source.arrayBuffer())
+                : source;
+            length = bytes.length;
+            if (length !== known)
+              throw new StorageError("CORRUPT", "Incomplete input");
+          }
+          const next: Entry = {
+            key,
+            version,
+            size: length,
+            backend,
+            type: source instanceof Blob ? source.type : "",
+          };
+          await this.commit(key, signal, old, next, bytes);
+          return next;
+        } catch (e) {
+          // A failed acknowledgement must never delete a published file.
+          if (
+            backend === "opfs" &&
+            (await this.db.get("pending", version).catch(() => undefined)) ===
+              key
+          )
+            await this.clean(version).catch(() => {});
+          throw e;
+        }
+      },
+    );
+  }
+}
