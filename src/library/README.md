@@ -50,7 +50,8 @@ Een bevestigde save levert `key`, `version`, `size`, `type` en `backend`. Bij ex
 **list()** geeft lokale bestanden en de laatste geslaagde externe inventaris per provider. **find({ key, provider })** filtert exact op één of beide velden. Een lokale sleutel en model-ID mogen gelijk zijn. Geef het gevonden object aan get of withFile. Een kale string is altijd lokaal.
 
 ```ts
-const parts = await storage.find({ provider: "distributed-llm", key: modelId });
+const candidates = await storage.find({ provider: "distributed-llm", key: modelId });
+const parts = candidates.filter(part => part.version === selectedVersion);
 for (const part of parts) {
   if (part.backend !== "provider") continue;
   await storage.withFile(part, async blob => {

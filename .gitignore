@@ -6,3 +6,4 @@ playwright-report/
 results/local/
 desktop.json
 lib/
+*.tgz
