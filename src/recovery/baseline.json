@@ -1,0 +1,516 @@
+{
+  "revision": "83da10c5de6e9e38ca28daf0313fb9225c792672",
+  "bundleSha256": "09581478e19c9ff4682119721ff3e10b8c57146e05310e2b96db37b6812de2c6",
+  "host": {
+    "platform": "linux",
+    "release": "6.18.64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "threads": 5,
+    "ram": 18882637824
+  },
+  "runs": [
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "faults",
+      "status": "PASS",
+      "details": [
+        {
+          "case": "once · index",
+          "status": "PASS",
+          "ms": 20.199999999953434,
+          "recoveryMs": 5.199999999953434
+        },
+        {
+          "case": "once · directory",
+          "status": "PASS",
+          "ms": 8.099999999976717,
+          "recoveryMs": 2.699999999953434
+        },
+        {
+          "case": "once · create",
+          "status": "PASS",
+          "ms": 12.099999999976717,
+          "recoveryMs": 3.7000000000116415
+        },
+        {
+          "case": "once · writable",
+          "status": "PASS",
+          "ms": 13.700000000011642,
+          "recoveryMs": 4
+        },
+        {
+          "case": "once · first chunk",
+          "status": "PASS",
+          "ms": 11.700000000011642,
+          "recoveryMs": 3.2000000000116415
+        },
+        {
+          "case": "once · last chunk",
+          "status": "PASS",
+          "ms": 13.899999999965075,
+          "recoveryMs": 3.5
+        },
+        {
+          "case": "once · close",
+          "status": "PASS",
+          "ms": 17.20000000001164,
+          "recoveryMs": 8.200000000011642
+        },
+        {
+          "case": "once · snapshot",
+          "status": "PASS",
+          "ms": 17.29999999998836,
+          "recoveryMs": 3.7000000000116415
+        },
+        {
+          "case": "once · read back",
+          "status": "PASS",
+          "ms": 15.700000000011642,
+          "recoveryMs": 4.5
+        },
+        {
+          "case": "once · publish",
+          "status": "PASS",
+          "ms": 15.599999999976717,
+          "recoveryMs": 3.3999999999650754
+        },
+        {
+          "case": "once · unlink old",
+          "status": "PASS",
+          "ms": 16.099999999976717,
+          "recoveryMs": 3.7999999999883585
+        },
+        {
+          "case": "once · control",
+          "status": "PASS",
+          "ms": 11.100000000034925,
+          "recoveryMs": 4
+        },
+        {
+          "case": "persistent · index",
+          "status": "PASS",
+          "ms": 8.200000000011642,
+          "recoveryMs": 4.400000000023283
+        },
+        {
+          "case": "persistent · directory",
+          "status": "PASS",
+          "ms": 10.599999999976717,
+          "recoveryMs": 4.2999999999883585
+        },
+        {
+          "case": "persistent · create",
+          "status": "PASS",
+          "ms": 12.200000000011642,
+          "recoveryMs": 4
+        },
+        {
+          "case": "persistent · writable",
+          "status": "PASS",
+          "ms": 11.900000000023283,
+          "recoveryMs": 3.7000000000116415
+        },
+        {
+          "case": "persistent · first chunk",
+          "status": "PASS",
+          "ms": 10.299999999988358,
+          "recoveryMs": 3.7999999999883585
+        },
+        {
+          "case": "persistent · last chunk",
+          "status": "PASS",
+          "ms": 12.799999999988358,
+          "recoveryMs": 4
+        },
+        {
+          "case": "persistent · close",
+          "status": "PASS",
+          "ms": 13.199999999953434,
+          "recoveryMs": 3.7999999999883585
+        },
+        {
+          "case": "persistent · snapshot",
+          "status": "PASS",
+          "ms": 11.700000000011642,
+          "recoveryMs": 4.2000000000116415
+        },
+        {
+          "case": "persistent · read back",
+          "status": "PASS",
+          "ms": 16.79999999998836,
+          "recoveryMs": 7.5
+        },
+        {
+          "case": "persistent · publish",
+          "status": "PASS",
+          "ms": 23.20000000001164,
+          "recoveryMs": 4.7999999999883585
+        },
+        {
+          "case": "persistent · unlink old",
+          "status": "PASS",
+          "ms": 17.29999999998836,
+          "recoveryMs": 4.400000000023283
+        },
+        {
+          "case": "persistent · control",
+          "status": "PASS",
+          "ms": 15.5,
+          "recoveryMs": 3.900000000023283
+        },
+        {
+          "case": "detect · truncated",
+          "status": "PASS",
+          "ms": 25,
+          "recoveryMs": 9.899999999965075
+        },
+        {
+          "case": "detect · corrupt",
+          "status": "PASS",
+          "ms": 19,
+          "recoveryMs": 6.899999999965075
+        },
+        {
+          "case": "detect · missing",
+          "status": "PASS",
+          "ms": 12.5,
+          "recoveryMs": 7.599999999976717
+        },
+        {
+          "case": "detect · stale",
+          "status": "PASS",
+          "ms": 13.599999999976717,
+          "recoveryMs": 6.899999999965075
+        }
+      ],
+      "ms": 468.9
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "abort",
+      "status": "FAIL",
+      "error": "Error: page.evaluate: undefined",
+      "ms": 20.41
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "migration",
+      "status": "PASS",
+      "ms": 20.53
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "locked delete",
+      "status": "PASS",
+      "ms": 25.91
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "offline",
+      "status": "PASS",
+      "ms": 14.11
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "terminate worker hold",
+      "status": "PASS",
+      "ms": 62.62
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "terminate worker sync",
+      "status": "PASS",
+      "ms": 72.37
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "tab close",
+      "status": "PASS",
+      "details": {
+        "visibility": "visible"
+      },
+      "ms": 223.72
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "tab reload",
+      "status": "PASS",
+      "details": {
+        "visibility": "visible"
+      },
+      "ms": 189.29
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "quota override",
+      "status": "PASS",
+      "ms": 100.85
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "freeze and resume",
+      "status": "PASS",
+      "ms": 199.69
+    },
+    {
+      "browser": "chromium 161.0.8219.4",
+      "name": "clean restart",
+      "status": "PASS",
+      "ms": 342.19
+    },
+    {
+      "browser": "chromium",
+      "name": "browser crash",
+      "status": "PASS",
+      "details": {
+        "version": "161.0.8219.4",
+        "signal": "SIGKILL"
+      },
+      "ms": 1306.55
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "faults",
+      "status": "PASS",
+      "details": [
+        {
+          "case": "once · index",
+          "status": "PASS",
+          "ms": 93,
+          "recoveryMs": 7
+        },
+        {
+          "case": "once · directory",
+          "status": "PASS",
+          "ms": 129,
+          "recoveryMs": 8
+        },
+        {
+          "case": "once · create",
+          "status": "PASS",
+          "ms": 130,
+          "recoveryMs": 9
+        },
+        {
+          "case": "once · writable",
+          "status": "PASS",
+          "ms": 146,
+          "recoveryMs": 62
+        },
+        {
+          "case": "once · first chunk",
+          "status": "PASS",
+          "ms": 116,
+          "recoveryMs": 10
+        },
+        {
+          "case": "once · last chunk",
+          "status": "PASS",
+          "ms": 260,
+          "recoveryMs": 34
+        },
+        {
+          "case": "once · close",
+          "status": "PASS",
+          "ms": 222,
+          "recoveryMs": 17
+        },
+        {
+          "case": "once · snapshot",
+          "status": "PASS",
+          "ms": 220,
+          "recoveryMs": 10
+        },
+        {
+          "case": "once · read back",
+          "status": "PASS",
+          "ms": 556,
+          "recoveryMs": 140
+        },
+        {
+          "case": "once · publish",
+          "status": "PASS",
+          "ms": 131,
+          "recoveryMs": 16
+        },
+        {
+          "case": "once · unlink old",
+          "status": "PASS",
+          "ms": 130,
+          "recoveryMs": 15
+        },
+        {
+          "case": "once · control",
+          "status": "PASS",
+          "ms": 145,
+          "recoveryMs": 28
+        },
+        {
+          "case": "persistent · index",
+          "status": "PASS",
+          "ms": 115,
+          "recoveryMs": 15
+        },
+        {
+          "case": "persistent · directory",
+          "status": "PASS",
+          "ms": 235,
+          "recoveryMs": 38
+        },
+        {
+          "case": "persistent · create",
+          "status": "PASS",
+          "ms": 56,
+          "recoveryMs": 17
+        },
+        {
+          "case": "persistent · writable",
+          "status": "PASS",
+          "ms": 98,
+          "recoveryMs": 23
+        },
+        {
+          "case": "persistent · first chunk",
+          "status": "PASS",
+          "ms": 65,
+          "recoveryMs": 14
+        },
+        {
+          "case": "persistent · last chunk",
+          "status": "PASS",
+          "ms": 86,
+          "recoveryMs": 8
+        },
+        {
+          "case": "persistent · close",
+          "status": "PASS",
+          "ms": 67,
+          "recoveryMs": 30
+        },
+        {
+          "case": "persistent · snapshot",
+          "status": "PASS",
+          "ms": 53,
+          "recoveryMs": 14
+        },
+        {
+          "case": "persistent · read back",
+          "status": "PASS",
+          "ms": 134,
+          "recoveryMs": 25
+        },
+        {
+          "case": "persistent · publish",
+          "status": "PASS",
+          "ms": 143,
+          "recoveryMs": 25
+        },
+        {
+          "case": "persistent · unlink old",
+          "status": "PASS",
+          "ms": 106,
+          "recoveryMs": 20
+        },
+        {
+          "case": "persistent · control",
+          "status": "PASS",
+          "ms": 97,
+          "recoveryMs": 14
+        },
+        {
+          "case": "detect · truncated",
+          "status": "PASS",
+          "ms": 384,
+          "recoveryMs": 54
+        },
+        {
+          "case": "detect · corrupt",
+          "status": "PASS",
+          "ms": 73,
+          "recoveryMs": 29
+        },
+        {
+          "case": "detect · missing",
+          "status": "PASS",
+          "ms": 51,
+          "recoveryMs": 20
+        },
+        {
+          "case": "detect · stale",
+          "status": "PASS",
+          "ms": 58,
+          "recoveryMs": 27
+        }
+      ],
+      "ms": 4730.56
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "abort",
+      "status": "FAIL",
+      "error": "Error: page.evaluate: undefined",
+      "ms": 100.45
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "migration",
+      "status": "PASS",
+      "ms": 157.52
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "locked delete",
+      "status": "PASS",
+      "ms": 146.21
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "offline",
+      "status": "PASS",
+      "ms": 49.29
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "terminate worker hold",
+      "status": "PASS",
+      "ms": 199.69
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "terminate worker sync",
+      "status": "PASS",
+      "ms": 280.26
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "tab close",
+      "status": "PASS",
+      "details": {
+        "visibility": "visible"
+      },
+      "ms": 1095.35
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "tab reload",
+      "status": "PASS",
+      "details": {
+        "visibility": "visible"
+      },
+      "ms": 1368.47
+    },
+    {
+      "browser": "firefox 162.0.1",
+      "name": "clean restart",
+      "status": "PASS",
+      "ms": 2688.03
+    },
+    {
+      "browser": "webkit",
+      "name": "profile",
+      "status": "FAIL",
+      "error": "Error: browserType.launchPersistentContext: \n╔══════════════════════════════════════════════════════╗\n║ Host system is missing dependencies to run browsers. ║",
+      "ms": 0.1
+    }
+  ]
+}

@@ -102,9 +102,9 @@ async function hold(
       await directory()
     ).getFileHandle("new", { create: true });
     const writer = await next.createWritable();
-    await writer.write(payload("new").subarray(0, 4096));
+    await writer.write(payload("new").slice(0, 4096));
     if (stage !== "mid") {
-      await writer.write(payload("new").subarray(4096));
+      await writer.write(payload("new").slice(4096));
       await writer.close();
       verify(await (await next.getFile()).arrayBuffer(), "new");
     }
@@ -217,7 +217,7 @@ async function holdSync(report: () => void) {
     ).getFileHandle("new", { create: true });
     const sync = await next.createSyncAccessHandle();
     try {
-      if (sync.write(payload("new").subarray(0, 4096)) !== 4096)
+      if (sync.write(payload("new").slice(0, 4096)) !== 4096)
         throw new Error("Short write");
       sync.flush();
       report();
@@ -274,7 +274,30 @@ async function denied() {
   await recover();
 }
 
+// Preserve the raw result as well as the guaranteed compact workaround.
+async function partialView() {
+  const file = await (
+    await directory()
+  ).getFileHandle("view", { create: true });
+  const data = Uint8Array.of(1, 2, 3, 4);
+  async function write(chunk: Uint8Array<ArrayBuffer>) {
+    const w = await file.createWritable();
+    try {
+      await w.write(chunk);
+      await w.close();
+    } finally {
+      await w.abort().catch(() => undefined);
+    }
+    return [...new Uint8Array(await (await file.getFile()).arrayBuffer())];
+  }
+  const raw = await write(data.subarray(1, 3));
+  const compact = await write(data.slice(1, 3));
+  if (compact.join() !== "2,3") throw new Error("Invalid compact write");
+  return { raw, rawStatus: raw.join() === "2,3" ? "PASS" : "FAIL", compact };
+}
+
 const lab = {
+  partialView,
   initialise,
   readActive,
   abortPublication,

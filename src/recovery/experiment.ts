@@ -38,9 +38,9 @@ async function replace(check: Checkpoint) {
     try {
       check("writable");
       const data = payload("new");
-      await writer.write(data.subarray(0, 4096));
+      await writer.write(data.slice(0, 4096));
       check("first chunk");
-      await writer.write(data.subarray(4096));
+      await writer.write(data.slice(4096));
       check("last chunk");
       await writer.close();
     } catch (error) {
@@ -128,9 +128,7 @@ async function damage(kind: "truncated" | "corrupt" | "missing" | "stale") {
     try {
       const bytes = payload("old");
       if (kind === "corrupt") bytes[4096] = 81;
-      await writer.write(
-        kind === "truncated" ? bytes.subarray(0, 4096) : bytes,
-      );
+      await writer.write(kind === "truncated" ? bytes.slice(0, 4096) : bytes);
       await writer.close();
     } finally {
       await writer.abort().catch(() => undefined);

@@ -112,6 +112,9 @@ async function tests(type, context, browser) {
       }
     });
   await measure(browser, "faults", () => page.evaluate(() => window.lab.run()));
+  await check("compact view", () =>
+    page.evaluate(() => window.lab.partialView()),
+  );
   await check("abort", () => page.evaluate(() => window.lab.cancelled()));
   await check("abort index transaction", () =>
     page.evaluate(() => window.lab.abortPublication()),
