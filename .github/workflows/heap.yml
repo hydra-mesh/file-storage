@@ -1,0 +1,34 @@
+name: Storage heap endurance
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  first:
+    strategy: &platforms
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 275
+    steps: &measure
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build:lib
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/heap-library.mjs 14400 heap.jsonl
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: heap-${{ github.job }}-${{ matrix.os }}
+          path: heap.jsonl
+          if-no-files-found: error
+  second:
+    needs: first
+    if: ${{ !cancelled() }}
+    strategy: *platforms
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 275
+    steps: *measure
