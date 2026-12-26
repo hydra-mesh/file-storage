@@ -1,0 +1,380 @@
+[
+  {
+    "channel": "chrome",
+    "platform": "win32",
+    "release": "10.0.26100",
+    "revision": "60a6583bccd66abb6d59d8eb126f966bfc305fb7",
+    "status": "PASS",
+    "version": "159.0.8154.59",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "selected": [
+      "use-opfs",
+      "use-sync",
+      "use-indexeddb",
+      "use-idb",
+      "use-cache",
+      "use-memory"
+    ],
+    "rows": [
+      [
+        "opfs · write",
+        "PASS",
+        "2,4",
+        "2,5",
+        "2,5",
+        "27,307"
+      ],
+      [
+        "opfs · read",
+        "PASS",
+        "1,1",
+        "1,3",
+        "1,3",
+        "59,578"
+      ],
+      [
+        "sync · write",
+        "PASS",
+        "27",
+        "29,9",
+        "29,9",
+        "2,427"
+      ],
+      [
+        "sync · read",
+        "PASS",
+        "1,9",
+        "2,1",
+        "2,1",
+        "34,493"
+      ],
+      [
+        "indexeddb · write",
+        "PASS",
+        "7,9",
+        "10,9",
+        "10,9",
+        "8,296"
+      ],
+      [
+        "indexeddb · read",
+        "PASS",
+        "0,8",
+        "1",
+        "1",
+        "81,92"
+      ],
+      [
+        "idb · write",
+        "PASS",
+        "8,3",
+        "10",
+        "10",
+        "7,896"
+      ],
+      [
+        "idb · read",
+        "PASS",
+        "0,6",
+        "0,6",
+        "0,6",
+        "109,227"
+      ],
+      [
+        "cache · write",
+        "PASS",
+        "3,3",
+        "3,5",
+        "3,5",
+        "19,859"
+      ],
+      [
+        "cache · read",
+        "PASS",
+        "0,6",
+        "0,6",
+        "0,6",
+        "109,227"
+      ],
+      [
+        "memory · write",
+        "PASS",
+        "0,1",
+        "0,1",
+        "0,1",
+        "655,36"
+      ],
+      [
+        "memory · read",
+        "PASS",
+        "0",
+        "0",
+        "0",
+        "–"
+      ]
+    ],
+    "subview": {
+      "raw": [
+        2,
+        3
+      ],
+      "compact": [
+        2,
+        3
+      ]
+    },
+    "rawStatus": "PASS"
+  },
+  {
+    "channel": "msedge",
+    "platform": "win32",
+    "release": "10.0.26100",
+    "revision": "60a6583bccd66abb6d59d8eb126f966bfc305fb7",
+    "status": "PASS",
+    "version": "159.0.4402.55",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "selected": [
+      "use-opfs",
+      "use-sync",
+      "use-indexeddb",
+      "use-idb",
+      "use-cache",
+      "use-memory"
+    ],
+    "rows": [
+      [
+        "opfs · write",
+        "PASS",
+        "2,8",
+        "2,8",
+        "2,8",
+        "23,406"
+      ],
+      [
+        "opfs · read",
+        "PASS",
+        "1,2",
+        "1,3",
+        "1,3",
+        "54,613"
+      ],
+      [
+        "sync · write",
+        "PASS",
+        "6,8",
+        "6,9",
+        "6,9",
+        "9,638"
+      ],
+      [
+        "sync · read",
+        "PASS",
+        "1,9",
+        "2",
+        "2",
+        "34,493"
+      ],
+      [
+        "indexeddb · write",
+        "PASS",
+        "7,9",
+        "10,2",
+        "10,2",
+        "8,296"
+      ],
+      [
+        "indexeddb · read",
+        "PASS",
+        "1",
+        "1",
+        "1",
+        "65,536"
+      ],
+      [
+        "idb · write",
+        "PASS",
+        "9,3",
+        "9,3",
+        "9,3",
+        "7,047"
+      ],
+      [
+        "idb · read",
+        "PASS",
+        "0,7",
+        "0,8",
+        "0,8",
+        "93,623"
+      ],
+      [
+        "cache · write",
+        "PASS",
+        "3,2",
+        "3,5",
+        "3,5",
+        "20,48"
+      ],
+      [
+        "cache · read",
+        "PASS",
+        "0,6",
+        "0,6",
+        "0,6",
+        "109,227"
+      ],
+      [
+        "memory · write",
+        "PASS",
+        "0",
+        "0,1",
+        "0,1",
+        "–"
+      ],
+      [
+        "memory · read",
+        "PASS",
+        "0",
+        "0,1",
+        "0,1",
+        "–"
+      ]
+    ],
+    "subview": {
+      "raw": [
+        2,
+        3
+      ],
+      "compact": [
+        2,
+        3
+      ]
+    },
+    "rawStatus": "PASS"
+  },
+  {
+    "channel": "firefox",
+    "platform": "win32",
+    "release": "10.0.26100",
+    "revision": "60a6583bccd66abb6d59d8eb126f966bfc305fb7",
+    "status": "PASS",
+    "version": "162.0",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+    "selected": [
+      "use-opfs",
+      "use-sync",
+      "use-indexeddb",
+      "use-idb",
+      "use-cache",
+      "use-memory"
+    ],
+    "rows": [
+      [
+        "opfs · write",
+        "PASS",
+        "75",
+        "76",
+        "76",
+        "0,874"
+      ],
+      [
+        "opfs · read",
+        "PASS",
+        "1",
+        "2",
+        "2",
+        "32,768"
+      ],
+      [
+        "sync · write",
+        "PASS",
+        "32",
+        "37",
+        "37",
+        "2,048"
+      ],
+      [
+        "sync · read",
+        "PASS",
+        "29",
+        "32",
+        "32",
+        "2,26"
+      ],
+      [
+        "indexeddb · write",
+        "PASS",
+        "1",
+        "1",
+        "1",
+        "65,536"
+      ],
+      [
+        "indexeddb · read",
+        "PASS",
+        "0",
+        "1",
+        "1",
+        "–"
+      ],
+      [
+        "idb · write",
+        "PASS",
+        "0",
+        "1",
+        "1",
+        "–"
+      ],
+      [
+        "idb · read",
+        "PASS",
+        "1",
+        "1",
+        "1",
+        "65,536"
+      ],
+      [
+        "cache · write",
+        "PASS",
+        "10",
+        "11",
+        "11",
+        "6,554"
+      ],
+      [
+        "cache · read",
+        "PASS",
+        "1",
+        "2",
+        "2",
+        "32,768"
+      ],
+      [
+        "memory · write",
+        "PASS",
+        "0",
+        "1",
+        "1",
+        "–"
+      ],
+      [
+        "memory · read",
+        "PASS",
+        "0",
+        "0",
+        "0",
+        "–"
+      ]
+    ],
+    "subview": {
+      "compact": [
+        2,
+        3
+      ],
+      "raw": [
+        2,
+        3
+      ]
+    },
+    "rawStatus": "PASS"
+  }
+]
