@@ -38,3 +38,7 @@ node scripts/live.mjs
 - [Voorlopige API](API.md), [onafhankelijke toets](research/review.md) en [onderzoekslog](JOURNAL.md)
 
 De site gebruikt [Hydra Brand](https://github.com/hydra-mesh/brand), lokaal geladen lettertypen, Lucide en idb. De notices staan in [public](public/). De modellen en peer-library worden alleen in aparte integratieproeven gebruikt en niet met de site verspreid.
+
+## Vervolgproef voor plaatsing
+
+[Bronnen uit Distributed LLM en Transcription en een gemeten groottegrens voor losse bestanden](research/providers.md) · [Meetreeksen](results/THRESHOLD.md)
