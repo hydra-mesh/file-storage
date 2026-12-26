@@ -121,6 +121,17 @@ class Local {
     const full = prefix + ":" + keyOf(key);
     // WebKit caps the entire lock name at 1024, including our namespace.
     if (full.length <= 1024) return full;
+    // Keep coordinating with v0.1 tabs wherever the original name is legal.
+    // Probe without queuing behind active writers. Only a name rejection permits a fallback.
+    try {
+      await navigator.locks.request(full, { ifAvailable: true }, () => {});
+      return full;
+    } catch (error) {
+      if (!(
+        error instanceof DOMException && error.name === "NotSupportedError"
+      ))
+        throw error;
+    }
     const digest = await crypto.subtle.digest(
       "SHA-256",
       new TextEncoder().encode(key),
