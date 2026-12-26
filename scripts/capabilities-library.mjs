@@ -146,6 +146,126 @@ async function check() {
       }
     }),
   );
+  for (const phase of ["initial inventory", "refresh", "open part"]) {
+    await scenario("provider ignores abort during " + phase, async () => {
+      const ac = new AbortController();
+      let enter,
+        release,
+        blocked = phase === "initial inventory";
+      const entered = new Promise((r) => (enter = r));
+      const gate = new Promise((r) => (release = r));
+      const provider = {
+        id: "runtime",
+        async *list() {
+          const stalled = blocked && phase !== "open part";
+          if (stalled) {
+            enter();
+            await gate;
+          }
+          yield {
+            id: "item",
+            version: stalled ? "stale" : "current",
+            parts: [{ key: "part", bytes: 2 }],
+          };
+        },
+        async open() {
+          if (blocked) {
+            enter();
+            await gate;
+          }
+          return new Blob(["ok"]);
+        },
+      };
+      const config = { namespace: "capability", providers: [provider] };
+      let s;
+      if (!blocked) s = await createFileStorage(config);
+      const entry = s && (await s.find({ provider: "runtime" }))[0];
+      blocked = true;
+      const task =
+        phase === "initial inventory"
+          ? createFileStorage({ ...config, signal: ac.signal })
+          : phase === "refresh"
+            ? s.refresh(ac.signal)
+            : s.get(entry, ac.signal);
+      task.catch(() => {});
+      let timer;
+      try {
+        await entered;
+        ac.abort();
+        const code = await expect(
+          () =>
+            Promise.race([
+              task,
+              new Promise(
+                (_, no) =>
+                  (timer = setTimeout(
+                    () => no(Error("provider abort timeout")),
+                    500,
+                  )),
+              ),
+            ]),
+          ["ABORTED"],
+        );
+        blocked = false;
+        if (s) {
+          await s.refresh();
+          release();
+          await new Promise((r) => setTimeout(r, 10));
+          if ((await s.find({ provider: "runtime" }))[0].version !== "current")
+            throw Error("late result accepted");
+          if ((await (await s.get(entry)).text()) !== "ok")
+            throw Error("provider failed after recovery");
+        }
+        return code;
+      } finally {
+        clearTimeout(timer);
+        release();
+        await task.catch(() => {});
+        await s?.close();
+      }
+    });
+  }
+  for (const name of ["bad UUID", "repeated UUID"]) {
+    await scenario(name, async () => {
+      const open = () =>
+        createFileStorage({
+          namespace: name === "bad UUID" ? "uuid1" : "uuid2",
+        });
+      const s = await open();
+      const key = "collision";
+      const original = await s.save(key, new Blob(["keep"]), {
+        requiresRandomAccess: true,
+      });
+      const saved = Object.getOwnPropertyDescriptor(crypto, "randomUUID");
+      let result;
+      try {
+        Object.defineProperty(crypto, "randomUUID", {
+          configurable: true,
+          value: () => (name === "bad UUID" ? "probe" : original.version),
+        });
+        result = await expect(
+          () =>
+            s.save("different", new Blob(["lost"]), {
+              requiresRandomAccess: true,
+            }),
+          ["IO", "CORRUPT"],
+        );
+      } finally {
+        if (saved) Object.defineProperty(crypto, "randomUUID", saved);
+        else delete crypto.randomUUID;
+        await s.close();
+      }
+      const other = await open();
+      try {
+        if ((await (await other.get(original)).text()) !== "keep")
+          throw Error("UUID collision damaged file");
+        await other.remove(key);
+      } finally {
+        await other.close();
+      }
+      return result;
+    });
+  }
   await scenario("deleted directory while open", async () => {
     const s = await open();
     try {

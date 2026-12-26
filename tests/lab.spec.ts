@@ -158,7 +158,7 @@ test("large guard, cancellation, recovery and another successful run", async ({
     return;
   }
   await expect(page.locator("#status")).toContainText("Klaar", {
-    timeout: 30000,
+    timeout: process.platform === "win32" ? 60000 : 30000,
   });
   await expect(page.locator("article").first().locator("tbody tr")).toHaveCount(
     28,
@@ -169,6 +169,7 @@ test("offline after load, concurrent tabs and reload", async ({
   page,
   baseURL,
 }) => {
+  // Hosted Windows Firefox can take over 30 s to complete all 28 real storage faults.
   const browserContext = page.context();
   const other = await browserContext.newPage();
   await other.goto(baseURL!);
@@ -206,7 +207,7 @@ test("offline after load, concurrent tabs and reload", async ({
       return;
     }
     await expect(page.locator("#status")).toContainText("Klaar", {
-      timeout: 30000,
+      timeout: process.platform === "win32" ? 60000 : 30000,
     });
   } finally {
     await browserContext.setOffline(false);

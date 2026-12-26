@@ -18,6 +18,11 @@ jobs:
       - run: mkdir -p results/local
       - run: node scripts/consumer-library.mjs 47291 500
       - run: node scripts/fault-library.mjs > results/local/fault.json
+      - run: node scripts/capabilities-library.mjs > results/local/capabilities.json
+      - run: node scripts/corrupt-library.mjs > results/local/corrupt.json
+      - run: node scripts/chaos-library.mjs 47291 3000 > results/local/chaos.json
+      - run: node scripts/matrix-library.mjs results/local/matrix.json
+      - run: node scripts/shock-library.mjs 9 results/local/shock.json
       - run: node scripts/load-library.mjs 300 results/local/load.json
       - uses: actions/upload-artifact@v7
         if: always()

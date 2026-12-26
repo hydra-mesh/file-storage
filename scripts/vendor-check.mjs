@@ -17,7 +17,7 @@ export async function check(createFileStorage) {
       s = await createFileStorage(ns);
       const bytes = new Uint8Array(await (await s.get(e)).arrayBuffer());
       assert(bytes.length === n && bytes.every((x) => x === 28), "wrong bytes");
-      if (s.verify) assert(await s.verify(e), "verification");
+      assert(await s.verify(e), "verification");
       report.roundTrips++;
     }
     const src = new ReadableStream({
@@ -43,6 +43,40 @@ export async function check(createFileStorage) {
       report.conflicts === 3 && races.some((r) => r.status === "fulfilled"),
       "conflict",
     );
+    const previous = await (await s.get("model")).text();
+    const broken = new ReadableStream({
+      start(c) {
+        c.enqueue(new Uint8Array(8));
+        c.close();
+      },
+    });
+    await s.save("model", broken, { size: 9 }).then(
+      () => {
+        throw Error("accepted short stream");
+      },
+      (e) => assert(e.code === "INVALID", "length error"),
+    );
+    assert(
+      (await (await s.get("model")).text()) === previous,
+      "lost old version",
+    );
+    report.shortStream = "preserved";
+    for (let i = 0; i < 4; i++) {
+      await Promise.all(
+        Array.from({ length: 8 }, async (_, j) => {
+          const key = "spike" + j;
+          const data = new Uint8Array(j % 2 ? 262145 : 4096).fill(i * 8 + j);
+          const file = await s.save(key, data);
+          const read = new Uint8Array(await (await s.get(file)).arrayBuffer());
+          assert(
+            read.length === data.length && read.every((b) => b === i * 8 + j),
+            "spike data",
+          );
+          await s.remove(key, { expectedVersion: file.version });
+        }),
+      );
+    }
+    report.spikeCycles = 32;
     await s.remove("model");
     assert((await s.list()).length === 0, "cleanup");
     return report;

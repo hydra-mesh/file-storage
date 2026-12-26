@@ -1,6 +1,6 @@
 # Hydra Mesh · File Storage
 
-Eén browser-API voor lokale bestanden en bestanden uit aangemelde modelbibliotheken. De library vereist HTTPS of localhost, werkende OPFS, IndexedDB en Web Locks. **0.1.0 is een interne kandidaat** voor integratie. Het pakket is niet op npm gepubliceerd.
+Eén browser-API voor lokale bestanden en bestanden uit aangemelde modelbibliotheken. De library vereist HTTPS of localhost, werkende OPFS, IndexedDB en Web Locks. **0.2.0 is een interne kandidaat** voor integratie. Het pakket is niet op npm gepubliceerd.
 
 [API en garanties](src/library/README.md) · [Testverslag](tests/library.md) · [Opslagbesluit](DECISIONS.md) · [Publieke benchmark](https://hydra-mesh.github.io/file-storage/)
 
@@ -11,7 +11,7 @@ Bouw met Node 24 vanuit een checkout. De tarball bevat één ESM-bundel met idb,
 ```sh
 npm ci
 npm pack
-npm install /pad/naar/hydra-mesh-file-storage-0.1.0.tgz
+npm install /pad/naar/hydra-mesh-file-storage-0.2.0.tgz
 ```
 
 Gebruik in een browsermodule met een bundler of importmap.

@@ -116,8 +116,22 @@ class Local {
       corrupt("Ambiguous legacy version");
     return row;
   }
-  private lock(key: string, slot: "write" | "publish") {
-    return this.name + ":" + slot + ":" + keyOf(key);
+  private async lock(key: string, slot: "write" | "publish") {
+    const prefix = this.name + ":" + slot;
+    const full = prefix + ":" + keyOf(key);
+    // WebKit caps the entire lock name at 1024, including our namespace.
+    if (full.length <= 1024) return full;
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(key),
+    );
+    return (
+      prefix +
+      "#" +
+      Array.from(new Uint8Array(digest), (n) =>
+        n.toString(16).padStart(2, "0"),
+      ).join("")
+    );
   }
 
   // Only the journal authorizes deletion. An absent catalog must never imply an empty volume.
@@ -135,7 +149,7 @@ class Local {
       const key = await this.db.get("pending", id);
       if (!versionId(id) || !key || !validKey(key)) continue;
       await navigator.locks.request(
-        this.lock(key, "write"),
+        await this.lock(key, "write"),
         { ifAvailable: true },
         async (lock) => {
           if (
@@ -158,7 +172,7 @@ class Local {
     full = false,
   ): Promise<T> {
     return navigator.locks.request(
-      this.lock(key, "publish"),
+      await this.lock(key, "publish"),
       { mode: "shared", signal },
       async () => {
         active(signal);
@@ -243,15 +257,19 @@ class Local {
     next?: Entry,
     bytes?: Uint8Array<ArrayBuffer>,
   ) {
-    await navigator.locks.request(this.lock(key, "publish"), { signal }, () => {
-      active(signal);
-      return this.publish(key, old, next, bytes);
-    });
+    await navigator.locks.request(
+      await this.lock(key, "publish"),
+      { signal },
+      () => {
+        active(signal);
+        return this.publish(key, old, next, bytes);
+      },
+    );
     if (old?.backend === "opfs") await this.clean(old.version).catch(() => {});
   }
   async remove(key: string, { expectedVersion, signal }: Condition) {
     return navigator.locks.request(
-      this.lock(key, "write"),
+      await this.lock(key, "write"),
       { signal },
       async () => {
         const old = await this.lookup(key);
@@ -290,19 +308,33 @@ class Local {
     );
     const backend = choose(known, requiresRandomAccess, this.threshold);
     return navigator.locks.request(
-      this.lock(key, "write"),
+      await this.lock(key, "write"),
       { signal },
       async () => {
         const old = await this.lookup(key);
         match(old, expectedVersion);
         active(signal);
         const version = crypto.randomUUID();
+        if (!versionId(version) || old?.version === version)
+          throw new StorageError("IO", "Invalid or reused version identifier");
+        let reserved = false;
         let bytes: Uint8Array<ArrayBuffer> | undefined;
         let staged: Blob;
         try {
           if (backend === "opfs") {
+            // Never adopt an existing OPFS directory, even with a broken UUID source.
+            try {
+              await this.dir.getDirectoryHandle(version);
+              throw new StorageError("IO", "Version directory already exists");
+            } catch (error) {
+              if (!(
+                error instanceof DOMException && error.name === "NotFoundError"
+              ))
+                throw error;
+            }
             const tx = this.db.transaction("pending", "readwrite", strict);
             await Promise.all([tx.done, tx.store.add(key, version)]);
+            reserved = true;
             const folder = await this.dir.getDirectoryHandle(version, {
               create: true,
             });
@@ -336,7 +368,7 @@ class Local {
         } catch (e) {
           // A failed acknowledgement must never delete a published file.
           if (
-            backend === "opfs" &&
+            reserved &&
             (await this.db.get("pending", version).catch(() => undefined)) ===
               key
           )

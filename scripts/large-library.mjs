@@ -69,6 +69,8 @@ try {
       }
     });
     const checked = performance.now();
+    if (!(await second.verify(entry))) throw Error("verification");
+    const scanned = performance.now();
     if (
       verified !== size ||
       !(await second.remove("weights")) ||
@@ -83,6 +85,7 @@ try {
       quota,
       saveWithGenerationMs: saved - start,
       reopenWithVerificationMs: checked - saved,
+      checksumMs: scanned - checked,
     };
   }, size);
   console.log(

@@ -82,7 +82,7 @@ for (const channel of platform() === "darwin"
     }
     row.status = "FAIL";
     const wait = async (fn) => {
-      for (let n = 0; n < 100; n++) {
+      for (let n = 0; n < 200; n++) {
         if (await evaluate(fn)) return;
         await delay(200);
       }

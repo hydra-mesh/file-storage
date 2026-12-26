@@ -29,6 +29,9 @@ jobs:
       - run: npm run e2e
       - run: node scripts/consumer-library.mjs 1729 40
       - run: node scripts/fault-library.mjs
+      - run: node scripts/capabilities-library.mjs > results/capabilities.local
+      - run: node scripts/corrupt-library.mjs > results/corrupt.local
+      - run: node scripts/chaos-library.mjs 47291 50 > results/chaos.local
       - run: node scripts/fuzz.mjs chromium 1729 12 results/ci.local
       - run: node scripts/offline.mjs
       - uses: actions/upload-artifact@v7

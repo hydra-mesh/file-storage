@@ -28,7 +28,7 @@
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Versioned browser file storage with IndexedDB, OPFS and external providers",
   "license": "UNLICENSED",
   "exports": {

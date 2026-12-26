@@ -20,6 +20,28 @@ function validate(asset: Asset) {
     if (part.digest !== undefined) keyOf(part.digest);
   }
 }
+// Stop waiting on a read-only provider even if it ignores cancellation.
+// Never report cancellation for a mutation that might already have committed.
+async function interruptible<T>(
+  signal: AbortSignal | undefined,
+  work: () => Promise<T>,
+) {
+  active(signal);
+  if (!signal) return work();
+  let onAbort: () => void;
+  const cancelled = new Promise<never>((_, reject) => {
+    onAbort = () =>
+      reject(
+        new StorageError("ABORTED", "Provider read cancelled", signal.reason),
+      );
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+  try {
+    return await Promise.race([cancelled, work()]);
+  } finally {
+    signal.removeEventListener("abort", onAbort!);
+  }
+}
 export class Registry {
   private sources = new Map<string, FileProvider>();
   private index = new Map<string, ExternalEntry[]>();
@@ -50,7 +72,10 @@ export class Registry {
     if (!p) throw new StorageError("NOT_FOUND", "Unknown provider");
     return p;
   }
-  async refresh(signal?: AbortSignal) {
+  refresh(signal?: AbortSignal) {
+    return interruptible(signal, () => this.inventory(signal));
+  }
+  private async inventory(signal?: AbortSignal) {
     for (const [id, p] of this.sources) {
       const entries: ExternalEntry[] = [];
       const seen = new Set<string>();
@@ -91,7 +116,9 @@ export class Registry {
       ?.find((x) => x.key === key && x.version === version && x.part === part);
     if (!ref) throw new StorageError("NOT_FOUND", "Unknown provider part");
     try {
-      const data = await p.open(key, version, part, signal);
+      const data = await interruptible(signal, () =>
+        p.open(key, version, part, signal),
+      );
       active(signal);
       if (!(data instanceof Blob) || data.size !== ref.size)
         throw new StorageError("CORRUPT", "Provider length mismatch");

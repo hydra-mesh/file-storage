@@ -1,4 +1,4 @@
-# File Storage 0.1 · browsercontract
+# File Storage 0.2 · browsercontract
 
 Dit pakket gebruikt uitsluitend de eigen map en database `hydra-files-v1-<namespace>` en expliciet aangemelde providers. Een namespace scheidt samenwerkende onderdelen van dezelfde origin. Scripts van dezelfde origin kunnen ook rechtstreeks bij de lokale gegevens. Gebruik uitsluitend vertrouwde providers.
 
