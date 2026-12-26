@@ -1,15 +1,14 @@
 import { StorageError, active, check, type Source } from "./contract.js";
 
 /** Only generated names are ever passed to OPFS. Test actual writes, including re-opening. */
-export async function directory(name: string) {
+export async function directory(name: string, signal?: AbortSignal) {
   const dir = await (
     await navigator.storage.getDirectory()
   ).getDirectoryHandle(name, { create: true });
-  await navigator.locks.request(name + ":probe", async () => {
+  await navigator.locks.request(name + ":probe", { signal }, async () => {
     try {
       const probe = await dir.getDirectoryHandle("probe", { create: true });
-      await stage(probe, "test", new Uint8Array([37]), 1);
-      const file = await (await probe.getFileHandle("test")).getFile();
+      const file = await stage(probe, "test", new Uint8Array([37]), 1, signal);
       if (new Uint8Array(await file.arrayBuffer())[0] !== 37)
         throw new StorageError("UNSUPPORTED", "OPFS probe failed");
     } catch (e) {
@@ -79,6 +78,8 @@ export async function stage(
   signal?: AbortSignal,
 ) {
   const handle = await dir.getFileHandle(id, { create: true });
+  if (typeof handle.createWritable !== "function")
+    throw new StorageError("UNSUPPORTED", "OPFS file writing unavailable");
   const out = await handle.createWritable();
   let size: number;
   try {
@@ -95,7 +96,8 @@ export async function stage(
     await out.abort().catch(() => {});
     throw e;
   }
-  if ((await handle.getFile()).size !== size)
+  const file = await handle.getFile();
+  if (file.size !== size)
     throw new StorageError("CORRUPT", "Staged file length differs");
-  return size;
+  return file;
 }

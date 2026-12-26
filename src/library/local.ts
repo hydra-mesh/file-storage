@@ -13,8 +13,17 @@ import {
 } from "./contract.js";
 import { directory, stage } from "./io.js";
 
+import {
+  checked,
+  corrupt,
+  inspect,
+  seal,
+  validKey,
+  versionId,
+  type RecordEntry,
+} from "./integrity.js";
 interface Schema extends DBSchema {
-  entries: { key: string; value: Entry };
+  entries: { key: string; value: RecordEntry };
   bytes: { key: string; value: Uint8Array<ArrayBuffer> };
   pending: { key: string; value: string };
 }
@@ -25,18 +34,28 @@ function match(old: Entry | undefined, expected?: string | null) {
     throw new StorageError("CONFLICT", "Version changed");
 }
 
-export async function connect(name: string, threshold: number) {
+export async function connect(
+  name: string,
+  threshold: number,
+  signal?: AbortSignal,
+) {
   if (
-    !globalThis.navigator?.storage?.getDirectory ||
-    !navigator.locks ||
-    !globalThis.indexedDB ||
-    !globalThis.crypto?.randomUUID
+    typeof globalThis.navigator?.storage?.getDirectory !== "function" ||
+    typeof navigator.locks?.request !== "function" ||
+    typeof globalThis.indexedDB?.open !== "function" ||
+    typeof globalThis.crypto?.subtle?.digest !== "function" ||
+    typeof globalThis.ReadableStream !== "function" ||
+    typeof globalThis.Blob !== "function" ||
+    typeof globalThis.File !== "function" ||
+    typeof globalThis.AbortSignal !== "function" ||
+    typeof globalThis.crypto?.randomUUID !== "function"
   )
     throw new StorageError(
       "UNSUPPORTED",
       "Secure OPFS, Web Locks and IndexedDB required",
     );
-  const dir = await directory(name);
+  const dir = await directory(name, signal);
+  active(signal);
   const db = await openDB<Schema>(name, 1, {
     upgrade(db) {
       db.createObjectStore("entries");
@@ -68,8 +87,34 @@ class Local {
   close() {
     this.db.close();
   }
-  list() {
-    return this.db.getAll("entries");
+  async list() {
+    const tx = this.db.transaction("entries");
+    const [keys, rows] = await Promise.all([
+      tx.store.getAllKeys(),
+      tx.store.getAll(),
+      tx.done,
+    ]);
+    const seen = new Set<string>();
+    return rows.map((row, i) => {
+      const item = checked(keys[i], row);
+      if (seen.has(item.version)) corrupt("Duplicate version");
+      seen.add(item.version);
+      return item;
+    });
+  }
+  private async lookup(key: string) {
+    const row = await this.db.get("entries", key);
+    if (row === undefined) return;
+    checked(key, row);
+    // v0.1 rows have no redundant owner. Reject ambiguous legacy aliases.
+    if (
+      !row.integrity &&
+      (await this.db.getAll("entries")).some(
+        (r) => r?.version === row.version && r.key !== key,
+      )
+    )
+      corrupt("Ambiguous legacy version");
+    return row;
   }
   private lock(key: string, slot: "write" | "publish") {
     return this.name + ":" + slot + ":" + keyOf(key);
@@ -77,8 +122,7 @@ class Local {
 
   // Only the journal authorizes deletion. An absent catalog must never imply an empty volume.
   private async clean(id: string) {
-    if (!/^[a-f0-9-]{36}$/.test(id))
-      throw new StorageError("CORRUPT", "Bad journal entry");
+    if (!versionId(id)) throw new StorageError("CORRUPT", "Bad journal entry");
     try {
       await this.dir.removeEntry(id, { recursive: true });
     } catch (e) {
@@ -89,7 +133,7 @@ class Local {
   async recover() {
     for (const id of await this.db.getAllKeys("pending")) {
       const key = await this.db.get("pending", id);
-      if (!key) continue;
+      if (!versionId(id) || !key || !validKey(key)) continue;
       await navigator.locks.request(
         this.lock(key, "write"),
         { ifAvailable: true },
@@ -97,7 +141,9 @@ class Local {
           if (
             lock &&
             (await this.db.get("pending", id)) === key &&
-            (await this.db.get("entries", key))?.version !== id
+            !(await this.db.getAll("entries")).some(
+              (row) => row?.version === id,
+            )
           )
             await this.clean(id).catch(() => {}); // Leave the journal for a later open.
         },
@@ -109,13 +155,14 @@ class Local {
     version: string | undefined,
     use: (blob: Blob) => Promise<T>,
     signal?: AbortSignal,
+    full = false,
   ): Promise<T> {
     return navigator.locks.request(
       this.lock(key, "publish"),
       { mode: "shared", signal },
       async () => {
         active(signal);
-        const entry = await this.db.get("entries", key);
+        const entry = await this.lookup(key);
         if (!entry) throw new StorageError("NOT_FOUND", "Unknown file");
         match(entry, version);
         let blob: Blob;
@@ -131,17 +178,23 @@ class Local {
                 await this.dir.getDirectoryHandle(entry.version)
               ).getFileHandle("data")
             ).getFile();
-            blob = file.slice(0, file.size, entry.type);
+            blob = file;
           } catch (e) {
-            if (e instanceof DOMException && e.name === "NotFoundError")
+            if (
+              e instanceof DOMException &&
+              ["NotFoundError", "TypeMismatchError"].includes(e.name)
+            )
               throw new StorageError("CORRUPT", "Missing version", e);
             throw e;
           }
         }
-        if (blob.size !== entry.size)
-          throw new StorageError("CORRUPT", "Wrong file length");
+        await inspect(entry, blob, full, signal);
         active(signal);
-        return use(blob);
+        return use(
+          blob.type === entry.type
+            ? blob
+            : blob.slice(0, blob.size, entry.type),
+        );
       },
     );
   }
@@ -201,7 +254,7 @@ class Local {
       this.lock(key, "write"),
       { signal },
       async () => {
-        const old = await this.db.get("entries", key);
+        const old = await this.lookup(key);
         match(old, expectedVersion);
         if (!old) return false;
         await this.commit(key, signal, old);
@@ -240,12 +293,12 @@ class Local {
       this.lock(key, "write"),
       { signal },
       async () => {
-        const old = await this.db.get("entries", key);
+        const old = await this.lookup(key);
         match(old, expectedVersion);
         active(signal);
         const version = crypto.randomUUID();
         let bytes: Uint8Array<ArrayBuffer> | undefined;
-        let length: number;
+        let staged: Blob;
         try {
           if (backend === "opfs") {
             const tx = this.db.transaction("pending", "readwrite", strict);
@@ -253,7 +306,7 @@ class Local {
             const folder = await this.dir.getDirectoryHandle(version, {
               create: true,
             });
-            length = await stage(folder, "data", source, size, signal);
+            staged = await stage(folder, "data", source, size, signal);
           } else {
             if (source instanceof ReadableStream)
               throw new StorageError("INVALID", "Unexpected stream");
@@ -261,18 +314,24 @@ class Local {
               source instanceof Blob
                 ? new Uint8Array(await source.arrayBuffer())
                 : source;
-            length = bytes.length;
-            if (length !== known)
+            staged = new Blob([bytes]);
+            if (bytes.length !== known)
               throw new StorageError("CORRUPT", "Incomplete input");
           }
           const next: Entry = {
             key,
             version,
-            size: length,
+            size: staged.size,
             backend,
             type: source instanceof Blob ? source.type : "",
           };
-          await this.commit(key, signal, old, next, bytes);
+          await this.commit(
+            key,
+            signal,
+            old,
+            await seal(next, staged, signal),
+            bytes,
+          );
           return next;
         } catch (e) {
           // A failed acknowledgement must never delete a published file.

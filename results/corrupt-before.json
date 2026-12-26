@@ -1,0 +1,531 @@
+{
+  "revision": "68d9b8fd1651a851275975e08cf63d7ffb5b8c9d",
+  "hash": "26f24ac279d35ea6427ff64d3e8e3591650ce1adef97238d10027154061057dc",
+  "runs": [
+    {
+      "engine": "chromium",
+      "browser": "161.0.8219.4",
+      "rows": [
+        {
+          "name": "alias-read",
+          "status": "FAIL",
+          "reason": "aliased A returned 22"
+        },
+        {
+          "name": "alias-replace",
+          "status": "FAIL",
+          "reason": "B lost by replace of A"
+        },
+        {
+          "name": "alias-remove",
+          "status": "FAIL",
+          "reason": "B lost by remove of A"
+        },
+        {
+          "name": "legacy-alias-read",
+          "status": "FAIL",
+          "reason": "aliased A returned 22"
+        },
+        {
+          "name": "legacy-alias-replace",
+          "status": "FAIL",
+          "reason": "B lost by replace of A"
+        },
+        {
+          "name": "legacy-alias-remove",
+          "status": "FAIL",
+          "reason": "B lost by remove of A"
+        },
+        {
+          "name": "legacy-readable",
+          "status": "FAIL",
+          "reason": "store.verify is not a function"
+        },
+        {
+          "name": "integrity-null",
+          "status": "FAIL",
+          "reason": "invalid integrity metadata accepted"
+        },
+        {
+          "name": "integrity-hash",
+          "status": "FAIL",
+          "reason": "invalid integrity metadata accepted"
+        },
+        {
+          "name": "integrity-owner",
+          "status": "FAIL",
+          "reason": "invalid integrity metadata accepted"
+        },
+        {
+          "name": "journal-array",
+          "status": "FAIL",
+          "reason": "B returned CORRUPT after undefined"
+        },
+        {
+          "name": "orphan-preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "valid-recovery",
+          "detail": "clean",
+          "status": "PASS"
+        },
+        {
+          "name": "journal-other",
+          "status": "FAIL",
+          "reason": "B returned CORRUPT after undefined"
+        },
+        {
+          "name": "journal-current",
+          "status": "PASS"
+        },
+        {
+          "name": "journal-value",
+          "status": "FAIL",
+          "reason": "Invalid key or identifier"
+        },
+        {
+          "name": "journal-name",
+          "status": "FAIL",
+          "reason": "A requested file or directory could not be found at the time an operation was processed."
+        },
+        {
+          "name": "field-key",
+          "status": "FAIL",
+          "reason": "get 11 list [{\"key\":\"b\",\"version\":\"a7e9faeb-a466-4051-8145-7302e3fa9db9\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"68e6e93c-d515-46f7-93ed-2e77f9adc824\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"cf6071fe-923f-444b-a731-16550d336a15\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-version",
+          "status": "FAIL",
+          "reason": "get IO list [{\"key\":\"a\",\"version\":\"..\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"c1a60120-ea15-4fd1-bde9-17867a8d2932\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"bb00ad40-1948-455e-8e19-ed93a7e86736\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-size",
+          "status": "FAIL",
+          "reason": "get CORRUPT list [{\"key\":\"a\",\"version\":\"2c548001-7841-4b7d-a9ad-54eff9a3402b\",\"size\":-1,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"e8fec974-61ab-4a3b-bd0b-2320879201e9\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"3db13fb7-2d1f-47ff-b0d4-5dc208086b64\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-backend",
+          "status": "FAIL",
+          "reason": "get 11 list [{\"key\":\"a\",\"version\":\"c7587013-89dd-4f1c-8f07-111c6459ae3d\",\"size\":64,\"backend\":\"foreign\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"e5c68572-7f5d-424d-beeb-7ccdafd5851b\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"47f4f9e6-f16c-4ee2-8f7c-f3deda21b9e9\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-type",
+          "status": "FAIL",
+          "reason": "get 11 list [{\"key\":\"a\",\"version\":\"86f5e948-3bd0-455f-83b5-ff00c089d1aa\",\"size\":64,\"backend\":\"opfs\",\"type\":3},{\"key\":\"b\",\"version\":\"1ba67435-ca20-4c3c-9ad3-5aa051aa93ae\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"734f0fce-819b-4a2b-b59d-c13328075034\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "row-null",
+          "status": "FAIL",
+          "reason": "invalid entry returned NOT_FOUND"
+        },
+        {
+          "name": "row-number",
+          "status": "FAIL",
+          "reason": "invalid entry listed"
+        },
+        {
+          "name": "row-partial",
+          "status": "FAIL",
+          "reason": "invalid entry listed"
+        },
+        {
+          "name": "opfs-missing",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "opfs-short",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "opfs-same",
+          "status": "FAIL",
+          "reason": "unexpected 99"
+        },
+        {
+          "name": "opfs-wrong-type",
+          "status": "FAIL",
+          "reason": "unexpected IO"
+        },
+        {
+          "name": "idb-missing",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "idb-short",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "idb-same",
+          "status": "FAIL",
+          "reason": "unexpected 99"
+        },
+        {
+          "name": "idb-wrong-type",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "opfs-unchanged-clock",
+          "status": "FAIL",
+          "reason": "no explicit verifier"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "rows": [
+        {
+          "name": "alias-read",
+          "status": "FAIL",
+          "reason": "aliased A returned 22"
+        },
+        {
+          "name": "alias-replace",
+          "status": "FAIL",
+          "reason": "B lost by replace of A"
+        },
+        {
+          "name": "alias-remove",
+          "status": "FAIL",
+          "reason": "B lost by remove of A"
+        },
+        {
+          "name": "legacy-alias-read",
+          "status": "FAIL",
+          "reason": "aliased A returned 22"
+        },
+        {
+          "name": "legacy-alias-replace",
+          "status": "FAIL",
+          "reason": "B lost by replace of A"
+        },
+        {
+          "name": "legacy-alias-remove",
+          "status": "FAIL",
+          "reason": "B lost by remove of A"
+        },
+        {
+          "name": "legacy-readable",
+          "status": "FAIL",
+          "reason": "store.verify is not a function"
+        },
+        {
+          "name": "integrity-null",
+          "status": "FAIL",
+          "reason": "invalid integrity metadata accepted"
+        },
+        {
+          "name": "integrity-hash",
+          "status": "FAIL",
+          "reason": "invalid integrity metadata accepted"
+        },
+        {
+          "name": "integrity-owner",
+          "status": "FAIL",
+          "reason": "invalid integrity metadata accepted"
+        },
+        {
+          "name": "journal-array",
+          "status": "FAIL",
+          "reason": "B returned CORRUPT after undefined"
+        },
+        {
+          "name": "orphan-preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "valid-recovery",
+          "detail": "clean",
+          "status": "PASS"
+        },
+        {
+          "name": "journal-other",
+          "status": "FAIL",
+          "reason": "B returned CORRUPT after undefined"
+        },
+        {
+          "name": "journal-current",
+          "status": "PASS"
+        },
+        {
+          "name": "journal-value",
+          "status": "FAIL",
+          "reason": "Invalid key or identifier"
+        },
+        {
+          "name": "journal-name",
+          "status": "FAIL",
+          "reason": "Entry not found"
+        },
+        {
+          "name": "field-key",
+          "status": "FAIL",
+          "reason": "get 11 list [{\"key\":\"b\",\"version\":\"523f635b-1917-4a99-a757-8fc5c4b1d35f\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"208c0ab0-2365-4205-a593-82e3b3bfaf73\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"8bb81b1d-b955-4f6c-9db7-d446f8ccaf99\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-version",
+          "status": "FAIL",
+          "reason": "get IO list [{\"key\":\"a\",\"version\":\"..\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"19ca82ed-eaed-4a47-bda2-61b73965d7fd\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"8450f92d-70a6-4dad-a022-3fc621d4e5fa\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-size",
+          "status": "FAIL",
+          "reason": "get CORRUPT list [{\"key\":\"a\",\"version\":\"82e8a319-31f2-43ab-bb26-11b5236925b7\",\"size\":-1,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"cb877783-00ec-4e8e-8aac-5fe61926bf0b\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"cbde843f-861a-4d0e-ae0e-7a6abe13e5c2\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-backend",
+          "status": "FAIL",
+          "reason": "get 11 list [{\"key\":\"a\",\"version\":\"72651e68-400c-4c35-8d61-b8a30918b300\",\"size\":64,\"backend\":\"foreign\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"f4bb9ef4-3c54-422d-b4d9-94d3063183b3\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"944c329a-8496-41d4-8f60-821ad2ac5a77\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-type",
+          "status": "FAIL",
+          "reason": "get 11 list [{\"key\":\"a\",\"version\":\"12d98993-4572-4685-b468-65774ce9de03\",\"size\":64,\"backend\":\"opfs\",\"type\":3},{\"key\":\"b\",\"version\":\"9445dd2f-ed8a-4a7c-b179-a56468458cd5\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"33b44c11-33a2-4895-9134-0698182ba0f0\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "row-null",
+          "status": "FAIL",
+          "reason": "invalid entry returned NOT_FOUND"
+        },
+        {
+          "name": "row-number",
+          "status": "FAIL",
+          "reason": "invalid entry listed"
+        },
+        {
+          "name": "row-partial",
+          "status": "FAIL",
+          "reason": "invalid entry listed"
+        },
+        {
+          "name": "opfs-missing",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "opfs-short",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "opfs-same",
+          "status": "FAIL",
+          "reason": "unexpected 99"
+        },
+        {
+          "name": "opfs-wrong-type",
+          "status": "FAIL",
+          "reason": "unexpected IO"
+        },
+        {
+          "name": "idb-missing",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "idb-short",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "idb-same",
+          "status": "FAIL",
+          "reason": "unexpected 99"
+        },
+        {
+          "name": "idb-wrong-type",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "opfs-unchanged-clock",
+          "status": "FAIL",
+          "reason": "no explicit verifier"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "browser": "27.2",
+      "rows": [
+        {
+          "name": "alias-read",
+          "status": "FAIL",
+          "reason": "aliased A returned 22"
+        },
+        {
+          "name": "alias-replace",
+          "status": "FAIL",
+          "reason": "B lost by replace of A"
+        },
+        {
+          "name": "alias-remove",
+          "status": "FAIL",
+          "reason": "B lost by remove of A"
+        },
+        {
+          "name": "legacy-alias-read",
+          "status": "FAIL",
+          "reason": "aliased A returned 22"
+        },
+        {
+          "name": "legacy-alias-replace",
+          "status": "FAIL",
+          "reason": "B lost by replace of A"
+        },
+        {
+          "name": "legacy-alias-remove",
+          "status": "FAIL",
+          "reason": "B lost by remove of A"
+        },
+        {
+          "name": "legacy-readable",
+          "status": "FAIL",
+          "reason": "store.verify is not a function. (In 'store.verify(\"a\")', 'store.verify' is undefined)"
+        },
+        {
+          "name": "integrity-null",
+          "status": "FAIL",
+          "reason": "invalid integrity metadata accepted"
+        },
+        {
+          "name": "integrity-hash",
+          "status": "FAIL",
+          "reason": "invalid integrity metadata accepted"
+        },
+        {
+          "name": "integrity-owner",
+          "status": "FAIL",
+          "reason": "invalid integrity metadata accepted"
+        },
+        {
+          "name": "journal-array",
+          "status": "FAIL",
+          "reason": "B returned CORRUPT after undefined"
+        },
+        {
+          "name": "orphan-preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "valid-recovery",
+          "detail": "clean",
+          "status": "PASS"
+        },
+        {
+          "name": "journal-other",
+          "status": "FAIL",
+          "reason": "B returned CORRUPT after undefined"
+        },
+        {
+          "name": "journal-current",
+          "status": "PASS"
+        },
+        {
+          "name": "journal-value",
+          "status": "FAIL",
+          "reason": "Invalid key or identifier"
+        },
+        {
+          "name": "journal-name",
+          "status": "FAIL",
+          "reason": "The object can not be found here."
+        },
+        {
+          "name": "field-key",
+          "status": "FAIL",
+          "reason": "get 11 list [{\"key\":\"b\",\"version\":\"1486cc33-fbb9-47da-8054-91578e731ce8\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"b1eef288-8b92-40d3-b020-541421c7cbc5\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"f9d1f38a-41ab-4ebb-bdc2-1e936d604fff\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-version",
+          "status": "FAIL",
+          "reason": "get IO list [{\"key\":\"a\",\"version\":\"..\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"07d26f11-7f01-45b7-a18a-d4983a70775b\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"b44c6c0a-7c25-42ec-8794-d81ea9a7a6dd\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-size",
+          "status": "FAIL",
+          "reason": "get CORRUPT list [{\"key\":\"a\",\"version\":\"b74c6f6a-a17e-4eb2-a76a-713dc14e1b7f\",\"size\":-1,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"ae6340fe-3a7f-4b5c-bb2d-63fb45b61e1a\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"b20d8f33-f2c1-47a8-9266-231683269a22\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-backend",
+          "status": "FAIL",
+          "reason": "get 11 list [{\"key\":\"a\",\"version\":\"aef55523-583e-4ea1-be82-71411646cba0\",\"size\":64,\"backend\":\"foreign\",\"type\":\"\"},{\"key\":\"b\",\"version\":\"1b4675e2-a063-4c59-8873-860047578b0c\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"fe8a7a35-2e88-4550-8a84-dd8d70485457\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "field-type",
+          "status": "FAIL",
+          "reason": "get 11 list [{\"key\":\"a\",\"version\":\"49177f92-5ec4-4671-aa41-424e49949902\",\"size\":64,\"backend\":\"opfs\",\"type\":3},{\"key\":\"b\",\"version\":\"1cc497a8-ed47-4c20-9009-34ca88a857a5\",\"size\":64,\"backend\":\"opfs\",\"type\":\"\"},{\"key\":\"c\",\"version\":\"2f53efe3-ad7d-44f6-9e17-d01e20a5790f\",\"size\":64,\"backend\":\"indexeddb\",\"type\":\"\"}]"
+        },
+        {
+          "name": "row-null",
+          "status": "FAIL",
+          "reason": "invalid entry returned NOT_FOUND"
+        },
+        {
+          "name": "row-number",
+          "status": "FAIL",
+          "reason": "invalid entry listed"
+        },
+        {
+          "name": "row-partial",
+          "status": "FAIL",
+          "reason": "invalid entry listed"
+        },
+        {
+          "name": "opfs-missing",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "opfs-short",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "opfs-same",
+          "status": "FAIL",
+          "reason": "unexpected 99"
+        },
+        {
+          "name": "opfs-wrong-type",
+          "status": "FAIL",
+          "reason": "unexpected IO"
+        },
+        {
+          "name": "idb-missing",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "idb-short",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "idb-same",
+          "status": "FAIL",
+          "reason": "unexpected 99"
+        },
+        {
+          "name": "idb-wrong-type",
+          "detail": "CORRUPT",
+          "status": "PASS"
+        },
+        {
+          "name": "opfs-unchanged-clock",
+          "status": "FAIL",
+          "reason": "no explicit verifier"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

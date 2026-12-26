@@ -36,6 +36,8 @@ export interface FileStorage {
   save(key: string, input: Source, options?: WriteOptions): Promise<Entry>;
   /** Open the current local key or exact listed entry. Consume before replacement. */
   get(file: string | FileEntry, signal?: AbortSignal): Promise<Blob>;
+  /** Scan the entire confirmed local version. Legacy versions without a checksum reject. */
+  verify(file: string | Entry, signal?: AbortSignal): Promise<true>;
   /** Hold a local read lock until use settles. Never mutate the same key inside use. */
   withFile<T>(
     file: string | FileEntry,
@@ -97,6 +99,7 @@ export async function createFileStorage(
   const local = await connect(
     "hydra-files-v1-" + namespace,
     thresholdBytes,
+    signal,
   ).catch((e) => {
     throw failure(e, signal);
   });
@@ -167,6 +170,21 @@ export async function createFileStorage(
         return local.save(key, input, o);
       }, o?.signal),
     get: (file, s) => withFile(file, async (data) => data, s),
+    verify: (file, s) =>
+      run(() => {
+        if (typeof file !== "string")
+          check(
+            file && (file.backend === "indexeddb" || file.backend === "opfs"),
+            "local entry",
+          );
+        return local.read(
+          typeof file === "string" ? file : file.key,
+          typeof file === "string" ? undefined : keyOf(file.version),
+          async () => true as const,
+          s,
+          true,
+        );
+      }, s),
     withFile,
     remove: (key, o = {}) =>
       run(() => {

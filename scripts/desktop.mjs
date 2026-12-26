@@ -10,6 +10,13 @@ const port = 4161,
   base = "http://localhost:" + port + "/file-storage/";
 copyFileSync("lib/index.js", "dist/lib.js");
 copyFileSync("scripts/vendor-check.mjs", "dist/check.js");
+writeFileSync(
+  "dist/vendor.js",
+  `import {check} from './check.js';
+import {createFileStorage} from './lib.js';
+try { document.documentElement.dataset.libResult=JSON.stringify(await check(createFileStorage)) }
+catch(e) { document.documentElement.dataset.libResult=JSON.stringify({error:String(e),cause:String(e.cause),stack:e.stack}) }`,
+);
 const server = await preview({ preview: { port, strictPort: true } });
 const results = [];
 for (const channel of platform() === "darwin"
@@ -31,7 +38,7 @@ for (const channel of platform() === "darwin"
       method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(70000),
     });
     const { value } = await r.json();
     if (!r.ok) throw Error(value.message);
@@ -130,11 +137,20 @@ for (const channel of platform() === "darwin"
       row.rawStatus = String(row.subview.raw) === "2,3" ? "PASS" : "FAIL";
       assert.deepEqual(row.subview.compact, [2, 3]);
     }
-    row.library = await evaluate(async () => {
-      const { createFileStorage } = await import("/file-storage/lib.js");
-      const { check } = await import("/file-storage/check.js");
-      return check(createFileStorage);
+    // Execute as an application module. WebDriver's isolated realm has distinct constructors.
+    await evaluate(() => {
+      const script = document.createElement("script");
+      script.type = "module";
+      script.src = "/file-storage/vendor.js";
+      document.head.append(script);
+      return true;
     });
+    await wait(() => !!document.documentElement.dataset.libResult);
+    row.library = JSON.parse(
+      await evaluate(() => document.documentElement.dataset.libResult),
+    );
+    assert.equal(row.library.roundTrips, 6);
+    assert.equal(row.library.conflicts, 3);
     row.status = "PASS";
   } catch (e) {
     row.error = String(e).slice(0, 400);
