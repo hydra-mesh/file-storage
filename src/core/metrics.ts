@@ -88,7 +88,8 @@ export function row(
   error?: unknown,
 ): Row {
   let status: Status = "PASS";
-  if (error !== undefined) {
+  const failed = arguments.length === 4;
+  if (failed) {
     const name = error instanceof Error ? error.name : "";
     if (samples.length) status = "PARTIAL";
     else if (name === "NotSupportedError") status = "UNSUPPORTED";
@@ -113,7 +114,7 @@ export function row(
     p95Ms: percentile(times, 0.95),
     p99Ms: percentile(times, 0.99),
     mbps: median(samples.map((s) => (s.ms ? s.bytes / (1000 * s.ms) : 0))),
-    error: error === undefined ? undefined : String(error),
+    error: failed ? String(error) : undefined,
   };
 }
 

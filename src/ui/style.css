@@ -583,3 +583,39 @@ article button {
   margin-top: 16px;
   color: var(--green);
 }
+/* Flex line breaking also covers Firefox's CSS zoom/container-query interaction. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+.grid > aside {
+  flex: 1 1 270px;
+  min-width: 0;
+}
+.grid > div {
+  flex: 100 1 580px;
+  min-width: 0;
+}
+@media (min-width: 1051px) {
+  .grid > aside {
+    flex-basis: 282px;
+  }
+}
+@media (max-width: 1050px) {
+  .grid > aside {
+    flex-basis: 232px;
+  }
+  .grid > div {
+    flex-basis: 490px;
+  }
+}
+@media (max-width: 820px) {
+  .grid {
+    display: block;
+  }
+}
+@container (max-width:760px) {
+  .grid {
+    display: block;
+  }
+}

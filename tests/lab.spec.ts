@@ -143,3 +143,47 @@ test("large guard, cancellation, recovery and another successful run", async ({
     28,
   );
 });
+
+test("offline after load, concurrent tabs and reload", async ({
+  page,
+  baseURL,
+}) => {
+  const browserContext = page.context();
+  const other = await browserContext.newPage();
+  await other.goto(baseURL!);
+  await expect(other.locator("#use-memory")).toBeChecked();
+  const lock = "hydra-mesh-file-storage-phase1-fixtures-v1";
+  await other.evaluate(
+    (key) =>
+      new Promise<void>((resolve) => {
+        void navigator.locks.request(
+          key,
+          () =>
+            new Promise<void>((release) => {
+              window.addEventListener("done", () => release(), { once: true });
+              resolve();
+            }),
+        );
+      }),
+    lock,
+  );
+  await page.locator("#start").click();
+  await expect(page.locator("#status")).toContainText(
+    "Another storage benchmark",
+  );
+  await other.close();
+  await page.reload();
+  await expect(page.locator("#use-memory")).toBeChecked();
+  await page.locator("#start").click();
+  await expect(page.locator("#status")).toContainText("Klaar");
+  await browserContext.setOffline(true);
+  try {
+    await page.locator("#suites button").nth(6).click();
+    await page.locator("#start").click();
+    await expect(page.locator("#status")).toContainText("Klaar", {
+      timeout: 30000,
+    });
+  } finally {
+    await browserContext.setOffline(false);
+  }
+});
