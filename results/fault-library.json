@@ -1,0 +1,32 @@
+{
+  "revision": "406d950a60e270591c0039b73151fe7cbae28305",
+  "bundleSha256": "26f24ac279d35ea6427ff64d3e8e3591650ce1adef97238d10027154061057dc",
+  "platform": "linux",
+  "status": "PASS",
+  "tests": {
+    "twoTabs": {
+      "winners": 1,
+      "retry": "CONFLICT"
+    },
+    "cancelQueued": "ABORTED",
+    "tabLoss": "old",
+    "abortTransaction": "IO",
+    "quota": "QUOTA",
+    "overQuotaRead": "old",
+    "truncated": "CORRUPT",
+    "missing": "CORRUPT",
+    "published": {
+      "active": "new",
+      "rewrite": true
+    },
+    "staged": {
+      "active": "old",
+      "rewrite": true
+    },
+    "write": {
+      "active": "old",
+      "rewrite": true
+    }
+  },
+  "chromium": "161.0.8219.4"
+}
