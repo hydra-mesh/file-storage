@@ -1,1 +1,27 @@
-{"name":"hydra-file-storage-lab","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc && vite build","test":"vitest run src","check":"tsc --noEmit","e2e":"playwright test"},"dependencies":{"@hydra-mesh/brand":"https://codeload.github.com/hydra-mesh/brand/tar.gz/b229e93b1b0d4abc189ca8d7bb0b669104193e28","idb":"^8.0.4","lucide":"^1.96.0"},"devDependencies":{"@axe-core/playwright":"^4.14.1","@playwright/test":"^1.66.1","@types/node":"^26.6.12","fast-check":"^5.0.1","prettier":"^3.10.3","typescript":"^5.9.3","vite":"^8.4.6","vitest":"^5.1.2"}}
+{
+  "name": "hydra-file-storage-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run src",
+    "check": "tsc --noEmit",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@hydra-mesh/brand": "https://codeload.github.com/hydra-mesh/brand/tar.gz/b229e93b1b0d4abc189ca8d7bb0b669104193e28",
+    "idb": "^8.0.4",
+    "lucide": "^1.96.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "fast-check": "^5.0.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

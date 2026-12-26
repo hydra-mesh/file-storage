@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Opslagbenchmark · Hydra Mesh</title>
+    <link rel="icon" href="/tand.svg" />
+  </head>
+  <body class="hydra">
+    <header>
+      <div class="wrap">
+        <div class="brand"><img alt="" src="/tand.svg" />Hydra Mesh</div>
+        <span class="divider"></span><span class="product">File Storage</span>
+        <nav>
+          <button id="info">
+            <i data-lucide="monitor"></i><span id="browser">Browser</span
+            ><i data-lucide="chevron-down"></i>
+          </button>
+          <a
+            aria-label="Broncode op GitHub"
+            href="https://github.com/hydra-mesh/file-storage"
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M12 .7a11.5 11.5 0 0 0-3.63 22.4c.58.1.79-.25.79-.56v-2.14c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.6.23 2.78.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.43-2.71 5.4-5.28 5.69.42.36.79 1.06.79 2.14v3.16c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"
+              /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <h1>Opslagbenchmark</h1>
+        <p>Vergelijk de snelheid van lokale opslag in je browser.</p>
+      </div>
+      <div class="grid">
+        <aside>
+          <h2>Testsuites</h2>
+          <div id="suites"></div>
+        </aside>
+        <div>
+          <section class="card">
+            <div class="intro">
+              <span class="emblem" id="icon"></span>
+              <div>
+                <h2 id="title"></h2>
+                <p id="description"></p>
+              </div>
+            </div>
+            <fieldset id="options">
+              <legend>Opslagmethoden</legend>
+              <div id="choices"></div>
+              <div class="fields">
+                <label>Bestandsgrootte<select id="size"></select></label>
+                <label
+                  >Bestanden<input id="count" type="number" min="1" max="10000"
+                /></label>
+                <label
+                  >Herhalingen<input
+                    id="repeats"
+                    type="number"
+                    min="1"
+                    max="100"
+                /></label>
+              </div>
+              <details>
+                <summary>
+                  <i data-lucide="sliders-horizontal"></i>Geavanceerde
+                  instellingen<i data-lucide="chevron-down"></i>
+                </summary>
+                <div class="fields">
+                  <label>Toegangspatroon<select id="pattern"></select></label>
+                  <label>Blokgrootte<select id="chunk"></select></label>
+                  <label
+                    >Taken per worker<input
+                      id="concurrency"
+                      type="number"
+                      min="1"
+                      max="16"
+                  /></label>
+                  <label
+                    >RAM-limiet (MiB)<input
+                      id="memory"
+                      type="number"
+                      min="8"
+                      max="512"
+                  /></label>
+                  <label
+                    >Opslaglimiet (MiB)<input
+                      id="storage"
+                      type="number"
+                      min="1"
+                      max="65536"
+                  /></label>
+                  <label
+                    >Cache (MiB)<input
+                      id="cache"
+                      type="number"
+                      min="0"
+                      max="128"
+                  /></label>
+                </div>
+                <label
+                  ><input id="compressible" type="checkbox" /> Goed
+                  comprimeerbare gegevens</label
+                >
+                <p>
+                  Elke methode draait apart in één worker. De browser kan zelf
+                  extra geheugen gebruiken.
+                </p>
+              </details>
+            </fieldset>
+            <div class="actions">
+              <div id="cost"></div>
+              <button id="start" class="hydra-button">
+                <i data-lucide="play"></i>Start benchmark
+              </button>
+            </div>
+            <div id="status" role="status"></div>
+            <progress hidden></progress>
+          </section>
+          <div class="privacy">
+            <span
+              ><i data-lucide="shield-check"></i>Alle gegevens blijven op dit
+              apparaat.</span
+            ><button id="clean">
+              <i data-lucide="trash-2"></i>Testdata wissen
+            </button>
+          </div>
+        </div>
+      </div>
+      <section class="results" aria-labelledby="results">
+        <div class="toolbar">
+          <h2 id="results">Resultaten</h2>
+          <button id="import">
+            <i data-lucide="upload"></i>JSON importeren</button
+          ><input id="file" type="file" accept=".json" hidden />
+          <button id="save" disabled>
+            <i data-lucide="download"></i>Exporteren
+          </button>
+        </div>
+        <p id="empty">
+          Start een test of importeer een eerder rapport om resultaten te
+          vergelijken.
+        </p>
+        <div id="reports"></div>
+      </section>
+    </main>
+    <dialog>
+      <form method="dialog">
+        <button aria-label="Sluiten"><i data-lucide="x"></i></button>
+      </form>
+      <h2>Browser en opslag</h2>
+      <div id="caps"></div>
+    </dialog>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+<svg color="#DDCFB9" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 91 80" data-head="tand" role="img" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<title>Tand</title>
+<path d="M4 55C1 43 9 29 22 31Q31 34 34 28M53 19Q58 4 72 3Q67 11 67 21M64 26C92 35 88 61 53 66"/>
+<g data-part="jaw" ><path d="M5 55Q13 49 23 51T44 52M9 54Q10 80 38 70L53 66M18 51L20 62Q25 64 29 62L31 53"/></g>
+
+<g data-part="awake" ><circle cx="41" cy="27" r="8"/><circle cx="57" cy="29" r="8"/><path d="M40 23h1M56 25h1"/></g>
+<g data-part="sleep" display="none"><path d="M34 28Q41 17 53 19M37 31q5 7 10 0M52 33q5 7 10 0"/></g>
+</svg>
