@@ -43,19 +43,31 @@ async function cancelled() {
 
 async function quota() {
   const file = await (await directory()).getFileHandle("old");
-  let writer: FileSystemWritableFileStream | undefined;
-  try {
-    writer = await file.createWritable();
-    await writer.write(new Uint8Array(8 * 1024 ** 2));
-    await writer.close();
-    throw new Error("8 MiB write exceeded artificial quota without failing");
-  } catch (error) {
-    if (!(error instanceof DOMException && error.name === "QuotaExceededError"))
-      throw error;
-  } finally {
-    await writer?.abort().catch(() => undefined);
+  // A large transfer may lose its pipe before Chromium surfaces the quota error.
+  // Repeat with small blocks and require an explicit quota rejection on that path.
+  const reasons = [];
+  for (const chunk of [8 * 1024 ** 2, 32 * 1024]) {
+    const writer = await file.createWritable();
+    try {
+      const part = new Uint8Array(chunk);
+      for (let total = 0; total < 8 * 1024 ** 2; total += chunk)
+        await writer.write(part);
+      await writer.close();
+      throw new Error("8 MiB write exceeded artificial quota without failing");
+    } catch (error) {
+      if (!(error instanceof DOMException)) throw error;
+      const pipeClosed =
+        chunk === 8 * 1024 ** 2 &&
+        error.name === "AbortError" &&
+        error.message.includes("data pipe");
+      if (!pipeClosed && error.name !== "QuotaExceededError") throw error;
+      reasons.push({ chunk, reason: error.name });
+    } finally {
+      await writer.abort().catch(() => undefined);
+    }
+    await expectOld();
   }
-  await expectOld();
+  return reasons;
 }
 
 async function migration() {

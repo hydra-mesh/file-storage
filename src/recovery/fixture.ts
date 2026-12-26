@@ -96,10 +96,22 @@ export async function reset() {
       .then((root) => removeEntry(root, namespace)),
     new Promise<void>((resolve, reject) => {
       const request = indexedDB.deleteDatabase(namespace);
-      request.onsuccess = () => resolve();
-      request.onerror = () => reject(request.error);
-      request.onblocked = () =>
-        reject(new Error("Close other recovery tabs and retry"));
+      // Allow briefly blocked, already-closing WebKit connections to drain.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      request.onsuccess = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      request.onerror = () => {
+        clearTimeout(timer);
+        reject(request.error);
+      };
+      request.onblocked = () => {
+        timer ??= setTimeout(
+          () => reject(new Error("Close other recovery tabs and retry")),
+          3000,
+        );
+      };
     }),
   ]);
   for (const result of results)

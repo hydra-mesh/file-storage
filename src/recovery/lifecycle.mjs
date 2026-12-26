@@ -182,7 +182,7 @@ async function tests(type, context, browser) {
         origin,
         quotaSize: 1024 ** 2,
       });
-      await page.evaluate(() => window.lab.quota());
+      return await page.evaluate(() => window.lab.quota());
     } finally {
       await cdp.send("Storage.overrideQuotaForOrigin", { origin });
       await cdp.detach();
