@@ -1,4 +1,6 @@
 // Local experiment only. Two independent profiles and an ephemeral loopback relay.
+import { createServer } from "node:http";
+import { once } from "node:events";
 import { chromium } from "playwright";
 import { build } from "vite";
 import { randomBytes, randomUUID, createHash } from "node:crypto";
@@ -56,6 +58,7 @@ const report = {
   cpu: cpus()[0].model,
   logical: cpus().length,
   browser: "",
+  ice: "host only, loopback HTTP and WebSocket servers",
   status: "PARTIAL",
   runs: [],
   errors: [],
@@ -72,6 +75,21 @@ const credentials = {
 };
 const persist = () =>
   writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
+const server = createServer((req, res) => {
+  if (req.url === "/network.js" || req.url === "/sink.js") {
+    res.setHeader("content-type", "text/javascript");
+    res.end(req.url === "/network.js" ? network : consumer);
+  } else if (req.url === "/") {
+    res.setHeader("content-type", "text/html");
+    res.end("<!doctype html><title>Local peer</title>");
+  } else {
+    res.writeHead(404);
+    res.end();
+  }
+});
+server.listen(0, "127.0.0.1");
+await once(server, "listening");
+const origin = "http://127.0.0.1:" + server.address().port + "/";
 async function launch() {
   const browser = await chromium.launch();
   browsers.push(browser);
@@ -80,21 +98,6 @@ async function launch() {
   const page = await browser.newPage();
   pages.push(page);
   page.on("pageerror", (e) => report.errors.push(e.name));
-  const origin = "http://127.0.0.1:4197/";
-  await page.route("**/*", (route) => {
-    const name = route.request().url();
-    if (name === origin)
-      return route.fulfill({
-        contentType: "text/html",
-        body: "<!doctype html><title>Local peer</title>",
-      });
-    if (name === origin + "network.js" || name === origin + "sink.js")
-      return route.fulfill({
-        contentType: "text/javascript",
-        body: name.endsWith("network.js") ? network : consumer,
-      });
-    return route.abort();
-  });
   await page.goto(origin);
 }
 async function rss() {
@@ -222,7 +225,7 @@ try {
   }
   for (const failure of ["cancel", "interrupted"]) {
     await trial(failure, 1, 4 * 2 ** 20 + 653);
-    await trial("resume", 1, 4 * 2 ** 20 + 653);
+    await trial("resume", failure === "cancel" ? 1 : 2, 4 * 2 ** 20 + 653);
   }
   await Promise.all(
     pages.map((p) =>
@@ -246,5 +249,6 @@ try {
 } finally {
   persist();
   await Promise.allSettled(browsers.map((b) => b.close()));
+  server.close();
   await relay.close();
 }
