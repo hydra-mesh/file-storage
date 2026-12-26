@@ -2,7 +2,7 @@
 
 Eén browser-API voor lokale bestanden en bestanden uit aangemelde modelbibliotheken. De library vereist HTTPS of localhost, werkende OPFS, IndexedDB en Web Locks. **0.2.0 is een interne kandidaat** voor integratie. Het pakket is niet op npm gepubliceerd.
 
-[API en garanties](src/library/README.md) · [Testverslag](tests/library.md) · [Opslagbesluit](DECISIONS.md) · [Publieke benchmark](https://hydra-mesh.github.io/file-storage/)
+[API en garanties](src/library/README.md) · [Stresstest 0.2](tests/deep.md) · [Testverslag 0.1](tests/library.md) · [Opslagbesluit](DECISIONS.md) · [Publieke benchmark](https://hydra-mesh.github.io/file-storage/)
 
 ## Installeren en gebruiken
 
@@ -30,6 +30,8 @@ try {
 ```
 
 Dezelfde sleutel opnieuw opslaan vervangt de versie. Gebruik `expectedVersion: null` voor uitsluitend aanmaken. Voor onmisbare gegevens blijft een onafhankelijke kopie nodig. De browser of gebruiker kan de volledige lokale opslag wissen.
+
+Voor nieuwe lokale bestanden controleert `await storage.verify(entry)` de volledige inhoud. Gebruik dit vóór verzending van grote modellen. Bij bestanden groter dan 4 MiB met ongewijzigde tijdstempel vermijdt de standaard OPFS-leesroute een volledige scan. Lees de [garanties en beperkingen](src/library/README.md).
 
 ## Onderzoek en benchmark
 

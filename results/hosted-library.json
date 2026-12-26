@@ -1,0 +1,281 @@
+{
+  "desktopRun": 52017154470,
+  "androidRun": 52017148793,
+  "revision": "17d588578d178c89af1ada17fab630428603660c",
+  "desktop": [
+    {
+      "channel": "chrome",
+      "platform": "linux",
+      "release": "7.0.0-1021-aws",
+      "revision": "17d588578d178c89af1ada17fab630428603660c",
+      "status": "PASS",
+      "version": "159.0.8154.58",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "subview": {
+        "raw": [
+          2,
+          3
+        ],
+        "compact": [
+          2,
+          3
+        ]
+      },
+      "rawStatus": "PASS",
+      "library": {
+        "roundTrips": 6,
+        "conflicts": 3,
+        "shortStream": "preserved",
+        "spikeCycles": 32
+      },
+      "checks": 12
+    },
+    {
+      "channel": "msedge",
+      "platform": "linux",
+      "release": "7.0.0-1021-aws",
+      "revision": "17d588578d178c89af1ada17fab630428603660c",
+      "status": "PASS",
+      "version": "159.0.4402.55",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "subview": {
+        "raw": [
+          2,
+          3
+        ],
+        "compact": [
+          2,
+          3
+        ]
+      },
+      "rawStatus": "PASS",
+      "library": {
+        "roundTrips": 6,
+        "conflicts": 3,
+        "shortStream": "preserved",
+        "spikeCycles": 32
+      },
+      "checks": 12
+    },
+    {
+      "channel": "firefox",
+      "platform": "linux",
+      "release": "7.0.0-1021-aws",
+      "revision": "17d588578d178c89af1ada17fab630428603660c",
+      "status": "PASS",
+      "version": "162.0",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
+      "subview": {
+        "compact": [
+          2,
+          3
+        ],
+        "raw": [
+          2,
+          3
+        ]
+      },
+      "rawStatus": "PASS",
+      "library": {
+        "roundTrips": 6,
+        "conflicts": 3,
+        "shortStream": "preserved",
+        "spikeCycles": 32
+      },
+      "checks": 12
+    },
+    {
+      "channel": "chrome",
+      "platform": "win32",
+      "release": "10.0.26100",
+      "revision": "17d588578d178c89af1ada17fab630428603660c",
+      "status": "PASS",
+      "version": "159.0.8154.59",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "subview": {
+        "raw": [
+          2,
+          3
+        ],
+        "compact": [
+          2,
+          3
+        ]
+      },
+      "rawStatus": "PASS",
+      "library": {
+        "roundTrips": 6,
+        "conflicts": 3,
+        "shortStream": "preserved",
+        "spikeCycles": 32
+      },
+      "checks": 12
+    },
+    {
+      "channel": "msedge",
+      "platform": "win32",
+      "release": "10.0.26100",
+      "revision": "17d588578d178c89af1ada17fab630428603660c",
+      "status": "PASS",
+      "version": "159.0.4402.55",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "subview": {
+        "raw": [
+          2,
+          3
+        ],
+        "compact": [
+          2,
+          3
+        ]
+      },
+      "rawStatus": "PASS",
+      "library": {
+        "roundTrips": 6,
+        "conflicts": 3,
+        "shortStream": "preserved",
+        "spikeCycles": 32
+      },
+      "checks": 12
+    },
+    {
+      "channel": "firefox",
+      "platform": "win32",
+      "release": "10.0.26100",
+      "revision": "17d588578d178c89af1ada17fab630428603660c",
+      "status": "PASS",
+      "version": "162.0",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+      "subview": {
+        "compact": [
+          2,
+          3
+        ],
+        "raw": [
+          2,
+          3
+        ]
+      },
+      "rawStatus": "PASS",
+      "library": {
+        "roundTrips": 6,
+        "conflicts": 3,
+        "shortStream": "preserved",
+        "spikeCycles": 32
+      },
+      "checks": 12
+    },
+    {
+      "channel": "chrome",
+      "platform": "darwin",
+      "release": "24.6.0",
+      "revision": "17d588578d178c89af1ada17fab630428603660c",
+      "status": "PASS",
+      "version": "159.0.8154.59",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "subview": {
+        "raw": [
+          2,
+          3
+        ],
+        "compact": [
+          2,
+          3
+        ]
+      },
+      "rawStatus": "PASS",
+      "library": {
+        "roundTrips": 6,
+        "conflicts": 3,
+        "shortStream": "preserved",
+        "spikeCycles": 32
+      },
+      "checks": 12
+    },
+    {
+      "channel": "safari",
+      "platform": "darwin",
+      "release": "24.6.0",
+      "revision": "17d588578d178c89af1ada17fab630428603660c",
+      "status": "PASS",
+      "version": "27.2",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "subview": {
+        "raw": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "compact": [
+          2,
+          3
+        ]
+      },
+      "rawStatus": "FAIL",
+      "library": {
+        "roundTrips": 6,
+        "conflicts": 3,
+        "shortStream": "preserved",
+        "spikeCycles": 32
+      },
+      "checks": 12
+    },
+    {
+      "channel": "firefox",
+      "platform": "darwin",
+      "release": "24.6.0",
+      "revision": "17d588578d178c89af1ada17fab630428603660c",
+      "status": "PASS",
+      "version": "162.0",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+      "subview": {
+        "compact": [
+          2,
+          3
+        ],
+        "raw": [
+          2,
+          3
+        ]
+      },
+      "rawStatus": "PASS",
+      "library": {
+        "roundTrips": 6,
+        "conflicts": 3,
+        "shortStream": "preserved",
+        "spikeCycles": 32
+      },
+      "checks": 12
+    }
+  ],
+  "android": [
+    {
+      "os": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys",
+      "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+      "roundTrips": 6,
+      "conflicts": 3,
+      "shortStream": "preserved",
+      "spikeCycles": 32,
+      "status": "PASS"
+    },
+    {
+      "os": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+      "ua": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+      "roundTrips": 6,
+      "conflicts": 3,
+      "shortStream": "preserved",
+      "spikeCycles": 32,
+      "status": "PASS"
+    },
+    {
+      "os": "google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.D1/13818094:user/release-keys",
+      "ua": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Mobile Safari/537.36",
+      "roundTrips": 6,
+      "conflicts": 3,
+      "shortStream": "preserved",
+      "spikeCycles": 32,
+      "status": "PASS"
+    }
+  ]
+}

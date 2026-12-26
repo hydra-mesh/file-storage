@@ -1,0 +1,1143 @@
+{
+  "revision": "17d588578d178c89af1ada17fab630428603660c",
+  "bundleSha256": "12e88466e6257441276af2012f6e4fd51eb7696becaa2f0c08db43fdc7a9f374",
+  "os": [
+    "linux",
+    "6.18.64"
+  ],
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cycles": 9,
+  "runs": [
+    {
+      "name": "chromium",
+      "status": "PASS",
+      "samples": [
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 37.59999999962747,
+            "p95": 37,
+            "max": 37
+          },
+          "queued": 64,
+          "abortQueueMs": 0.8000000007450581,
+          "duringPause": {
+            "width": 64,
+            "ms": 231.09999999962747,
+            "p95": 228.09999999962747,
+            "max": 228.90000000037253
+          },
+          "pauseMs": 1001.1000000014901,
+          "abortProducerMs": 4,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 47.600000001490116,
+            "p95": 47.09999999962747,
+            "max": 47.09999999962747
+          },
+          "heartbeat": {
+            "ticks": 61,
+            "maxGapMs": 32.80000000074506
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 39.40000000037253,
+            "p95": 38.90000000037253,
+            "max": 38.90000000037253
+          },
+          "queued": 16,
+          "abortQueueMs": 0.10000000149011612,
+          "duringPause": {
+            "width": 16,
+            "ms": 59.90000000037253,
+            "p95": 59.30000000074506,
+            "max": 59.30000000074506
+          },
+          "pauseMs": 1003.5,
+          "abortProducerMs": 2.800000000745058,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 47.40000000037253,
+            "p95": 46.80000000074506,
+            "max": 46.80000000074506
+          },
+          "heartbeat": {
+            "ticks": 62,
+            "maxGapMs": 29
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 54.40000000037253,
+            "p95": 54.19999999925494,
+            "max": 54.19999999925494
+          },
+          "queued": 32,
+          "abortQueueMs": 0.19999999925494194,
+          "duringPause": {
+            "width": 32,
+            "ms": 144.5,
+            "p95": 142.30000000074506,
+            "max": 142.40000000037253
+          },
+          "pauseMs": 1000.2999999988824,
+          "abortProducerMs": 3,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 36.90000000037253,
+            "p95": 36.59999999962747,
+            "max": 36.59999999962747
+          },
+          "heartbeat": {
+            "ticks": 62,
+            "maxGapMs": 27.09999999962747
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 38.70000000111759,
+            "p95": 38.20000000111759,
+            "max": 38.20000000111759
+          },
+          "queued": 64,
+          "abortQueueMs": 0.40000000037252903,
+          "duringPause": {
+            "width": 64,
+            "ms": 259.09999999962747,
+            "p95": 255.7000000011176,
+            "max": 255.7999999988824
+          },
+          "pauseMs": 1002.2000000011176,
+          "abortProducerMs": 12.200000001117587,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 37.69999999925494,
+            "p95": 37.29999999888241,
+            "max": 37.29999999888241
+          },
+          "heartbeat": {
+            "ticks": 61,
+            "maxGapMs": 39.5
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 34.20000000111759,
+            "p95": 33.80000000074506,
+            "max": 33.80000000074506
+          },
+          "queued": 16,
+          "abortQueueMs": 0.09999999962747097,
+          "duringPause": {
+            "width": 16,
+            "ms": 80.29999999888241,
+            "p95": 79.5,
+            "max": 79.5
+          },
+          "pauseMs": 1002.5999999996275,
+          "abortProducerMs": 2.099999999627471,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 33.5,
+            "p95": 33.100000001490116,
+            "max": 33.100000001490116
+          },
+          "heartbeat": {
+            "ticks": 61,
+            "maxGapMs": 22.700000001117587
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 33.79999999888241,
+            "p95": 33.40000000037253,
+            "max": 33.40000000037253
+          },
+          "queued": 32,
+          "abortQueueMs": 0.30000000074505806,
+          "duringPause": {
+            "width": 32,
+            "ms": 173.19999999925494,
+            "p95": 171.40000000037253,
+            "max": 171.59999999962747
+          },
+          "pauseMs": 1000.6999999992549,
+          "abortProducerMs": 12.200000001117587,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 39.5,
+            "p95": 39.20000000111759,
+            "max": 39.20000000111759
+          },
+          "heartbeat": {
+            "ticks": 59,
+            "maxGapMs": 65.29999999888241
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 40.20000000111759,
+            "p95": 39.80000000074506,
+            "max": 39.80000000074506
+          },
+          "queued": 64,
+          "abortQueueMs": 1,
+          "duringPause": {
+            "width": 64,
+            "ms": 258.5,
+            "p95": 254.60000000149012,
+            "max": 254.7000000011176
+          },
+          "pauseMs": 1000.2999999988824,
+          "abortProducerMs": 8.700000001117587,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 50.40000000037253,
+            "p95": 49.80000000074506,
+            "max": 49.80000000074506
+          },
+          "heartbeat": {
+            "ticks": 61,
+            "maxGapMs": 46.70000000111759
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 36.59999999962747,
+            "p95": 36,
+            "max": 36
+          },
+          "queued": 16,
+          "abortQueueMs": 0.40000000037252903,
+          "duringPause": {
+            "width": 16,
+            "ms": 75.39999999850988,
+            "p95": 74.29999999888241,
+            "max": 74.29999999888241
+          },
+          "pauseMs": 1000.7999999988824,
+          "abortProducerMs": 2.400000000372529,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 38.69999999925494,
+            "p95": 38.30000000074506,
+            "max": 38.30000000074506
+          },
+          "heartbeat": {
+            "ticks": 61,
+            "maxGapMs": 22.90000000037253
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 33.70000000111759,
+            "p95": 33.20000000111759,
+            "max": 33.20000000111759
+          },
+          "queued": 32,
+          "abortQueueMs": 0.19999999925494194,
+          "duringPause": {
+            "width": 32,
+            "ms": 132.59999999962747,
+            "p95": 130.90000000037253,
+            "max": 130.90000000037253
+          },
+          "pauseMs": 1000,
+          "abortProducerMs": 3.199999999254942,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 46.899999998509884,
+            "p95": 46.399999998509884,
+            "max": 46.399999998509884
+          },
+          "heartbeat": {
+            "ticks": 61,
+            "maxGapMs": 31.5
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        }
+      ],
+      "errors": [],
+      "browser": "161.0.8219.4"
+    },
+    {
+      "name": "firefox",
+      "status": "PASS",
+      "samples": [
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 81,
+            "p95": 74,
+            "max": 74
+          },
+          "queued": 64,
+          "abortQueueMs": 1,
+          "duringPause": {
+            "width": 64,
+            "ms": 556,
+            "p95": 502,
+            "max": 512
+          },
+          "pauseMs": 1000,
+          "abortProducerMs": 8,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 82,
+            "p95": 81,
+            "max": 81
+          },
+          "heartbeat": {
+            "ticks": 61,
+            "maxGapMs": 79
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 78,
+            "p95": 73,
+            "max": 73
+          },
+          "queued": 16,
+          "abortQueueMs": 1,
+          "duringPause": {
+            "width": 16,
+            "ms": 114,
+            "p95": 114,
+            "max": 114
+          },
+          "pauseMs": 1001,
+          "abortProducerMs": 15,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 69,
+            "p95": 69,
+            "max": 69
+          },
+          "heartbeat": {
+            "ticks": 64,
+            "maxGapMs": 26
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 67,
+            "p95": 65,
+            "max": 65
+          },
+          "queued": 32,
+          "abortQueueMs": 1,
+          "duringPause": {
+            "width": 32,
+            "ms": 257,
+            "p95": 235,
+            "max": 236
+          },
+          "pauseMs": 1001,
+          "abortProducerMs": 7,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 63,
+            "p95": 63,
+            "max": 63
+          },
+          "heartbeat": {
+            "ticks": 62,
+            "maxGapMs": 41
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 79,
+            "p95": 79,
+            "max": 79
+          },
+          "queued": 64,
+          "abortQueueMs": 1,
+          "duringPause": {
+            "width": 64,
+            "ms": 540,
+            "p95": 528,
+            "max": 535
+          },
+          "pauseMs": 1001,
+          "abortProducerMs": 10,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 82,
+            "p95": 81,
+            "max": 81
+          },
+          "heartbeat": {
+            "ticks": 66,
+            "maxGapMs": 35
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 60,
+            "p95": 60,
+            "max": 60
+          },
+          "queued": 16,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 16,
+            "ms": 128,
+            "p95": 127,
+            "max": 127
+          },
+          "pauseMs": 1001,
+          "abortProducerMs": 25,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 72,
+            "p95": 71,
+            "max": 71
+          },
+          "heartbeat": {
+            "ticks": 63,
+            "maxGapMs": 31
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 74,
+            "p95": 73,
+            "max": 73
+          },
+          "queued": 32,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 32,
+            "ms": 269,
+            "p95": 265,
+            "max": 267
+          },
+          "pauseMs": 1004,
+          "abortProducerMs": 22,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 73,
+            "p95": 72,
+            "max": 72
+          },
+          "heartbeat": {
+            "ticks": 65,
+            "maxGapMs": 27
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 79,
+            "p95": 78,
+            "max": 78
+          },
+          "queued": 64,
+          "abortQueueMs": 1,
+          "duringPause": {
+            "width": 64,
+            "ms": 469,
+            "p95": 446,
+            "max": 456
+          },
+          "pauseMs": 1001,
+          "abortProducerMs": 8,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 64,
+            "p95": 63,
+            "max": 63
+          },
+          "heartbeat": {
+            "ticks": 61,
+            "maxGapMs": 41
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 60,
+            "p95": 59,
+            "max": 59
+          },
+          "queued": 16,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 16,
+            "ms": 159,
+            "p95": 155,
+            "max": 155
+          },
+          "pauseMs": 1001,
+          "abortProducerMs": 11,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 81,
+            "p95": 79,
+            "max": 79
+          },
+          "heartbeat": {
+            "ticks": 66,
+            "maxGapMs": 23
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 95,
+            "p95": 95,
+            "max": 95
+          },
+          "queued": 32,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 32,
+            "ms": 218,
+            "p95": 213,
+            "max": 216
+          },
+          "pauseMs": 1001,
+          "abortProducerMs": 12,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 73,
+            "p95": 71,
+            "max": 71
+          },
+          "heartbeat": {
+            "ticks": 65,
+            "maxGapMs": 23
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        }
+      ],
+      "errors": [],
+      "browser": "162.0.1"
+    },
+    {
+      "name": "webkit",
+      "status": "PASS",
+      "samples": [
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 67,
+            "p95": 66,
+            "max": 66
+          },
+          "queued": 64,
+          "abortQueueMs": 1,
+          "duringPause": {
+            "width": 64,
+            "ms": 464,
+            "p95": 454,
+            "max": 455
+          },
+          "pauseMs": 1000,
+          "abortProducerMs": 5,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 61,
+            "p95": 61,
+            "max": 61
+          },
+          "heartbeat": {
+            "ticks": 51,
+            "maxGapMs": 77
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 58,
+            "p95": 57,
+            "max": 57
+          },
+          "queued": 16,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 16,
+            "ms": 105,
+            "p95": 104,
+            "max": 104
+          },
+          "pauseMs": 1000,
+          "abortProducerMs": 5,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 58,
+            "p95": 57,
+            "max": 57
+          },
+          "heartbeat": {
+            "ticks": 55,
+            "maxGapMs": 28
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 62,
+            "p95": 61,
+            "max": 61
+          },
+          "queued": 32,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 32,
+            "ms": 210,
+            "p95": 203,
+            "max": 203
+          },
+          "pauseMs": 1000,
+          "abortProducerMs": 8,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 64,
+            "p95": 63,
+            "max": 63
+          },
+          "heartbeat": {
+            "ticks": 56,
+            "maxGapMs": 35
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 61,
+            "p95": 61,
+            "max": 61
+          },
+          "queued": 64,
+          "abortQueueMs": 1,
+          "duringPause": {
+            "width": 64,
+            "ms": 441,
+            "p95": 437,
+            "max": 438
+          },
+          "pauseMs": 1001,
+          "abortProducerMs": 6,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 79,
+            "p95": 78,
+            "max": 78
+          },
+          "heartbeat": {
+            "ticks": 51,
+            "maxGapMs": 73
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 76,
+            "p95": 76,
+            "max": 76
+          },
+          "queued": 16,
+          "abortQueueMs": 1,
+          "duringPause": {
+            "width": 16,
+            "ms": 112,
+            "p95": 111,
+            "max": 111
+          },
+          "pauseMs": 1003,
+          "abortProducerMs": 23,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 59,
+            "p95": 58,
+            "max": 58
+          },
+          "heartbeat": {
+            "ticks": 54,
+            "maxGapMs": 42
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 64,
+            "p95": 64,
+            "max": 64
+          },
+          "queued": 32,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 32,
+            "ms": 192,
+            "p95": 192,
+            "max": 192
+          },
+          "pauseMs": 1000,
+          "abortProducerMs": 3,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 54,
+            "p95": 53,
+            "max": 53
+          },
+          "heartbeat": {
+            "ticks": 53,
+            "maxGapMs": 43
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "queued": 64,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 64,
+            "ms": 404,
+            "p95": 400,
+            "max": 401
+          },
+          "pauseMs": 1000,
+          "abortProducerMs": 6,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 47,
+            "p95": 47,
+            "max": 47
+          },
+          "heartbeat": {
+            "ticks": 51,
+            "maxGapMs": 41
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 53,
+            "p95": 53,
+            "max": 53
+          },
+          "queued": 16,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 16,
+            "ms": 123,
+            "p95": 123,
+            "max": 123
+          },
+          "pauseMs": 1000,
+          "abortProducerMs": 7,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 58,
+            "p95": 58,
+            "max": 58
+          },
+          "heartbeat": {
+            "ticks": 53,
+            "maxGapMs": 30
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        },
+        {
+          "baseline": {
+            "width": 8,
+            "ms": 58,
+            "p95": 56,
+            "max": 56
+          },
+          "queued": 32,
+          "abortQueueMs": 0,
+          "duringPause": {
+            "width": 32,
+            "ms": 212,
+            "p95": 211,
+            "max": 211
+          },
+          "pauseMs": 1000,
+          "abortProducerMs": 5,
+          "stream": {
+            "requests": 16,
+            "acks": 16,
+            "lead": 1,
+            "cancels": 1
+          },
+          "recovered": {
+            "width": 8,
+            "ms": 58,
+            "p95": 58,
+            "max": 58
+          },
+          "heartbeat": {
+            "ticks": 53,
+            "maxGapMs": 46
+          },
+          "idle": {
+            "timers": 0,
+            "held": 0,
+            "queued": 0,
+            "opfsItems": 0
+          },
+          "workers": 0
+        }
+      ],
+      "errors": [],
+      "browser": "27.2"
+    }
+  ]
+}

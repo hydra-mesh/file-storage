@@ -1,0 +1,95 @@
+{
+  "revision": "97ce1bb753ccda6edee3c7c7e30e500fc63b9b5d",
+  "hash": "89e2669085daf1cbd1d1830ae64fa598a65670a34a79b220cca5a16985f1e7c3",
+  "seed": 47291,
+  "count": 5000,
+  "runs": [
+    {
+      "name": "chromium",
+      "version": "161.0.8219.4",
+      "operations": [
+        445,
+        426,
+        432,
+        388,
+        421,
+        400,
+        451,
+        402,
+        423,
+        409,
+        374,
+        429
+      ],
+      "codes": {
+        "INVALID": 25000,
+        "CONFLICT": 819,
+        "NOT_FOUND": 810,
+        "IO": 423,
+        "ABORTED": 402,
+        "CLOSED": 102
+      },
+      "checked": 434069881,
+      "opens": 103,
+      "errors": []
+    },
+    {
+      "name": "firefox",
+      "version": "162.0.1",
+      "operations": [
+        445,
+        426,
+        432,
+        388,
+        421,
+        400,
+        451,
+        402,
+        423,
+        409,
+        374,
+        429
+      ],
+      "codes": {
+        "INVALID": 25000,
+        "CONFLICT": 819,
+        "NOT_FOUND": 810,
+        "IO": 423,
+        "ABORTED": 402,
+        "CLOSED": 102
+      },
+      "checked": 434069881,
+      "opens": 103,
+      "errors": []
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "operations": [
+        445,
+        426,
+        432,
+        388,
+        421,
+        400,
+        451,
+        402,
+        423,
+        409,
+        374,
+        429
+      ],
+      "codes": {
+        "INVALID": 25000,
+        "CONFLICT": 819,
+        "NOT_FOUND": 810,
+        "IO": 423,
+        "ABORTED": 402,
+        "CLOSED": 102
+      },
+      "checked": 434069881,
+      "opens": 103,
+      "errors": []
+    }
+  ]
+}

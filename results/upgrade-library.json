@@ -1,0 +1,34 @@
+{
+  "revision": "97ce1bb753ccda6edee3c7c7e30e500fc63b9b5d",
+  "current": "89e2669085daf1cbd1d1830ae64fa598a65670a34a79b220cca5a16985f1e7c3",
+  "old": "26f24ac279d35ea6427ff64d3e8e3591650ce1adef97238d10027154061057dc",
+  "runs": [
+    {
+      "engine": "chromium",
+      "browser": "161.0.8219.4",
+      "mixed": [
+        "CONFLICT",
+        "CONFLICT"
+      ],
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "mixed": [
+        "CONFLICT",
+        "CONFLICT"
+      ],
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "browser": "27.2",
+      "mixed": [
+        "CONFLICT",
+        "legacy key unsupported"
+      ],
+      "errors": []
+    }
+  ]
+}

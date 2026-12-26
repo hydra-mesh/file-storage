@@ -1,4 +1,6 @@
-# Kwalificatie van de browserlibrary
+# Kwalificatie van de browserlibrary 0.1
+
+Voor de volgende versie zie [stresstest 0.2](deep.md).
 
 Volg de [Hydra-review](https://github.com/hydra-mesh/prompts/blob/d5e3438c6100887470a2d4c51dbc92859900eade/library-review/README.md). De [foutgeschiedenis](../research/library-risks.md) koppelt externe en eigen regressies aan de proeven. De nulmeting op 2b8194d slaagde in een schoon werkpad met build, 18 unit-tests en 15 browsertests. Die revisie had nog geen installeerbare library.
 

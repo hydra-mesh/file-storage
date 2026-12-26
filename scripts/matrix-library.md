@@ -25,7 +25,7 @@ Het argument is het uitvoerbestand en wordt overschreven. De JSON bevat de Git-r
 
 ## Resultaten op Linux
 
-[Gemeten op 68d9b8f](../results/matrix-library.json) met dezelfde bundel als de herstelproef. **11 geslaagd, 2 geblokkeerd, 0 mislukt.** De speciale Chromium-rij gaf `bfcache: true` en de oude instantie las de nieuwe versie. De andere geslaagde rijen kwamen via een gewone navigatie terug.
+[Gemeten op 97ce1bb](../results/matrix-library.json) met dezelfde bundel als de herstelproef. **11 geslaagd, 2 geblokkeerd, 0 mislukt.** De speciale Chromium-rij gaf `bfcache: true` en de oude instantie las de nieuwe versie. De andere geslaagde rijen kwamen via een gewone navigatie terug.
 
 | Browser en omgeving | Persistent | Vluchtig |
 | --- | --- | --- |
