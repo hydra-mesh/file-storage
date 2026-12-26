@@ -1,0 +1,17 @@
+{
+  "revision": "7f3a09ee64e1cf0dbe945c4ec0db9ad428f76440",
+  "peer": "417eb567d9d34809d522dd0add0045004a953e23",
+  "frameSha256": "1a605e0ccf27523a3072821ebc63f11b1f2096ea39a176b995525bcdd92e0607",
+  "networkSha256": "7df3e886617eb1f1b7340e40845b53c3ada939a2fe757779c3359d92c94082cb",
+  "consumerSha256": "22a33c0f924b4db09927101102952c9da72303e2d40af5804139ecd394799749",
+  "harnessSha256": "01125be41857d7eeb18566b249a0c058fcd6eea3bf52c98006729c7e0ab06fbe",
+  "platform": "linux",
+  "release": "6.18.64",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "logical": 5,
+  "browser": "161.0.8219.4",
+  "status": "FAIL",
+  "runs": [],
+  "errors": [],
+  "failure": "page.waitForFunction: Timeout 30000ms exceeded."
+}

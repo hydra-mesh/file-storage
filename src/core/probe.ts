@@ -13,7 +13,7 @@ async function clear() {
 }
 /** Remove only the one-byte probe area after an interrupted detection. */
 export async function clearProbe() {
-  if (typeof navigator.storage?.getDirectory==="function" && navigator.locks)
+  if (typeof navigator.storage?.getDirectory === "function" && navigator.locks)
     await navigator.locks.request(directory, clear);
 }
 /** Check actual writes. WebKit on some platforms exposes handles that fail on first use. */

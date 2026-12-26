@@ -1,0 +1,324 @@
+{
+  "revision": "7f3a09ee64e1cf0dbe945c4ec0db9ad428f76440",
+  "os": [
+    "linux",
+    "6.18.64"
+  ],
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "browser": "161.0.8219.4",
+  "ort": "1.31.1",
+  "files": [
+    "encoder_model_quantized.onnx",
+    "decoder_model_merged_quantized.onnx"
+  ],
+  "hashes": [
+    "fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e",
+    "6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0"
+  ],
+  "sizes": [
+    10124910,
+    30727765
+  ],
+  "runs": [
+    {
+      "round": 0,
+      "backend": "cache",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": false,
+          "loadMs": 159.9000000001397,
+          "initMs": 447.5,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": false,
+          "loadMs": 695,
+          "initMs": 283.80000000004657,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 332623872,
+      "peak": 652587008,
+      "status": "PASS"
+    },
+    {
+      "round": 0,
+      "backend": "opfs",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": false,
+          "loadMs": 212.30000000004657,
+          "initMs": 31.899999999906868,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": false,
+          "loadMs": 938.6999999999534,
+          "initMs": 144.20000000018626,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 607924224,
+      "peak": 736481280,
+      "status": "PASS"
+    },
+    {
+      "round": 1,
+      "backend": "opfs",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": true,
+          "loadMs": 7.399999999906868,
+          "initMs": 25.800000000046566,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 42.299999999813735,
+          "initMs": 140.30000000004657,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 706191360,
+      "peak": 777719808,
+      "status": "PASS"
+    },
+    {
+      "round": 1,
+      "backend": "cache",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": true,
+          "loadMs": 9.699999999953434,
+          "initMs": 29,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 165.5,
+          "initMs": 155.5,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 747413504,
+      "peak": 853917696,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "backend": "cache",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": true,
+          "loadMs": 11.800000000046566,
+          "initMs": 27,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 94.5,
+          "initMs": 132.89999999990687,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 791855104,
+      "peak": 860528640,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "backend": "opfs",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": true,
+          "loadMs": 6.199999999953434,
+          "initMs": 25.600000000093132,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 35.5,
+          "initMs": 123.30000000004657,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 830771200,
+      "peak": 902582272,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "backend": "opfs",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": false,
+          "loadMs": 142.60000000009313,
+          "initMs": 27.800000000046566,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 18.0999999998603,
+          "initMs": 137.5,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 871858176,
+      "peak": 967315456,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "backend": "cache",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": false,
+          "loadMs": 224.5999999998603,
+          "initMs": 33.60000000009313,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 39.0999999998603,
+          "initMs": 134.30000000004657,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 936599552,
+      "peak": 970436608,
+      "status": "PASS"
+    },
+    {
+      "round": 4,
+      "backend": "cache",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": true,
+          "loadMs": 9.5,
+          "initMs": 28.899999999906868,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 29.100000000093132,
+          "initMs": 126.19999999995343,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 663965696,
+      "peak": 735641600,
+      "status": "PASS"
+    },
+    {
+      "round": 4,
+      "backend": "opfs",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": true,
+          "loadMs": 60.699999999953434,
+          "initMs": 35.10000000009313,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 12.900000000139698,
+          "initMs": 128.89999999990687,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 704815104,
+      "peak": 776486912,
+      "status": "PASS"
+    },
+    {
+      "round": 5,
+      "backend": "opfs",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": true,
+          "loadMs": 7.100000000093132,
+          "initMs": 26.199999999953434,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 14.300000000046566,
+          "initMs": 127.30000000004657,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 745758720,
+      "peak": 817385472,
+      "status": "PASS"
+    },
+    {
+      "round": 5,
+      "backend": "cache",
+      "metrics": [
+        {
+          "name": "encoder_model_quantized.onnx",
+          "hit": true,
+          "loadMs": 7.099999999860302,
+          "initMs": 29.199999999953434,
+          "inputs": 1,
+          "outputs": 5
+        },
+        {
+          "name": "decoder_model_merged_quantized.onnx",
+          "hit": true,
+          "loadMs": 25.899999999906868,
+          "initMs": 139.80000000004657,
+          "inputs": 19,
+          "outputs": 25
+        }
+      ],
+      "base": 786649088,
+      "peak": 857423872,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "revision": "d65315b618d856b24995db910619830d8bf32280",
+  "browser": "161.0.8219.4",
+  "runs": [
+    {
+      "phase": "online",
+      "started": 2,
+      "stopped": 2,
+      "status": "Geannuleerd. Gebruik Testdata wissen om restanten te verwijderen."
+    },
+    {
+      "phase": "online",
+      "started": 3,
+      "stopped": 3,
+      "status": "Klaar · 12 proeven afgerond. Bekijk de resultaten hieronder."
+    },
+    {
+      "phase": "online",
+      "started": 4,
+      "stopped": 4,
+      "status": "Geannuleerd. Gebruik Testdata wissen om restanten te verwijderen."
+    },
+    {
+      "phase": "online",
+      "started": 5,
+      "stopped": 5,
+      "status": "Klaar · 12 proeven afgerond. Bekijk de resultaten hieronder."
+    },
+    {
+      "phase": "online",
+      "started": 6,
+      "stopped": 6,
+      "status": "Geannuleerd. Gebruik Testdata wissen om restanten te verwijderen."
+    },
+    {
+      "phase": "online",
+      "started": 7,
+      "stopped": 7,
+      "status": "Klaar · 12 proeven afgerond. Bekijk de resultaten hieronder."
+    },
+    {
+      "phase": "offline",
+      "started": 2,
+      "stopped": 2,
+      "status": "Geannuleerd. Gebruik Testdata wissen om restanten te verwijderen."
+    },
+    {
+      "phase": "offline",
+      "started": 3,
+      "stopped": 3,
+      "status": "Klaar · 12 proeven afgerond. Bekijk de resultaten hieronder."
+    },
+    {
+      "phase": "offline",
+      "started": 4,
+      "stopped": 4,
+      "status": "Geannuleerd. Gebruik Testdata wissen om restanten te verwijderen."
+    },
+    {
+      "phase": "offline",
+      "started": 5,
+      "stopped": 5,
+      "status": "Klaar · 12 proeven afgerond. Bekijk de resultaten hieronder."
+    },
+    {
+      "phase": "offline",
+      "started": 6,
+      "stopped": 6,
+      "status": "Geannuleerd. Gebruik Testdata wissen om restanten te verwijderen."
+    },
+    {
+      "phase": "offline",
+      "started": 7,
+      "stopped": 7,
+      "status": "Klaar · 12 proeven afgerond. Bekijk de resultaten hieronder."
+    }
+  ],
+  "offlineRequests": 0,
+  "status": "PASS"
+}

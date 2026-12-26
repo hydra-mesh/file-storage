@@ -230,7 +230,10 @@ function choose(i: number) {
   field("compressible").checked = false;
   for (const b of backends)
     field("use-" + b).checked =
-      supported[b] && (i !== 2 || ["opfs", "sync"].includes(b));
+      supported[b] &&
+      (i !== 2 ||
+        ["opfs", "sync"].includes(b) ||
+        (!supported.sync && !supported.opfs && b === "indexeddb"));
   notice("");
   cost();
 }

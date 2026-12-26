@@ -153,7 +153,7 @@ test("large guard, cancellation, recovery and another successful run", async ({
   await expect(page.locator("#status")).toContainText("Geannuleerd");
   await page.locator("#suites button").nth(6).click();
   await page.locator("#start").click();
-  if (await page.locator("#use-opfs").isDisabled()) {
+  if ((await page.locator("#use-opfs").getAttribute("disabled")) !== null) {
     await expect(page.locator("#status")).toContainText("BLOCKED");
     return;
   }
@@ -201,7 +201,7 @@ test("offline after load, concurrent tabs and reload", async ({
   try {
     await page.locator("#suites button").nth(6).click();
     await page.locator("#start").click();
-    if (await page.locator("#use-opfs").isDisabled()) {
+    if ((await page.locator("#use-opfs").getAttribute("disabled")) !== null) {
       await expect(page.locator("#status")).toContainText("BLOCKED");
       return;
     }
