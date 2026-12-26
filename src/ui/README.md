@@ -1,0 +1,9 @@
+# Interactieve benchmark
+
+[main.ts](main.ts) verbindt negen presets met het experimentele contract. Het formulier werkt in binaire eenheden. In JSON staan de exacte bytes. Een worker draait één adapter tegelijk. Het aantal taken geldt voor het gelijktijdige patroon. De Hydra-mix heeft drie vaste taken. Bij foutherstel ligt het schema vast. De speciale cacheproef gebruikt één bestand en blokken van maximaal 64 KiB.
+
+[report.ts](report.ts) vult de overzichtstabellen met tekstnodes. Lees geïmporteerde metingen als niet-vertrouwde data. Ze worden niet als configuratie uitgevoerd. [chart.ts](chart.ts) vergelijkt dezelfde proef op een gedeelde lineaire schaal. P95 voor assets en cachepercentages in de grafiek zijn gemiddelden van de gemeten waarden per herhaling. De onderzoekstabellen nemen de mediaan per meetrij. Tot tien rapporten blijven in de huidige pagina.
+
+**Veiligheid.** Elke OPFS-route probeert één tijdelijke byte te schrijven en terug te lezen. De probe gebruikt een eigen lock en map. Voor andere adapters volgt de functionele bevestiging bij de eerste proef. De uitvoering gebruikt uitsluitend de gereserveerde namespaces in [store.ts](../core/store.ts) en [fixture.ts](../recovery/fixture.ts). Opruimen wacht op het beschikbaar komen van de detectielock en weigert tijdens actieve proeven. Een storing kan resten achterlaten tot een volgende opruiming. Quota en featurebeleid worden uiteindelijk door de browser bepaald.
+
+**Live controle.** `node scripts/live.mjs "$(git rev-parse HEAD)"` test de publieke site in een leeg Chromium-profiel en vergelijkt de gerapporteerde revisie. De standaardcontrole voert Snelle controle en Foutherstel uit. `ALL_SUITES=1` bevestigt ook grote bestanden en de duurtest. Kies deze optie alleen op een geschikt testapparaat met voldoende vrije ruimte. Alle suites blijven lokaal en gebruiken synthetische gegevens.
