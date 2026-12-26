@@ -172,7 +172,7 @@ const browser =
   navigator.userAgent
     .match(/(Edg|Firefox|Chrom(?:e|ium)|Version)\/([\d]+)/g)
     ?.at(-1)
-    ?.replace("Version", "Safari")
+    ?.replace("Version", "WebKit")
     .replace("/", " ") || "Browser";
 $("browser").textContent = browser;
 let supported: Record<Backend, boolean>,
@@ -259,6 +259,12 @@ start.onclick = async () => {
   }
   const c = config(),
     recovery = active === 6;
+  if (recovery && (!supported.opfs || !supported.indexeddb)) {
+    notice(
+      "BLOCKED · Herstel vereist toegang tot OPFS en IndexedDB. Probeer een normaal browservenster.",
+    );
+    return;
+  }
   if (!recovery) {
     const invalid = document.querySelector<HTMLInputElement>(
       "#options input:invalid",
@@ -369,7 +375,7 @@ $("clean").onclick = async () => {
   const errors = results.filter((x) => x.status === "rejected");
   notice(
     errors.length
-      ? errors.map((x) => String(x.reason)).join(" ")
+      ? "Opruimen onvolledig. " + errors.map((x) => String(x.reason)).join(" ")
       : "Tijdelijke bestanden gewist. Rapporten blijven in dit tabblad.",
   );
   start.disabled = false;

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nl">
+  <meta charset="utf-8">
+  <title>Hydra Mesh · consumentproef</title>
+  <h1>Consumentproef met synthetische gegevens in RAM</h1>
+  <output id="result">Bezig…</output>
+  <script type="module">
+    import {readGreeting} from "./consumer.js";
+    import {checkWorker} from "./consumer.ts";
+    const output = document.querySelector("#result");
+    try {
+      const name = await readGreeting();
+      const rows = await checkWorker(new AbortController().signal);
+      if (name !== "Hydra" || rows.length !== 2 ||
+          rows.some(r => r.status !== "PASS" || r.samples.length !== 2 || r.samples.some(s => s.bytes !== 4097)))
+        throw Error("Onverwachte uitvoer");
+      output.textContent = name + " · JavaScript-leesproef en TypeScript-worker geslaagd.";
+      output.dataset.status = "PASS";
+    } catch (error) {
+      output.textContent = String(error);
+      output.dataset.status = "FAIL";
+    }
+  </script>
+</html>

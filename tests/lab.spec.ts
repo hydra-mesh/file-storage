@@ -1,6 +1,48 @@
-import { expect, test } from "@playwright/test";
+import {
+  expect,
+  test as base,
+  chromium,
+  firefox,
+  webkit,
+} from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
+const test = base.extend({
+  page: async ({ browserName, baseURL }, use) => {
+    const context = await { chromium, firefox, webkit }[
+      browserName
+    ].launchPersistentContext("", { baseURL });
+    try {
+      await use(await context.newPage());
+    } finally {
+      await context.close();
+    }
+  },
+});
+base(
+  "ephemeral context detects inaccessible OPFS without breaking other methods",
+  async ({ page }) => {
+    await page.goto("./");
+    await expect(page.locator("#use-memory")).toBeChecked();
+    const accessible = await page.evaluate(async () => {
+      try {
+        await navigator.storage.getDirectory();
+        return true;
+      } catch {
+        return false;
+      }
+    });
+    expect(await page.locator("#use-opfs").isChecked()).toBe(accessible);
+    await page.locator("#start").click();
+    await expect(page.locator("#status")).toContainText("Klaar");
+    await expect(page.locator("tbody tr")).toHaveCount(accessible ? 12 : 8);
+    if (!accessible) {
+      await page.locator("#suites button").nth(6).click();
+      await page.locator("#start").click();
+      await expect(page.locator("#status")).toContainText("BLOCKED");
+    }
+  },
+);
 test.beforeEach(async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("#use-memory")).toBeChecked();
@@ -31,13 +73,11 @@ test("keyboard, integrity, local report, import, isolation and cleanup", async (
     true,
   );
   if (process.env.EXPECT_SHA) expect(raw.revision).toBe(process.env.EXPECT_SHA);
-  await page
-    .locator("#file")
-    .setInputFiles({
-      name: "invalid.json",
-      mimeType: "application/json",
-      buffer: Buffer.from('{"version":1}'),
-    });
+  await page.locator("#file").setInputFiles({
+    name: "invalid.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"version":1}'),
+  });
   await expect(page.locator("#status")).toContainText(/Error/);
   await page.locator("#file").setInputFiles(file);
   await expect(page.locator("article")).toHaveCount(2);

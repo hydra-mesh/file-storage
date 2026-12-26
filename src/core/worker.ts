@@ -7,8 +7,18 @@ self.onmessage = async ({ data }: MessageEvent) => {
   try {
     if (data.kind === "reply") return;
     if (data.kind === "abort") return abort.abort();
-    if (data.kind === "detect")
-      return self.postMessage({ kind: "done", value: detect() });
+    if (data.kind === "detect") {
+      const value = detect();
+      if (value.opfs || value.sync) {
+        try {
+          await navigator.storage.getDirectory();
+        } catch {
+          value.opfs = false;
+          value.sync = false;
+        }
+      }
+      return self.postMessage({ kind: "done", value });
+    }
     await execute(data.config, abort.signal, (progress) =>
       self.postMessage({ kind: "progress", progress }),
     );
