@@ -61,3 +61,9 @@ node scripts/upgrade-library.mjs ../storage-01/lib/index.js
 ```
 
 Voer afzonderlijk `node scripts/large-library.mjs --4gib` uit met ruim 8 GiB vrije tijdelijke schijfruimte én vrij browserquotum. De runner controleert beide reserves vooraf.
+
+## Aanvullende herhaling op 9463ff0
+
+Startwaarden 314159 en 4294967295 gaven per engine nog 3.000 geslaagde acties en 15.000 verwachte afwijzingen. De vijf minuten duurbelasting op 17d5885 omvatten 43.614 cycli met een p95 van 15–17 ms per meetvenster. De [herhaling op Android 14](https://github.com/hydra-mesh/file-storage/actions/runs/52018090770) meldde één onverwachte `CONFLICT`. De log bevatte geen aanroepstack. De oorzaak is onzeker. De runner registreert voortaan afzonderlijke testdocumenten, geeft elk document een eigen namespace en voert de volledige controle drie keer na elkaar uit in diezelfde namespace. De vier concurrerende schrijvers blijven dezelfde sleutel delen. Een onverwacht conflict blijft een testfout.
+
+Een controle met twee gelijktijdige Chromium-pagina’s die elk driemaal dezelfde platformproef uitvoeren, reproduceerde dezelfde fout bij gedeeld gebruik van de namespace. Met afzonderlijke namespaces slaagden beide pagina’s. Dit is een mogelijke verklaring voor de Android-waarneming. Het aantal actieve documenten op de oorspronkelijke emulator was onbekend.

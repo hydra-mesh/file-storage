@@ -1,6 +1,6 @@
 // Loaded only in the isolated hosted-browser jobs.
-export async function check(createFileStorage) {
-  const ns = { namespace: "vendor" };
+export async function check(createFileStorage, namespace = "vendor") {
+  const ns = { namespace };
   let s = await createFileStorage(ns);
   const assert = (test, msg) => {
     if (!test) throw Error(msg);

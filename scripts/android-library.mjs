@@ -13,23 +13,41 @@ const url = "http://127.0.0.1:" + port + "/";
 console.log(adb("shell", "getprop", "ro.build.fingerprint"));
 console.log(adb("shell", "pm", "list", "packages", "chrome"));
 const html = `<!doctype html><title>Hydra device test</title><script type=module>
-let info={ua:navigator.userAgent};
+const visit=await (await fetch('/visit',{method:'POST'})).text();
+let info={ua:navigator.userAgent,visit,round:0};
 try {
  const {createFileStorage}=await import('/lib.js');
  const {check}=await import('/check.js');
- Object.assign(info,await check(createFileStorage),{status:"PASS"});
-}catch(e){Object.assign(info,{status:"FAIL",code:e.code,error:String(e),cause:String(e.cause)})}
+ for(let round=1;round<=3;round++){
+   info.round=round;
+   Object.assign(info,await check(createFileStorage,"vendor-"+visit));
+ }
+ info.status="PASS";
+}catch(e){Object.assign(info,{status:"FAIL",code:e.code,error:String(e),cause:String(e.cause),stack:e.stack})}
 await fetch('/result',{method:'POST',body:JSON.stringify(info)})
 </script>`;
-let result;
+let result,
+  visits = 0;
+const completed = new Set();
 const server = createServer((req, res) => {
+  if (req.url === "/visit" && req.method === "POST") {
+    console.log("Test document", ++visits);
+    res.end(String(visits));
+    return;
+  }
   if (req.url === "/result" && req.method === "POST") {
     let body = "";
     req.on("data", (d) => (body += d));
     req.on("end", () => {
-      result = JSON.parse(body);
+      const report = JSON.parse(body);
+      completed.add(report.visit);
+      if (!result || report.status !== "PASS") result = report;
       res.end("ok");
     });
+    return;
+  }
+  if (!["/", "/lib.js", "/check.js"].includes(req.url)) {
+    res.writeHead(204).end();
     return;
   }
   const file = {
@@ -63,7 +81,7 @@ try {
     );
   }
   launch();
-  for (let i = 0; i < 32 && !result; i++) {
+  for (let i = 0; i < 48 && (!result || completed.size < visits); i++) {
     await delay(2500);
     if (!result && i % 4 === 2) {
       try {
@@ -96,6 +114,8 @@ try {
   }
   console.log("HYDRA_ANDROID", JSON.stringify(result));
   assert.equal(result?.status, "PASS");
+  assert.equal(completed.size, visits);
+  assert.equal(result.round, 3);
   assert.match(result.ua, /Android/);
 } finally {
   server.close();
