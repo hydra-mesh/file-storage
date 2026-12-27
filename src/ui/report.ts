@@ -66,11 +66,11 @@ export function parse(text: string): Report {
             ) &&
             [r.medianMs, r.p95Ms, r.p99Ms, r.mbps].every(Number.isFinite)),
     );
-  if (!valid) throw Error("Geen geldig Hydra-rapport (versie 1).");
+  if (!valid) throw Error("Invalid Hydra report (version 1).");
   return x;
 }
 const fmt = (n: number) =>
-  n.toLocaleString("nl-NL", { maximumFractionDigits: 3 });
+  n.toLocaleString("en-US", { maximumFractionDigits: 3 });
 /** Render data as plain text with bars scaled to the largest throughput in the comparison. */
 export function render(reports: Report[], download: (report: Report) => void) {
   const area = document.querySelector<HTMLElement>("#reports")!;
@@ -97,10 +97,10 @@ export function render(reports: Report[], download: (report: Report) => void) {
         ? [
             c.count + " × " + c.size + " B",
             c.pattern,
-            c.chunk + " B per blok",
+            c.chunk + " B per block",
             c.repeats + "×",
           ].join(" · ")
-        : "Herstel",
+        : "Recovery",
       report.error,
     ]
       .filter(Boolean)
@@ -108,9 +108,9 @@ export function render(reports: Report[], download: (report: Report) => void) {
     const table = document.createElement("table");
     const header = table.createTHead().insertRow();
     for (const name of [
-      "Methode / proef",
+      "Method / test",
       "Status",
-      "Mediaan (ms)",
+      "Median (ms)",
       "p95 (ms)",
       "p99 (ms)",
       "MB/s",
@@ -146,7 +146,7 @@ export function render(reports: Report[], download: (report: Report) => void) {
       }
     }
     const save = document.createElement("button");
-    save.textContent = "Dit rapport downloaden";
+    save.textContent = "Download report";
     save.onclick = () => download(report);
     el.append(intro, detail, table, save);
     area.append(el);

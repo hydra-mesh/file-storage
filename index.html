@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Opslagbenchmark · Hydra Mesh</title>
+    <title>Storage benchmark · Hydra Mesh</title>
     <link rel="icon" href="/tand.svg" />
   </head>
   <body class="hydra">
@@ -17,7 +17,7 @@
             ><i data-lucide="chevron-down"></i>
           </button>
           <a
-            aria-label="Broncode op GitHub"
+            aria-label="Source code on GitHub"
             href="https://github.com/hydra-mesh/file-storage"
             ><svg
               width="22"
@@ -34,12 +34,12 @@
     </header>
     <main class="wrap">
       <div class="hero">
-        <h1>Opslagbenchmark</h1>
-        <p>Vergelijk de snelheid van lokale opslag in je browser.</p>
+        <h1>Storage benchmark</h1>
+        <p>Compare local storage performance in your browser.</p>
       </div>
       <div class="grid">
         <aside>
-          <h2>Testsuites</h2>
+          <h2>Test suites</h2>
           <div id="suites"></div>
         </aside>
         <div>
@@ -52,15 +52,15 @@
               </div>
             </div>
             <fieldset id="options">
-              <legend>Opslagmethoden</legend>
+              <legend>Storage methods</legend>
               <div id="choices"></div>
               <div class="fields">
-                <label>Bestandsgrootte<select id="size"></select></label>
+                <label>File size<select id="size"></select></label>
                 <label
-                  >Bestanden<input id="count" type="number" min="1" max="10000"
+                  >Files<input id="count" type="number" min="1" max="10000"
                 /></label>
                 <label
-                  >Herhalingen<input
+                  >Repetitions<input
                     id="repeats"
                     type="number"
                     min="1"
@@ -69,28 +69,29 @@
               </div>
               <details>
                 <summary>
-                  <i data-lucide="sliders-horizontal"></i>Geavanceerde
-                  instellingen<i data-lucide="chevron-down"></i>
+                  <i data-lucide="sliders-horizontal"></i>Advanced settings<i
+                    data-lucide="chevron-down"
+                  ></i>
                 </summary>
                 <div class="fields">
-                  <label>Toegangspatroon<select id="pattern"></select></label>
-                  <label>Blokgrootte<select id="chunk"></select></label>
+                  <label>Access pattern<select id="pattern"></select></label>
+                  <label>Block size<select id="chunk"></select></label>
                   <label
-                    >Taken per worker<input
+                    >Tasks per worker<input
                       id="concurrency"
                       type="number"
                       min="1"
                       max="16"
                   /></label>
                   <label
-                    >RAM-limiet (MiB)<input
+                    >RAM limit (MiB)<input
                       id="memory"
                       type="number"
                       min="8"
                       max="512"
                   /></label>
                   <label
-                    >Opslaglimiet (MiB)<input
+                    >Storage limit (MiB)<input
                       id="storage"
                       type="number"
                       min="1"
@@ -105,12 +106,12 @@
                   /></label>
                 </div>
                 <label
-                  ><input id="compressible" type="checkbox" /> Goed
-                  comprimeerbare gegevens</label
+                  ><input id="compressible" type="checkbox" /> Highly
+                  compressible data</label
                 >
                 <p>
-                  Elke methode draait apart in één worker. De browser kan zelf
-                  extra geheugen gebruiken.
+                  Each method runs separately in one worker. The browser may use
+                  additional memory.
                 </p>
               </details>
             </fieldset>
@@ -121,40 +122,38 @@
               </button>
             </div>
             <div id="status" role="status"></div>
-            <progress aria-label="Voortgang" hidden></progress>
+            <progress aria-label="Progress" hidden></progress>
           </section>
           <div class="privacy">
             <span
-              ><i data-lucide="shield-check"></i>Alle gegevens blijven op dit
-              apparaat.</span
+              ><i data-lucide="shield-check"></i>Your data stays on this
+              device.</span
             ><button id="clean">
-              <i data-lucide="trash-2"></i>Testdata wissen
+              <i data-lucide="trash-2"></i>Clear test data
             </button>
           </div>
         </div>
       </div>
       <section class="results" aria-labelledby="results">
         <div class="toolbar">
-          <h2 id="results">Resultaten</h2>
-          <button id="import">
-            <i data-lucide="upload"></i>JSON importeren</button
+          <h2 id="results">Results</h2>
+          <button id="import"><i data-lucide="upload"></i>Import JSON</button
           ><input id="file" type="file" accept=".json" hidden />
           <button id="save" disabled>
-            <i data-lucide="download"></i>Exporteren
+            <i data-lucide="download"></i>Export
           </button>
         </div>
         <p id="empty">
-          Start een test of importeer een eerder rapport om resultaten te
-          vergelijken.
+          Run a test or import a saved report to compare results.
         </p>
         <div id="reports"></div>
       </section>
     </main>
     <dialog>
       <form method="dialog">
-        <button aria-label="Sluiten"><i data-lucide="x"></i></button>
+        <button aria-label="Close"><i data-lucide="x"></i></button>
       </form>
-      <h2>Browser en opslag</h2>
+      <h2>Browser and storage</h2>
       <div id="caps"></div>
     </dialog>
     <script type="module" src="/src/ui/main.ts"></script>

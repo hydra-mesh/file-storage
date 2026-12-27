@@ -1,3 +1,5 @@
+> Historical research in Dutch. See the [current guide](../README.md).
+
 # Wat de bestaande toepassingen nodig hebben
 
 Deze inspectie koppelt de **huidige interfaces** aan mogelijke aansluitingen. De opslagkern hoeft geen van deze pakketten te importeren. Tests met een runtime worden los van de openbare benchmark uitgevoerd.

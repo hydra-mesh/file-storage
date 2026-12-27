@@ -1,3 +1,5 @@
+> Historical research in Dutch. See the [current guide](../README.md).
+
 # Wat garandeert de browser?
 
 ## Ondersteuning volgens compatibiliteitsdata

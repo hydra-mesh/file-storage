@@ -1,6 +1,8 @@
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../../README.md).
+
 # Vertraging, blokkering en herstel
 
-Start [de proef](shock-library.mjs) vanuit de repository met Node 24, zonder andere zware benchmarks. Vul voor een korte controle 1 in als aantal rondes per engine. Het pad voor het JSON-rapport wordt overschreven.
+Start [de proef](../../../scripts/shock-library.mjs) vanuit de repository met Node 24, zonder andere zware benchmarks. Vul voor een korte controle 1 in als aantal rondes per engine. Het pad voor het JSON-rapport wordt overschreven.
 
 ```sh
 npm ci

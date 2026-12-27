@@ -1,3 +1,5 @@
+> Historical research in Dutch. See the [current guide](../README.md).
+
 # Bestaande bouwstenen
 
 **Shortlist.** Vergelijk voor dezelfde blokken en transacties `idb` met de oorspronkelijke API. Houd OPFS direct toegankelijk, zodat dezelfde worker de handle, de invoerbuffer en het moment van publiceren beheerst. Gebruik Cache Storage rechtstreeks als controle voor bestaande runtimecaches. Laat een complete database, virtueel bestandssysteem of contentnetwerk pas meedoen als de app zijn specifieke semantiek nodig heeft.

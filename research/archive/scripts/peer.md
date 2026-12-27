@@ -1,6 +1,8 @@
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../../README.md).
+
 # Echte overdracht met peer-network
 
-[peer.mjs](peer.mjs) gebruikt de publieke sendFile- en onTransfer-functies in twee afzonderlijke Chromium-processen, met één lokale WebSocket-relay voor signalering en geen externe ICE-servers. [peer.ts](peer.ts) is de experimentele browserconsumer. De openbare benchmark heeft alleen een lokale producent voor de overdrachtsproef. Deze onafhankelijke integratietest draait buiten de website. Hij verwerkt uitsluitend synthetische testdata.
+[peer.mjs](../../../scripts/peer.mjs) gebruikt de publieke sendFile- en onTransfer-functies in twee afzonderlijke Chromium-processen, met één lokale WebSocket-relay voor signalering en geen externe ICE-servers. [peer.ts](../../../scripts/peer.ts) is de experimentele browserconsumer. De openbare benchmark heeft alleen een lokale producent voor de overdrachtsproef. Deze onafhankelijke integratietest draait buiten de website. Hij verwerkt uitsluitend synthetische testdata.
 
 ## Opnieuw uitvoeren
 
@@ -31,7 +33,7 @@ rssBase en rssPeak zijn op Linux sommen van VmRSS voor de door CDP gerapporteerd
 
 ## Verbinding en eerste fout
 
-De [eerste run](../results/peer-initial.json) liep na 30 s vast bij het wachten op de verbinding. Er waren nog geen bestandsbytes verzonden. Een gerichte diagnose wees op `ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS` bij openen van de lokale WebSocket. De test gebruikte een door Playwright nagebootst HTTP-antwoord. Aanpassingen aan alleen de ICE-kandidaten losten de fout niet op. De runner serveert nu de pagina en de twee JS-modules vanaf een echte loopback-HTTP-server op een vrije poort. De gewone browserinstellingen blijven intact. De WebSocket-relay is eveneens alleen op loopback bereikbaar. [De nieuwe meting](../results/peer.json) vermeldt de hashes van de gebundelde code en de gestarte Chromium-versie.
+De [eerste run](../../../results/peer-initial.json) liep na 30 s vast bij het wachten op de verbinding. Er waren nog geen bestandsbytes verzonden. Een gerichte diagnose wees op `ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS` bij openen van de lokale WebSocket. De test gebruikte een door Playwright nagebootst HTTP-antwoord. Aanpassingen aan alleen de ICE-kandidaten losten de fout niet op. De runner serveert nu de pagina en de twee JS-modules vanaf een echte loopback-HTTP-server op een vrije poort. De gewone browserinstellingen blijven intact. De WebSocket-relay is eveneens alleen op loopback bereikbaar. [De nieuwe meting](../../../results/peer.json) vermeldt de hashes van de gebundelde code en de gestarte Chromium-versie.
 
 ## Gemeten overdracht op Linux
 

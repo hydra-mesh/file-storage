@@ -1,3 +1,5 @@
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../../README.md).
+
 # Belasting van de gebouwde library
 
 Voer dit uit op een verder rustige machine, vanuit de repository met Node 24. Voor de korte controle vervang je 300 door 6. Het tweede argument geeft het uitvoerbestand aan en wordt overschreven.
@@ -9,7 +11,7 @@ npm run build
 node scripts/load-library.mjs 300 results/local-library-load.local
 ```
 
-[De proef](load-library.mjs) opent een leeg persistent Chromium-profiel. Playwright levert de gebouwde ESM-bundel op localhost. Alle bestanden zijn synthetisch. Elke cyclus schrijft een unieke sleutel, opent de Blob, controleert alle bytes en verwijdert de sleutel. De invoer wisselt tussen 32 KiB en 256 KiB plus één byte. Bij de standaardinstelling raakt iedere golf beide opslagroutes.
+[De proef](../../../scripts/load-library.mjs) opent een leeg persistent Chromium-profiel. Playwright levert de gebouwde ESM-bundel op localhost. Alle bestanden zijn synthetisch. Elke cyclus schrijft een unieke sleutel, opent de Blob, controleert alle bytes en verwijdert de sleutel. De invoer wisselt tussen 32 KiB en 256 KiB plus één byte. Bij de standaardinstelling raakt iedere golf beide opslagroutes.
 
 ## Vooraf gekozen belasting en criteria
 

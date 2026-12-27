@@ -1,6 +1,12 @@
 // Test the installed tarball from an otherwise empty application.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
+import {
+  mkdtempSync,
+  copyFileSync,
+  writeFileSync,
+  rmSync,
+  readFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
@@ -17,11 +23,15 @@ const dir = mkdtempSync(join(tmpdir(), "hm-consumer-"));
 const npm = (...args) =>
   execFileSync("npm", args, { cwd: dir, encoding: "utf8" });
 try {
-  const file = execFileSync(
-    "npm",
-    ["pack", "--silent", "--ignore-scripts", "--pack-destination", dir],
-    { encoding: "utf8" },
-  ).trim();
+  const artifact = process.env.HYDRA_TARBALL;
+  const file = artifact
+    ? "tested.tgz"
+    : execFileSync(
+        "npm",
+        ["pack", "--silent", "--ignore-scripts", "--pack-destination", dir],
+        { encoding: "utf8" },
+      ).trim();
+  if (artifact) copyFileSync(artifact, join(dir, file));
   writeFileSync(join(dir, "package.json"), '{"private":true,"type":"module"}');
   npm(
     "install",
@@ -31,9 +41,10 @@ try {
     "--no-fund",
     "./" + file,
   );
-  const example = readFileSync("README.md", "utf8").match(
-    /```ts\n(import [\s\S]*?)\n```/,
-  )?.[1];
+  const example = readFileSync(
+    join(dir, "node_modules/@hydra-mesh/file-storage/README.md"),
+    "utf8",
+  ).match(/```ts\n(import [\s\S]*?)\n```/)?.[1];
   assert(example, "missing README example");
   writeFileSync(
     join(dir, "consumer.ts"),

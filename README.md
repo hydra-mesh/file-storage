@@ -1,79 +1,54 @@
-# Hydra Mesh · File Storage
+# Hydra Mesh File Storage
 
-Eén browser-API voor lokale bestanden en bestanden uit aangemelde modelbibliotheken. De library vereist HTTPS of localhost, werkende OPFS, IndexedDB en Web Locks. **0.2.0 is een interne kandidaat** voor integratie. Het pakket is niet op npm gepubliceerd.
+Store files in a browser and open model files owned by other libraries through one API. The library keeps small files in IndexedDB and streams large files to the Origin Private File System (OPFS). You can share an existing file without copying it into another cache.
 
-[API en garanties](src/library/README.md) · [Stresstest 0.2](tests/deep.md) · [Testverslag 0.1](tests/library.md) · [Opslagbesluit](DECISIONS.md) · [Publieke benchmark](https://hydra-mesh.github.io/file-storage/)
+[API guide](src/library/README.md) · [Releases](https://github.com/hydra-mesh/file-storage/releases) · [Browser benchmark](https://hydra-mesh.github.io/file-storage/) · [Test results](https://github.com/hydra-mesh/file-storage/blob/v1.0.0/docs/testing.md)
 
-## Installeren en gebruiken
+## Install
 
-Bouw met Node 24 vanuit een checkout. De tarball bevat één ESM-bundel met idb, TypeScript-declaraties en documentatie. Voer de laatste opdracht uit vanuit het consumerproject met het juiste pad.
+Use the versioned package from GitHub Releases with a browser bundler. The package includes an ES module, TypeScript declarations and the bundled idb helper. No registry login is required.
 
 ```sh
-npm ci
-npm pack
-npm install /pad/naar/hydra-mesh-file-storage-0.2.0.tgz
+npm install https://github.com/hydra-mesh/file-storage/releases/download/v1.0.0/hydra-mesh-file-storage-1.0.0.tgz
 ```
 
-Gebruik in een browsermodule met een bundler of importmap.
+For offline use, download the tarball and [check its SHA-256 digest](https://github.com/hydra-mesh/file-storage/blob/v1.0.0/docs/releases.md). For a browser without a bundler, serve the ZIP's `lib/index.js` on your origin and use its URL in the import below. The package is distributed through GitHub Releases.
+
+## Save and read a file
+
+Use HTTPS or localhost. This example runs as a browser module in JavaScript or TypeScript.
 
 ```ts
 import { createFileStorage } from "@hydra-mesh/file-storage";
 
 const storage = await createFileStorage({ namespace: "demo" });
 try {
-  const entry = await storage.save("kaart", new Blob(["Maanvallei"]));
-  const file = await storage.get(entry);
-  console.log(await file.text());
+  const entry = await storage.save("notes", new Blob(["Hello Hydra"]));
+  const text = await storage.withFile(entry, file => file.text());
+  console.log(text);
 } finally {
   await storage.close();
 }
 ```
 
-Dezelfde sleutel opnieuw opslaan vervangt de versie. Gebruik `expectedVersion: null` voor uitsluitend aanmaken. Voor onmisbare gegevens blijft een onafhankelijke kopie nodig. De browser of gebruiker kan de volledige lokale opslag wissen.
+The same namespace on the same origin reopens the collection. Saving an existing key replaces its visible version. Pass `expectedVersion: null` for create-only writes or a version string for conditional updates across tabs.
 
-Voor nieuwe lokale bestanden controleert `await storage.verify(entry)` de volledige inhoud. Gebruik dit vóór verzending van grote modellen. Bij bestanden groter dan 4 MiB met ongewijzigde tijdstempel vermijdt de standaard OPFS-leesroute een volledige scan. Lees de [garanties en beperkingen](src/library/README.md).
+| Input | Default location |
+| --- | --- |
+| Blob, File or Uint8Array up to and including 256 KiB | IndexedDB |
+| Larger values, streams or random-access requests | OPFS |
+| Assets exposed by a registered provider | Original provider |
 
-## Onderzoek en benchmark
+Use [the provider contract](src/library/README.md#external-assets) to expose models from a runtime. The application supplies the provider, transport and recipient checks. Before sharing sensitive local files, run `await storage.verify(entry)` and pass that same entry to `withFile`.
 
-De publieke site draait de experimentele fase 1-adapters in een eigen opslagruimte. De hieronder beschreven snelheden zijn onderzoeksresultaten. De [libraryproeven](tests/library.md) draaien op de afzonderlijke pakketbuild.
+## Browser requirements and limits
 
-[Oorspronkelijk onderzoek](REPORT.md) · [Historische meettabellen](results/TABLES.md)
+A secure context with working OPFS writes, IndexedDB, Web Locks, Web Crypto and Web Streams is required. Private browsing and device policies may restrict access. Handle [StorageError codes](src/library/README.md#errors) at startup and during use. Browser quotas, eviction and user actions can remove data. Keep an independent copy of anything irreplaceable.
 
-## Zelf testen
+The [benchmark](https://hydra-mesh.github.io/file-storage/) compares experimental adapters in isolated test storage. It uses synthetic data. See the [placement decision](https://github.com/hydra-mesh/file-storage/blob/v1.0.0/DECISIONS.md) before extrapolating results to the library.
 
-Kies **Snelle controle** en **Start benchmark**. De site test bij het laden de toegang tot OPFS met één byte per route. De suites gebruiken alleen tijdelijke, synthetische bestanden. Er wordt geen meetrapport verzonden. Exporteer JSON en importeer het op een tweede apparaat. Vergelijk dezelfde configuratie en houd het tabblad zichtbaar. Testdata wissen raakt geen andere mappen of caches.
+## Project
 
-Controleer voor grote bestanden de echte vrije ruimte en pas zo nodig het opslagbudget aan. De opgegeven RAM-raming betreft de proefbuffers, exclusief browserinterne kosten. Kies bij een beperkt apparaat eerst één methode en een klein bestand. Een geblokkeerde methode levert geen snelheidsscore op.
-
-## Ontwikkelen
-
-Gebruik Node 24 en npm. Start in deze map.
-
-```sh
-npm ci
-npm run dev
-```
-
-Open `/file-storage/` op de lokale URL van Vite. De gebouwde site en de worker worden getest op hetzelfde projectsubpad.
-
-```sh
-npm run build
-npm test
-npx playwright install --with-deps chromium firefox webkit
-npm run e2e
-node scripts/live.mjs
-```
-
-## Wegwijzer
-
-- [Technologie, bibliotheken en Hydra-integratie](research/README.md)
-- [Adaptercontract en meetmethode](src/core/README.md) en [JS- en TS-voorbeelden](examples/)
-- [Herstel, retentie en processtops](src/recovery/README.md)
-- [Meetgegevens en herhaalcommando’s](results/README.md) en [testmatrix](tests/README.md)
-- [Voorlopige API](API.md), [onafhankelijke toets](research/review.md) en [onderzoekslog](JOURNAL.md)
-
-De site gebruikt [Hydra Brand](https://github.com/hydra-mesh/brand), lokaal geladen lettertypen, Lucide en idb. De notices staan in [public](public/). De modellen en peer-library worden alleen in aparte integratieproeven gebruikt en niet met de site verspreid.
-
-## Vervolgproef voor plaatsing
-
-[Bronnen uit Distributed LLM en Transcription en een gemeten groottegrens voor losse bestanden](research/providers.md) · [Meetreeksen](results/THRESHOLD.md)
+- [Contribute and build](https://github.com/hydra-mesh/file-storage/blob/v1.0.0/CONTRIBUTING.md) · [Test matrix](https://github.com/hydra-mesh/file-storage/blob/v1.0.0/docs/testing.md) · [Heap measurements](https://github.com/hydra-mesh/file-storage/blob/v1.0.0/docs/endurance.md)
+- [Changes](CHANGELOG.md) · [Release and rollback](https://github.com/hydra-mesh/file-storage/blob/v1.0.0/docs/releases.md) · [Security](SECURITY.md)
+- [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [Research archive](https://github.com/hydra-mesh/file-storage/blob/v1.0.0/research/README.md)

@@ -1,3 +1,5 @@
+> Historical research in Dutch. See the [current guide](../README.md).
+
 > Dit voorstel is opgevolgd door het [opslagbesluit](../DECISIONS.md). Een expliciete vervanging creëert een nieuwe versie met een eigen plaatsingskeuze.
 
 # Welke module beheert het bestand?

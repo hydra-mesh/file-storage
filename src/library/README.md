@@ -1,110 +1,110 @@
-# File Storage 0.2 · browsercontract
+# File Storage API
 
-Dit pakket gebruikt uitsluitend de eigen map en database `hydra-files-v1-<namespace>` en expliciet aangemelde providers. Een namespace scheidt samenwerkende onderdelen van dezelfde origin. Scripts van dezelfde origin kunnen ook rechtstreeks bij de lokale gegevens. Gebruik uitsluitend vertrouwde providers.
+Import the named exports from `@hydra-mesh/file-storage` in a browser ES module. All operations return promises except the `unavailable` property. The caller owns the instance. See the [quick start](../../README.md) and [TypeScript declarations](../../lib/index.d.ts).
 
-## Openen
+## Open a collection
 
 ```ts
 import { createFileStorage, type FileProvider } from "@hydra-mesh/file-storage";
 
 async function openHydra(llm: FileProvider, transcription: FileProvider) {
-  const storage = await createFileStorage({
+  return createFileStorage({
     namespace: "hydra",
-    providers: [llm, transcription]
+    providers: [llm, transcription],
+    signal: AbortSignal.timeout(30_000)
   });
-  return storage;
 }
 ```
 
-- Kies een vaste namespace met 1–64 kleine ASCII-letters, cijfers, underscores of koppeltekens. De standaard is `default`. Een andere namespace opent een andere lokale verzameling.
-- Een beveiligde context, Web Crypto, Web Locks, IndexedDB en OPFS zijn vereist. Bij openen controleert de library een echte OPFS-write. Bij een expliciete quotafout probeert ze bestaande bestanden toegankelijk te houden.
-- `thresholdBytes` is standaard 262.144 en instelbaar van 0 tot en met 16 MiB. Een lege Blob mag ook bij 0 naar IndexedDB. De instelling verandert geen bestaande versies.
-- Sleutels en ID's zijn exacte, geldige Unicode-strings van 1–1.024 UTF-16-eenheden zonder nultekens. De library gebruikt de sleutel nooit als pad. Alle aantallen zijn bytes.
-- Geef bij langlopende acties een `AbortSignal` mee. Annulering werkt tijdens het wachten op een lock en tijdens een stream. Een lopende browser-write mag eerst aflopen. Vanaf de start van de publicatietransactie telt de commit. De library draait een voltooide publicatie niet terug.
+- **namespace** defaults to `default`. Use 1–64 lowercase ASCII letters, digits, underscores or hyphens. The private directory and database both use `hydra-files-v1-<namespace>`. Namespaces separate cooperating clients on one origin. Other scripts on that origin can access the same data.
+- **thresholdBytes** defaults to `DEFAULT_THRESHOLD` (262,144). Values from 0 through 16 MiB are valid. An empty blob qualifies for IndexedDB even at zero. Existing files retain their placement.
+- **providers** is an array of trusted FileProvider objects with unique IDs. Opening refreshes their inventories. Check `storage.unavailable` for failures.
+- **signal** controls opening. Supply a separate AbortSignal for each later operation that needs a deadline. Use same-realm objects and well-formed Unicode keys and IDs of 1–1,024 UTF-16 code units without NUL. Keys are never used as file paths.
 
-## Lokale bestanden
+Opening probes a real OPFS write. An explicit quota error may still allow access to existing files. The browser must support OPFS, IndexedDB, Web Locks, Web Crypto and streams in a secure context.
+
+## Write and replace
 
 ```ts
-const entry = await storage.save("notes", new Blob(["v1"], { type: "text/plain" }), {
+const first = await storage.save("notes", new Blob(["v1"]), {
   expectedVersion: null
 });
 const second = await storage.save("notes", new Blob(["v2"]), {
-  expectedVersion: entry.version
+  expectedVersion: first.version
 });
-const text = await storage.withFile(second, async file => file.text());
+const text = await storage.withFile(second, file => file.text());
 await storage.remove("notes", { expectedVersion: second.version });
 ```
 
-**save(key, source, options)** accepteert Blob, File, Uint8Array met een gewone ArrayBuffer en een leesbare stream van zulke byteblokken. Gebruik objecten uit dezelfde JS-context. De invoer blijft van de aanroeper. Bij een byteweergave maakt de library direct een kopie. Gebruik voor grote invoer een Blob of een stream en geef de stream exclusief af. Verander of hergebruik aangeboden blokken niet terwijl de browser schrijft. Een stream die nog niet aan de beurt is kan bij conflict ongebruikt blijven.
+**save(key, source, options?)** accepts a Blob, File, Uint8Array backed by an ordinary ArrayBuffer, or ReadableStream of those byte arrays. Byte views are copied immediately. For large inputs, prefer a Blob or hand over exclusive use of a stream. The writer awaits each block. Bound your own producer queue and avoid mutating handed-off chunks. A conflict can leave a stream unconsumed.
 
-Een kleine volledige waarde gaat naar IndexedDB. Een stream, een waarde boven de grens of een aanvraag met `requiresRandomAccess: true` gaat naar OPFS. Gebruik `size` voor lengtecontrole bij streams. De library leest telkens één blok en wacht op de schrijver. De producent bepaalt de grootte van de blokken en de eigen wachtrij. Bestanden zonder opgegeven MIME-type krijgen een leeg type.
+Streams and `requiresRandomAccess: true` always use OPFS. Other values at or below the threshold use IndexedDB. Set `size` to check stream length in bytes. A successful save returns an Entry with key, version, size, type and backend. The default MIME type is empty.
 
-Een bevestigde save levert `key`, `version`, `size`, `type` en `backend`. Bij expliciet vervangen kan de nieuwe versie op een andere backend terechtkomen. Zonder `expectedVersion` wint de laatste geslaagde schrijver. Geef `null` mee om alleen aan te maken of een versie om uitsluitend die versie te vervangen. Bij verloren bevestiging controleer je eerst de catalogus. Automatisch opnieuw schrijven zonder voorwaarde kan een nieuwe versie maken.
+**expectedVersion** omitted means the last successful writer wins. Use null to require absence or a version to require a match. If an acknowledgement is lost, inspect the current entry before retrying. Replacing a file can change its backend and temporarily require space for both versions.
 
-**get(key)** opent de lokale versie als Blob. **get(entry)** vereist de specifieke gevonden versie. Een disk-backed Blob kan na verwijderen of vervangen onleesbaar worden. Gebruik **withFile(entry, use, signal)** voor lang lezen, bijvoorbeeld tijdens verzending. Een lokale leeslock blijft behouden tot de callback klaar is. Wacht daarbinnen nooit op een wijziging van diezelfde sleutel of op close. Vermijd cyclische afhankelijkheden tussen callbacks. De provider bewaakt de levensduur van zijn eigen onderdelen.
+**remove(key, options?)** supports the same condition and returns false for an absent key without a conflicting precondition. Physical cleanup can happen later. **close()** rejects new operations and waits for pending ones. Cancel stalled sources first. The application retains ownership of its providers.
 
-**remove(key, options)** verwijdert de lokale verwijzing en retourneert false bij afwezigheid. Dezelfde versievoorwaarde geldt als bij save. Verwijderde fysieke versies worden opgeruimd zodra dit lukt. **close()** weigert nieuw werk en wacht op alle lopende acties. Annuleer eerst geblokkeerde bronnen. Providers blijven eigendom van de app.
+## Read and check integrity
 
-## Controle op beschadiging
+**get(keyOrEntry, signal?)** returns a Blob. A string opens the current local version. An entry selects its exact version. A disk-backed Blob may become unreadable after replacement or deletion. For long reads, use **withFile(keyOrEntry, use, signal?)**. It returns the callback result and holds a local read lock until the callback settles. Avoid waiting for a same-key mutation or close inside it. Avoid lock cycles across callbacks.
 
-Versie 0.2 bewaart voor elke nieuwe lokale versie een interne controlewaarde in de catalogus. Na het schrijven leest de library de opgeslagen inhoud in vensters van maximaal 4 MiB. Ze gebruikt Web Crypto voor SHA-256 per venster en vervolgens voor de geordende reeks van die resultaten. De lijst kost 32 bytes per venster. Dit is geen standaard SHA-256 van het hele bestand. Het extra leeswerk bij opslaan is een bewuste kost voor latere controle.
-
-Bij openen controleert de library de catalogusrij, versie, aanwezigheid en lengte. Ze vergelijkt ook de volledige inhoud bij IndexedDB, bij OPFS tot en met 4 MiB en wanneer de zichtbare OPFS-wijzigingstijd afwijkt. Een ongewijzigd groot bestand kan daardoor direct gedeeltelijk gelezen worden. Een even lange wijziging met dezelfde tijdstempel kan bij die snelle route onopgemerkt blijven.
-
-Gebruik **verify(entry, signal)** vóór een gevoelige overdracht om alle blokken te controleren. Geef bij het lezen dezelfde versie mee om een intussen vervangen bestand te weigeren.
+**verify(keyOrLocalEntry, signal?)** scans all bytes and returns true on success. A changed version fails with CONFLICT. A mismatch fails with CORRUPT. Always reuse the checked entry for the transfer.
 
 ```ts
 await storage.verify(entry);
-await storage.withFile(entry, async blob => {
-  await send(blob);
+await storage.withFile(entry, async file => {
+  await send(file);
 });
 ```
 
-De methode geeft true bij overeenkomst en werpt `CORRUPT` bij een mismatch. Versies uit 0.1 blijven leesbaar en geven `UNSUPPORTED` bij expliciete verificatie. Schrijf ze alleen opnieuw vanuit een vertrouwde bron. Externe providers bewaken hun eigen inhoud. De controlewaarde is een lokale nulmeting. Ze bewijst niet dat de oorspronkelijke download juist was en beschermt niet tegen gelijktijdige manipulatie van gegevens en controlewaarde. Blijf een verwacht modelmanifest bij de bron controleren.
+The application supplies `send`. On each new local write the library rereads stored bytes in windows up to 4 MiB, computes SHA-256 per window, then hashes the ordered digests. The list needs 32 bytes per window. This internal fingerprint differs from a whole-file SHA-256. It detects later changes relative to the stored version. Validate the original download against a trusted manifest separately.
 
-## Bestanden vinden en delen
+Opening checks metadata, presence and length. It also checks all bytes for IndexedDB, for OPFS up to 4 MiB, and when the OPFS modification time changes. Normal reads of larger files can miss equal-length damage with the same timestamp. Use explicit verification when that matters. Versions written by 0.1 remain readable but lack fingerprints. Explicit verification returns UNSUPPORTED until replaced from a trusted source.
 
-**list()** geeft lokale bestanden en de laatste geslaagde externe inventaris per provider. **find({ key, provider })** filtert exact op één of beide velden. Een lokale sleutel en model-ID mogen gelijk zijn. Geef het gevonden object aan get of withFile. Een kale string is altijd lokaal.
+## External assets
+
+**list()** combines local entries and the last successful inventory of each provider. **find({ key, provider })** uses exact matches. Supply at least one field. Local keys and remote asset IDs can coincide. A bare string always selects local storage.
 
 ```ts
 const candidates = await storage.find({ provider: "distributed-llm", key: modelId });
-const parts = candidates.filter(part => part.version === selectedVersion);
-for (const part of parts) {
-  if (part.backend !== "provider") continue;
-  await storage.withFile(part, async blob => {
-    await room.sendFile({
-      name: part.part,
-      size: blob.size,
-      async read(offset, length) {
-        return new Uint8Array(await blob.slice(offset, offset + length).arrayBuffer());
-      }
-    }, { target });
-  });
+for (const part of candidates) {
+  if (part.backend !== "provider" || part.version !== selectedVersion) continue;
+  await storage.withFile(part, file => sendPart(part.part, file));
 }
 ```
 
-Dit fragment veronderstelt dat de app de ontvanger, de volledige versie, de volgorde, de licentie en de bestandsnamen heeft gecontroleerd. Filter bij meerdere versies eerst op één expliciet geselecteerde versie. De onderzochte Peer Network-versie accepteert maximaal 8 GiB per overdracht. Een los verzonden deel is nog geen geïnstalleerd model. De app moet het manifest en de autorisatie regelen.
+The application supplies the model ID, selected version and async transport. Check the recipient, licence, manifest, complete part list and order before transferring anything. A received part alone does not install a model.
 
-**FileProvider** heeft een unieke id, `list(signal)` als async iterable van assets en `open(id, version, part, signal)` voor de exacte Blob. Een asset bevat id, version en geordende parts met key, bytes en optioneel digest. Providers garanderen volledigheid, versiecontrole en inhoudsintegriteit. De library controleert lengte. Een digest is alleen metadata. Providers moeten bij fouten afwijzen, signalen respecteren en hun werk begrenzen. Gebruik bij voorkeur een signaal met deadline bij openen, verversen en lezen. Bij annulering van een lopende providerlezing stopt File Storage met wachten. Een laat antwoord kan de nieuwe inventaris niet vervangen. Extern werk dat een provider ondanks annulering blijft doen, kan de library zelf niet beëindigen. Een providerwijziging kan al gepubliceerd zijn en vereist daarom altijd medewerking van de provider.
+| Provider member | Responsibility |
+| --- | --- |
+| id | Uniquely identify the source |
+| list(signal?) | Yield complete assets with id, version and ordered parts. Each part has key, bytes and an optional digest |
+| open(id, version, part, signal?) | Return a Blob for that exact version. The provider guarantees lifetime and integrity. The library checks length and treats digest as metadata |
+| import(asset, openPart, signal?) | Optional. Verify and publish all parts atomically |
+| remove(id, version, signal?) | Optional. Remove the specified version only |
 
-**refresh(signal)** vernieuwt de index in het geheugen. Bij een fout blijft de laatst bekende inventaris van die bron behouden. Controleer `storage.unavailable` na openen en na wijzigingen. Na herstart bouwt de app de externe index opnieuw op. Lokaal blijven catalogus en versiegeschiedenis van lopende commits in IndexedDB. Er is geen duurzame duplicatie van de externe modelinhoud.
+**refresh(signal?)** rebuilds the in-memory external index and returns unavailable provider IDs. A failed provider keeps its last successful inventory. Inspect **unavailable** after opening or changing a provider. External bytes stay in their runtime. No runtime-specific adapters are bundled.
 
-**importAsset(provider, asset, openPart, signal)** en **removeAsset(provider, id, version, signal)** delegeren aan optionele import- en remove-methoden van de bron en verversen de index. Wacht binnen een provider niet op een volgende inventarisatie van dezelfde instantie. De bron verzorgt verificatie en atomair publiceren van alle delen. Deze repository levert het contract en testproviders. Concrete runtime-integraties vereisen de betreffende repositories.
+**importAsset(provider, asset, openPart, signal?)** and **removeAsset(provider, id, version, signal?)** delegate to the optional provider operations and refresh the index. The part opener takes a part key and returns a promise for a Blob. Bound provider work and avoid waiting for a subsequent inventory refresh from inside a provider callback.
 
-## Fouten en herstel
+## Errors
 
-Vang `StorageError` op en controleer `code`. De oorspronkelijke fout is waar beschikbaar bereikbaar via `cause`.
+Catch `StorageError` and branch on `code`. Inspect `cause` when available.
 
-| Code | Vervolg |
-|---|---|
-| INVALID | Controleer opties, sleutel, invoer en lengte |
-| UNSUPPORTED | Controleer browser, beveiligde context en providerfunctie |
-| NOT_FOUND, CONFLICT | Ververs de inventaris en kies een actuele versie |
-| ABORTED, CLOSED | Gebruik een nieuw signaal of open de instantie opnieuw |
-| QUOTA | Maak ruimte vrij. Vervangen kan tijdelijk beide versies vereisen |
-| CORRUPT | Herstel uit een onafhankelijke bron. Controleer de bron, verwijzingen, lengte en inhoud |
-| PROVIDER, IO | Inspecteer de oorzaak en controleer de bevestigde versie voor een herhaling |
+| Code | Response |
+| --- | --- |
+| INVALID | Check arguments, byte ranges, key and stream length |
+| UNSUPPORTED | Check secure context, required features, provider operation or legacy checksum |
+| NOT_FOUND, CONFLICT | Refresh and choose a current version |
+| ABORTED, CLOSED | Use a fresh signal or reopen the instance |
+| QUOTA | Free space and check the current version |
+| CORRUPT | Restore from a separate trusted copy |
+| PROVIDER, IO | Inspect the cause and any committed version before retrying |
 
-Elke OPFS-versie krijgt een eigen map. Een journal in IndexedDB markeert een nieuwe map vóór de eerste write. Een strikte transactie publiceert de nieuwe verwijzing, verwijdert de nieuwe journalregel en markeert de oude map voor opruiming. Alleen geregistreerde restanten komen in aanmerking voor verwijderen. Opnieuw openen probeert die opruiming opnieuw, slaat actieve schrijvers over en raakt onbekende mappen niet aan.
+Cancellation can interrupt lock waits, streams and provider reads. A pending browser write may finish first. Once publication begins, the transaction determines the outcome. A completed commit stands. Provider reads can stop waiting, but the provider must cooperate to stop external work, especially mutations.
 
-Dit protocol coördineert tabs van dezelfde origin. Sluit oude clients bij een upgrade zodra dat kan. De oude library past de nieuwe controles zelf niet toe. De browser biedt geen gezamenlijke transactie over OPFS en IndexedDB. Een processtop is getest. Stroomverlies, wissen door de gebruiker, verlies van de catalogus en inhoudsschade met dezelfde lengte vereisen aanvullende bescherming of een externe kopie.
+## Recovery
+
+Every OPFS version gets a separate directory. IndexedDB records a pending directory before writes. A strict transaction publishes the reference, clears its pending entry and schedules the previous directory for deletion. Reopening retries authorized cleanup, skips active writers and leaves unknown directories alone.
+
+Web Locks coordinate tabs on the same origin. Close older clients during upgrades because they lack newer checks. The browser provides no single atomic transaction across IndexedDB and OPFS. Protect against eviction, catalog loss, power failure and hostile same-origin scripts with an independent backup.

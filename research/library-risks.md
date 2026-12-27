@@ -1,3 +1,5 @@
+> Historical research in Dutch. See the [current guide](../README.md).
+
 # Welke opslagfouten moeten we opnieuw kunnen uitlokken?
 
 De [reviewopdracht van Hydra Mesh](https://github.com/hydra-mesh/prompts/blob/d5e3438c6100887470a2d4c51dbc92859900eade/library-review/README.md) bundelt belastingproeven, codekwaliteit, documentatie en oplevering. De onderstaande scenario’s komen uit de foutgeschiedenis tot en met [2b8194d](https://github.com/hydra-mesh/file-storage/tree/2b8194da987256ef4e55bc83adcfd5376055b9cd) en uit gerichte inspectie van externe testwijzigingen. Ze formuleren acceptatiecriteria voor de publieke API. Een geslaagde proef met de [onderzoeksadapter](risks.md) geldt alleen voor die adapter.
@@ -19,7 +21,7 @@ Dezelfde proef is uitgevoerd op Linux met Playwright Chromium 161.0.8219.4 en tw
 | [ab0696e](https://github.com/hydra-mesh/file-storage/commit/ab0696e) | 528.817 B | Tweemaal `QUOTA` bij initialisatie | Na verruimen tot 2 MiB waren alle oorspronkelijke bytes leesbaar |
 | [25b3ad0](https://github.com/hydra-mesh/file-storage/commit/25b3ad0) | 528.971 B | Alle 524.288 bytes correct | Extra write geweigerd met `QUOTA`, verwijderen geslaagd, catalogus leeg na heropening |
 
-**Herhalen.** Voer na de build `node scripts/fault-library.mjs` uit voor de [automatische heropeningsproef](../scripts/fault-library.md). De aanvullende verwijderproef hierboven is los via de publieke API gedraaid. Gebruik hiervoor per revisie een leeg persistent profiel en dezelfde localhost-origin gedurende alle stappen.
+**Herhalen.** Voer na de build `node scripts/fault-library.mjs` uit voor de [automatische heropeningsproef](archive/scripts/fault-library.md). De aanvullende verwijderproef hierboven is los via de publieke API gedraaid. Gebruik hiervoor per revisie een leeg persistent profiel en dezelfde localhost-origin gedurende alle stappen.
 
 1. Open namespace `full`. Schrijf `new Uint8Array(524288).fill(13)` naar `model` en wacht op `close()`.
 2. Zet via een Playwright CDP-sessie `Storage.overrideQuotaForOrigin` op `{origin, quotaSize: 1024}`. Controleer met `Storage.getUsageAndQuota` dat `overrideActive` waar is en het gebruik boven de limiet ligt. In deze proef bleef `navigator.storage.estimate()` een ruim quotum tonen.

@@ -1,3 +1,5 @@
+> Historical research in Dutch. See the [current guide](../README.md).
+
 # Onafhankelijke toets van het architectuurvoorstel
 
 **Advies aan de eigenaar** — Kies voorlopig één vaste opslagplaats voor bestandsinhoud per installatie. Gebruik bij voorkeur OPFS, met een kleine IndexedDB-catalogus via `idb`. Houd de RAM-cache standaard uit. De grootste onzekerheid is de extra kostenpost van betrouwbaar publiceren bij kleine bestanden.

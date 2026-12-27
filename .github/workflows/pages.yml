@@ -13,13 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: git diff --exit-code -- lib
+      - run: npm run test:docs
+      - run: npm run test:release
       - run: npm test
       - run: npm run lint
       - run: node scripts/threshold-report.mjs | diff - results/THRESHOLD.md
@@ -27,20 +30,28 @@ jobs:
       - run: node scripts/analyse.mjs && git diff --exit-code results/TABLES.md
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run e2e
-      - run: node scripts/consumer-library.mjs 1729 40
+      - name: Test the actual release tarball
+        run: |
+          export HYDRA_TARBALL="$(echo release/*.tgz)"
+          node scripts/consumer-library.mjs 1729 40
       - run: node scripts/fault-library.mjs
       - run: node scripts/capabilities-library.mjs > results/capabilities.local
       - run: node scripts/corrupt-library.mjs > results/corrupt.local
       - run: node scripts/chaos-library.mjs 47291 50 > results/chaos.local
       - run: node scripts/fuzz.mjs chromium 1729 12 results/ci.local
       - run: node scripts/offline.mjs
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
           name: browser-layout
           path: test-results
           retention-days: 7
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: distribution
+          path: release/
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: dist
   deploy:
@@ -54,5 +65,33 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/deploy-pages@v5
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         id: publish
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Release v')
+    needs: [verify, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: distribution
+          path: release
+      - name: Publish the tested archives for the current main commit
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SUBJECT: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          version=$(tar -xOf *.tgz package/package.json | jq -er .version)
+          test "${SUBJECT%$'\n'}" = "Release v$version"
+          test "$(unzip -p '*.zip' package.json | jq -er .version)" = "$version"
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GH_REPO/git/matching-refs/tags/v$version" --jq length)" = "0"
+          gh release create "v$version" --target "$GITHUB_SHA" --title "File Storage v$version" --notes-file notes.md *.tgz *.zip SHA256SUMS

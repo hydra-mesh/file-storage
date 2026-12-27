@@ -1,19 +1,16 @@
-# Opslagbesluit 001 · eenvoud als criterium
+# Decision 001 · File placement
 
-De meeste opslagruimte gaat naar modellen. De app moet ze kunnen vinden en delen zonder ze eerst opnieuw op te slaan. De runtime kent zijn modellen. File Storage kent alleen het contract waarmee een bron ze aanbiedt. De app registreert de bronnen expliciet. Zonder OPFS is deze versie niet ondersteund.
+Model files account for most bytes. A runtime knows which versions and parts form a complete model. An application registers that runtime through the provider contract so it can locate and share existing files without copying them into another store.
 
-## Regel voor nieuwe versies
+## Placement for new writes
 
-1. Een model en zijn onderdelen blijven eigendom van de aangemelde module. Installeren en verwijderen gebeuren expliciet via die bron.
-2. Een losse stream of een bestand met veel willekeurige deelreads gaat naar OPFS. Een opgegeven streamlengte dient als controle.
-3. Een ander los bestand tot en met **262.144 bytes** gaat als één waarde naar IndexedDB. Grotere bestanden gaan naar OPFS.
-4. De catalogus bewaart de uitkomst. Lezen, herstarten en wijzigen van de configuratie verplaatsen niets. Expliciet vervangen maakt een nieuwe versie en past de regel toe op de nieuwe inhoud. De oude versie blijft zichtbaar tot de commit.
+1. Registered assets remain with their provider. Import and removal are explicit.
+2. Local streams and random-access requests go to OPFS. An optional declared stream length checks completeness.
+3. Other local files up to and including **262,144 bytes** use IndexedDB. Larger ones use OPFS.
+4. The catalog records the result. Reopening or changing a threshold leaves existing versions in place. Explicit replacement applies the rule again and keeps the previous version visible until commit.
 
-De grens is een **gewogen keuze**. In [2.016 cycli](results/THRESHOLD.md) telde iedere combinatie van grootte, inhoud en engine even zwaar. Het voordeel kwam vooral van Firefox. WebKit verloor in de toetsreeks 9,5 ms op 21 bestanden tegenover alleen OPFS. Er is geen belofte van een optimale grens op ieder apparaat. De proef gebruikte synchrone OPFS in een worker. De huidige library gebruikt asynchrone OPFS voor directe Blob- en streamtoegang en een extra publicatiestap. De historische winst mag je dus niet als snelheidswinst van het pakket publiceren.
+## Evidence and trade-offs
 
-## Richtlijn voor toekomstige stresstests en optimalisatie
+The [2,016 historical cycles](results/THRESHOLD.md) gave equal weight to each engine, content and size combination. Most benefit came from Firefox. WebKit took 9.5 ms longer for 21 files in the holdout compared with OPFS alone. That experiment used synchronous OPFS in a worker. The package uses asynchronous OPFS, a separate publication step and a verification pass. Benchmark results cannot establish a package speedup or a universal optimal cutoff.
 
-- Meet eerst dezelfde gebruikerstaak met de gepubliceerde interface. Vergelijk met de huidige versie op dezelfde machine, met dezelfde invoer en apart per browser. Neem ook p95, geheugen, fouten en hersteltijd mee.
-- Geef de voorkeur aan het schrappen van werk, kopieën, afhankelijkheden en uitzonderingspaden. Een kleinere implementatie met gelijkwaardige prestaties en garanties is een verbetering.
-- Voeg alleen een extra regel toe bij aantoonbaar voordeel voor een representatieve taak. Noteer welke andere taken erop achteruitgaan en wat beheer en herstel kosten. Bewaar ook negatieve uitkomsten.
-- Geen automatische migratie, apparaattraining, extra RAM-cache of aparte regels per extensie zonder nieuw besluit. Verzwak de controle op volledigheid, versieconflicten of opruiming nooit voor een hogere score.
+Compare changes on the same machine, through the installed API, by engine and workload. Include p95, memory, failures and time to recover. Prefer eliminating work, copies, dependencies and exceptional paths. Record regressions and operational costs as well as improvements. Require a new decision before adding automatic migration, device training, RAM caching or extension rules. Preserve completeness, version checks and safe cleanup.

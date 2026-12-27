@@ -1,8 +1,10 @@
-> Historisch ontwerp uit fase 1. Zie [het huidige contract](src/library/README.md) voor de geïmplementeerde API.
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../README.md).
+
+> Historisch ontwerp uit fase 1. Zie [het huidige contract](../../src/library/README.md) voor de geïmplementeerde API.
 
 # Voorstel voor een klein publiek contract
 
-**Beslispunt voor de eigenaar.** Dit bestand beschrijft een mogelijk productiecontract. Er bestaat nog geen productie-export of npm-pakket. De uitvoerbare [JS- en TS-voorbeelden](examples/) gebruiken de experimentele interface. De [adaptertypen](src/core/types.ts) en de [herstelproef](src/recovery/) zijn afzonderlijk getest.
+**Beslispunt voor de eigenaar.** Dit bestand beschrijft een mogelijk productiecontract. Er bestaat nog geen productie-export of npm-pakket. De uitvoerbare [JS- en TS-voorbeelden](../../examples/) gebruiken de experimentele interface. De [adaptertypen](../../src/core/types.ts) en de [herstelproef](../../src/recovery/) zijn afzonderlijk getest.
 
 ## Doel
 
@@ -73,4 +75,4 @@ declare function connect(options: RequestOptions & Budget & {
 
 ## Afhankelijkheden
 
-Gebruik native APIs voor bytes en Web Locks. Injecteer optioneel een capabilityprovider en een klok voor tests. Alleen de kleine indexlaag heeft mogelijk `idb` nodig. Bied geen harde import van Hydra-componenten aan. De [integratienotities](research/integration.md) koppelen dit voorstel aan de bestaande consumers.
+Gebruik native APIs voor bytes en Web Locks. Injecteer optioneel een capabilityprovider en een klok voor tests. Alleen de kleine indexlaag heeft mogelijk `idb` nodig. Bied geen harde import van Hydra-componenten aan. De [integratienotities](../integration.md) koppelen dit voorstel aan de bestaande consumers.

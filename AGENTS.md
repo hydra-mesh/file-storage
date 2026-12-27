@@ -1,5 +1,5 @@
-# Werken aan File Storage
+# Working on File Storage
 
-Lees [het opslagbesluit](DECISIONS.md) en [de kwalificatieproeven](tests/library.md) vóór optimalisatie. Behoud de inclusieve grens en de scheiding tussen runtimeproviders en lokale opslag. Eenvoud en verwijderde complexiteit tellen mee. Onderbouw een beleidswijziging met herhaalbare vergelijkingen via het pakket.
+Read [the placement decision](DECISIONS.md), [contributor guide](CONTRIBUTING.md) and [test matrix](docs/testing.md) first. Preserve the inclusive cutoff and provider ownership. Prefer removing complexity. Require measurements through the installed package before changing policy.
 
-De publieke implementatie staat in `src/library`. De benchmark en herstelprototypes zijn aparte consumenten van de onderzoeksadapters. Gebruik alleen synthetische testgegevens en geïsoleerde browserprofielen. Voer de kernproeven uit de testmatrix uit. Meet zware workloads na elkaar en vermeld openstaande dekking.
+The public implementation lives in src/library. Research adapters and recovery experiments have separate consumers. Use synthetic data in isolated browser profiles. Run core checks, serialize heavy workloads on each machine, and report gaps. Rebuild and review tracked public files in lib. Keep archived observations distinct from current release claims.

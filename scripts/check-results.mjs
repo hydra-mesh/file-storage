@@ -73,3 +73,43 @@ assert.equal(json("endurance").status, "PASS");
 assert.equal(json("offline").status, "PASS");
 assert.ok(json("whisper-repeat").runs.every((r) => r.status === "PASS"));
 console.log("PASS · recorded evidence and retry pairing");
+
+// Keep incomplete observations separate from confirmed endurance runs.
+let hostedCycles = 0;
+for (const id of [
+  "160842493388",
+  "160927845445",
+  "160842493622",
+  "160927845413",
+  "160842493668",
+  "160927845364",
+  "local",
+]) {
+  const series = rows("heap/" + id);
+  const local = id === "local";
+  const samples = series.filter((x) => Number.isSafeInteger(x.heapBytes));
+  assert.equal(
+    series[0].bundle,
+    "89e2669085daf1cbd1d1830ae64fa598a65670a34a79b220cca5a16985f1e7c3",
+  );
+  assert.equal(samples.length, local ? 440 : 243);
+  assert.ok(!series.some((x) => x.failure));
+  for (const [i, sample] of samples.entries()) {
+    if (!i) continue;
+    const prev = samples[i - 1];
+    const interval = Date.parse(sample.utc) - Date.parse(prev.utc);
+    assert.ok(interval > 0 && interval <= 60000);
+    assert.ok(sample.cycles > prev.cycles);
+  }
+  if (local) {
+    assert.equal(series.at(-1).integrity, undefined);
+    assert.equal(samples.at(-1).elapsed, 26132);
+  } else {
+    assert.equal(series.at(-1).integrity, "PASS");
+    assert.equal(series.at(-1).cycles, samples.at(-1).cycles);
+    assert.ok(samples.at(-1).elapsed >= 14400);
+    hostedCycles += samples.at(-1).cycles;
+  }
+}
+assert.equal(hostedCycles, 394428);
+console.log("PASS · six completed heap runs and one partial trace");

@@ -1,8 +1,10 @@
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../../README.md).
+
 # Kwalificatie van de browserlibrary 0.1
 
 Voor de volgende versie zie [stresstest 0.2](deep.md).
 
-Volg de [Hydra-review](https://github.com/hydra-mesh/prompts/blob/d5e3438c6100887470a2d4c51dbc92859900eade/library-review/README.md). De [foutgeschiedenis](../research/library-risks.md) koppelt externe en eigen regressies aan de proeven. De nulmeting op 2b8194d slaagde in een schoon werkpad met build, 18 unit-tests en 15 browsertests. Die revisie had nog geen installeerbare library.
+Volg de [Hydra-review](https://github.com/hydra-mesh/prompts/blob/d5e3438c6100887470a2d4c51dbc92859900eade/library-review/README.md). De [foutgeschiedenis](../../library-risks.md) koppelt externe en eigen regressies aan de proeven. De nulmeting op 2b8194d slaagde in een schoon werkpad met build, 18 unit-tests en 15 browsertests. Die revisie had nog geen installeerbare library.
 
 ## Opnieuw uitvoeren
 
@@ -19,7 +21,7 @@ npm run test:consumer -- 1729 40
 npm run test:faults
 ```
 
-De build controleert strikt TypeScript en maakt de bundel en de afzonderlijke site. De lintopdracht controleert de opmaak van de nieuwe library en testprogramma's met Prettier. De [consumer](../scripts/consumer-library.mjs) installeert een tarball offline in een tijdelijk leeg project, compileert een TS-consument en draait het eerste README-voorbeeld en de JS-contractproeven in drie persistente profielen. Het publieke pakket moet zonder externe runtime-installaties werken. Een fout geeft een niet-nul exitcode. Voor een gegenereerde reeks rapporteert de runner seed en stap.
+De build controleert strikt TypeScript en maakt de bundel en de afzonderlijke site. De lintopdracht controleert de opmaak van de nieuwe library en testprogramma's met Prettier. De [consumer](../../../scripts/consumer-library.mjs) installeert een tarball offline in een tijdelijk leeg project, compileert een TS-consument en draait het eerste README-voorbeeld en de JS-contractproeven in drie persistente profielen. Het publieke pakket moet zonder externe runtime-installaties werken. Een fout geeft een niet-nul exitcode. Voor een gegenereerde reeks rapporteert de runner seed en stap.
 
 Uitgebreide proeven draaien na elkaar op een rustige machine. Geef de consumer 1–10.000 stappen per engine. Vanaf 500 stappen schrijft hij ook een synthetische stream van 64 MiB in 256 blokken en leest alle bytes in afwijkende volgorde. De [belastingproef](../scripts/load-library.md) en [storingsproef](../scripts/fault-library.md) beschrijven de grenzen en herstartcriteria.
 
@@ -56,9 +58,9 @@ Iedere push naar main voert de kernproeven uit in Browser lab. Start de workflow
 
 - **PASS voor het pakket.** Chromium 161.0.8219.4, Firefox 162.0.1 en Playwright WebKit 27.2 doorliepen de installatie en kernhandelingen. Seed 1729 met 40 acties en seed 47291 met 500 acties per engine slaagden. Bij de lange reeks zijn alle bytes van 64 MiB per engine gecontroleerd. De browserproef gebruikt de geïnstalleerde ESM-export via een importmap. Het TypeScript-voorbeeld compileert in een apart project.
 - **PASS voor de grenscontrole.** 22 unit-tests inclusief de bestaande 18. Vervanging van `size <= threshold` door `size < threshold` in een aparte checkout van 406d950 liet precies de test `keeps the approved boundary inclusive` falen op 262.144 bytes. De ongewijzigde suite slaagde.
-- **PASS voor storingen.** Alle elf [uitkomsten](../results/fault-library.json) kwamen overeen met de verwachtingen. Twee fouten uit de eerste versie zijn [gereproduceerd en hersteld](../scripts/fault-library.md). De zware Chromium-proeven hieronder gebruiken dezelfde librarycode.
-- **PASS voor een groot bestand.** De [aparte Chromium-proef](../results/large-library.json) schreef een synthetisch bestand van 4 GiB plus 4.097 bytes in blokken van 4 MiB, sloot de instantie, opende een nieuwe en controleerde elke byte. Schrijven inclusief genereren duurde 22,49 s. Heropenen en controleren duurde 13,04 s. Herhaal met `node scripts/large-library.mjs --4gib` na de build. Gebruik een wegwerpprofiel met minstens tweemaal het bestand aan vrije ruimte en quotum. Dit is geen meting van inferentie of een RAM-minimum.
-- **PASS voor de afgesproken belasting.** De [ruwe metingen](../results/library-load.json) op een gedeelde Linux-VM met AMD EPYC 9V45 zijn één reeks, geen garantie voor fysieke apparaten. In 300 s duurbelasting voltooiden 56.604 cycli zonder bytefouten. Na beide afsluitingen waren er nul OPFS-bestanden, wachtende of bezette Web Locks en workers. De V8-heap na geforceerde collectie ging in de zes vensters van 1.052.608 naar 1.064.924 bytes met een maximum van 1.067.504. Het aantal listeners bleef twee. Dit sluit een langetermijnlek of groei van procesgeheugen niet uit.
+- **PASS voor storingen.** Alle elf [uitkomsten](../../../results/fault-library.json) kwamen overeen met de verwachtingen. Twee fouten uit de eerste versie zijn [gereproduceerd en hersteld](../scripts/fault-library.md). De zware Chromium-proeven hieronder gebruiken dezelfde librarycode.
+- **PASS voor een groot bestand.** De [aparte Chromium-proef](../../../results/large-library.json) schreef een synthetisch bestand van 4 GiB plus 4.097 bytes in blokken van 4 MiB, sloot de instantie, opende een nieuwe en controleerde elke byte. Schrijven inclusief genereren duurde 22,49 s. Heropenen en controleren duurde 13,04 s. Herhaal met `node scripts/large-library.mjs --4gib` na de build. Gebruik een wegwerpprofiel met minstens tweemaal het bestand aan vrije ruimte en quotum. Dit is geen meting van inferentie of een RAM-minimum.
+- **PASS voor de afgesproken belasting.** De [ruwe metingen](../../../results/library-load.json) op een gedeelde Linux-VM met AMD EPYC 9V45 zijn één reeks, geen garantie voor fysieke apparaten. In 300 s duurbelasting voltooiden 56.604 cycli zonder bytefouten. Na beide afsluitingen waren er nul OPFS-bestanden, wachtende of bezette Web Locks en workers. De V8-heap na geforceerde collectie ging in de zes vensters van 1.052.608 naar 1.064.924 bytes met een maximum van 1.067.504. Het aantal listeners bleef twee. Dit sluit een langetermijnlek of groei van procesgeheugen niet uit.
 
 | Fase | Gelijktijdig | Cycli/s | p95 in ms |
 |---|---:|---:|---:|

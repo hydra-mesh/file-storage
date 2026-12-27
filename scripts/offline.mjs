@@ -96,11 +96,11 @@ try {
       }));
       results.runs.push({ phase, ...record });
       assert.equal(record.started, record.stopped);
-      assert.match(record.status, i % 2 === 0 ? /Geannuleerd/ : /Klaar/);
+      assert.match(record.status, i % 2 === 0 ? /Cancelled/ : /Done/);
     }
     await page.click("#clean");
     await page.waitForFunction(() =>
-      document.querySelector("#status").textContent.includes("gewist"),
+      document.querySelector("#status").textContent.includes("cleared"),
     );
     assert.deepEqual(await page.evaluate(() => caches.keys()), ["shell"]);
   }
@@ -112,7 +112,7 @@ try {
   results.error = String(e);
   throw e;
 } finally {
-  writeFileSync("results/offline.json", JSON.stringify(results, null, 2));
+  writeFileSync("results/offline.local", JSON.stringify(results, null, 2));
   await ctx.close();
   server.close();
 }

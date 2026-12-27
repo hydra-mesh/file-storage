@@ -72,8 +72,8 @@ const names = {
 const suites: [string, string, string, Pattern, number, number, number][] = [
   [
     "zap",
-    "Snelle controle",
-    "Controleer welke opslagmethoden kunnen schrijven en lezen.",
+    "Quick check",
+    "Check which storage methods support reads and writes.",
     "sequential",
     64 * Ki,
     1,
@@ -81,8 +81,8 @@ const suites: [string, string, string, Pattern, number, number, number][] = [
   ],
   [
     "chart-column",
-    "Standaardtest",
-    "Vergelijk lezen en schrijven met meerdere bestanden.",
+    "Standard test",
+    "Compare read and write speeds across multiple files.",
     "sequential",
     Mi,
     4,
@@ -90,8 +90,8 @@ const suites: [string, string, string, Pattern, number, number, number][] = [
   ],
   [
     "hard-drive",
-    "Grote bestanden",
-    "Schrijf en lees grote bestanden in kleine blokken.",
+    "Large files",
+    "Write and read large files in small blocks.",
     "sequential",
     256 * Mi,
     1,
@@ -99,8 +99,8 @@ const suites: [string, string, string, Pattern, number, number, number][] = [
   ],
   [
     "shuffle",
-    "Willekeurig lezen",
-    "Lees korte stukken verspreid over een modelbestand.",
+    "Random reads",
+    "Read short ranges scattered across a model file.",
     "random",
     16 * Mi,
     1,
@@ -108,8 +108,8 @@ const suites: [string, string, string, Pattern, number, number, number][] = [
   ],
   [
     "layers",
-    "Gelijktijdige toegang",
-    "Meet meerdere lees- en schrijftaken in één worker.",
+    "Concurrent access",
+    "Measure overlapping reads and writes in a single worker.",
     "concurrent",
     Mi,
     4,
@@ -117,8 +117,8 @@ const suites: [string, string, string, Pattern, number, number, number][] = [
   ],
   [
     "database",
-    "Cachestrategieën",
-    "Vergelijk hoe vaak herhaalde aanvragen de opslag overslaan.",
+    "Cache strategies",
+    "Compare how often a cache serves repeated requests.",
     "cache",
     8 * Mi,
     1,
@@ -126,8 +126,8 @@ const suites: [string, string, string, Pattern, number, number, number][] = [
   ],
   [
     "shield-check",
-    "Foutherstel",
-    "Onderbreek schrijfacties en controleer OPFS en IndexedDB na heropening.",
+    "Recovery",
+    "Interrupt writes, then reopen and check OPFS and IndexedDB.",
     "write",
     Ki,
     1,
@@ -135,8 +135,8 @@ const suites: [string, string, string, Pattern, number, number, number][] = [
   ],
   [
     "timer",
-    "Duurtest",
-    "Volg de spreiding van de doorvoer over veel herhalingen.",
+    "Endurance",
+    "Track throughput across repeated runs.",
     "sequential",
     4 * Mi,
     1,
@@ -144,8 +144,8 @@ const suites: [string, string, string, Pattern, number, number, number][] = [
   ],
   [
     "boxes",
-    "Hydra-mix",
-    "Combineer modeltoegang, kleine bestanden en overdrachten.",
+    "Hydra mix",
+    "Combine model reads, small files and transfers.",
     "mixed",
     Mi,
     2,
@@ -200,7 +200,7 @@ function cost() {
   $("cost").innerHTML =
     '<span><i data-lucide="hard-drive"></i>~' +
     fmt(budget.storage) +
-    ' opslag</span><span><i data-lucide="memory-stick"></i>~' +
+    ' storage</span><span><i data-lucide="memory-stick"></i>~' +
     fmt(budget.memory) +
     " RAM</span>";
   redraw();
@@ -248,7 +248,7 @@ function busy(value: boolean) {
   ))
     el.disabled = value;
   start.innerHTML = value
-    ? '<i data-lucide="square"></i>Annuleren'
+    ? '<i data-lucide="square"></i>Cancel'
     : '<i data-lucide="play"></i>Start benchmark';
   bar.hidden = !value;
   bar.value = 0;
@@ -257,14 +257,14 @@ function busy(value: boolean) {
 start.onclick = async () => {
   if (controller) {
     controller.abort();
-    notice("Test wordt gestopt…");
+    notice("Stopping test…");
     return;
   }
   const c = config(),
     recovery = active === 6;
   if (recovery && (!supported.opfs || !supported.indexeddb)) {
     notice(
-      "BLOCKED · Herstel vereist toegang tot OPFS en IndexedDB. Probeer een normaal browservenster.",
+      "BLOCKED · Recovery requires OPFS and IndexedDB access. Try a regular browser window.",
     );
     return;
   }
@@ -278,7 +278,7 @@ start.onclick = async () => {
       return;
     }
     if (!c.backends.length) {
-      notice("Selecteer minstens één opslagmethode.");
+      notice("Select at least one storage method.");
       return;
     }
     if (
@@ -288,9 +288,9 @@ start.onclick = async () => {
     ) {
       if (
         !confirm(
-          "Dit is een zware test. " +
+          "This test uses substantial resources. " +
             $("cost").innerText +
-            ". Controleer je vrije ruimte en sluit andere taken. Doorgaan?",
+            ". Check free space and close other tasks. Continue?",
         )
       )
         return;
@@ -352,14 +352,14 @@ start.onclick = async () => {
       : "PASS";
     notice(
       issues.length
-        ? issues.length + " proeven onvolledig. Zie resultaten hieronder."
-        : "Klaar · " +
+        ? issues.length + " tests incomplete. See results below."
+        : "Done · " +
             report.rows.length +
-            " proeven afgerond. Bekijk de resultaten hieronder.",
+            " tests completed. See results below.",
     );
   } catch (e) {
     report.error = controller.signal.aborted
-      ? "Geannuleerd. Gebruik Testdata wissen om restanten te verwijderen."
+      ? "Cancelled. Use Clear test data to remove remaining files."
       : String(e);
     report.status = controller.signal.aborted ? "PARTIAL" : "FAIL";
     notice(report.error);
@@ -378,8 +378,8 @@ $("clean").onclick = async () => {
   const errors = results.filter((x) => x.status === "rejected");
   notice(
     errors.length
-      ? "Opruimen onvolledig. " + errors.map((x) => String(x.reason)).join(" ")
-      : "Tijdelijke bestanden gewist. Rapporten blijven in dit tabblad.",
+      ? "Cleanup incomplete. " + errors.map((x) => String(x.reason)).join(" ")
+      : "Temporary files cleared. Reports remain in this tab.",
   );
   start.disabled = false;
   field("clean").disabled = false;
@@ -401,11 +401,11 @@ field("file").onchange = async () => {
   const file = field("file").files?.[0];
   if (!file) return;
   try {
-    if (file.size > 8 * Mi) throw Error("Rapport groter dan 8 MiB.");
+    if (file.size > 8 * Mi) throw Error("Report exceeds 8 MiB.");
     reports.unshift(parse(await file.text()));
     reports.splice(10);
     refresh();
-    notice("Rapport toegevoegd.");
+    notice("Report added.");
   } catch (e) {
     notice(String(e));
   }
@@ -456,17 +456,17 @@ async function init() {
     $<HTMLSelectElement>("pattern").add(
       new Option(
         [
-          "Lezen en schrijven",
-          "Lezen",
-          "Schrijven",
-          "Willekeurig",
-          "Gelijktijdig",
+          "Read and write",
+          "Read",
+          "Write",
+          "Random",
+          "Concurrent",
           "Cache",
-          "Gemengd",
-          "Bestandsbeheer",
-          "Bijwerken",
+          "Mixed",
+          "File management",
+          "Update",
           "Buffers",
-          "Overdracht",
+          "Transfer",
         ][i],
         p,
       ),
@@ -480,15 +480,14 @@ async function init() {
   });
   for (const line of [
     navigator.userAgent,
-    navigator.hardwareConcurrency + " logische processors",
-    "Vrij quotum (schatting) · " +
-      (space?.quota ? fmt(space.quota - (space.usage ?? 0)) : "onbekend"),
+    navigator.hardwareConcurrency + " logical processors",
+    "Estimated free quota · " +
+      (space?.quota ? fmt(space.quota - (space.usage ?? 0)) : "unknown"),
     ...backends.map(
-      (b) =>
-        names[b] + " · " + (supported[b] ? "API gevonden" : "niet beschikbaar"),
+      (b) => names[b] + " · " + (supported[b] ? "API detected" : "unavailable"),
     ),
-    "Cross-origin isolatie · " + (crossOriginIsolated ? "ja" : "nee"),
-    "Revisie " + import.meta.env.REVISION,
+    "Cross-origin isolation · " + (crossOriginIsolated ? "yes" : "no"),
+    "Revision " + import.meta.env.REVISION,
   ]) {
     const p = document.createElement("p");
     p.textContent = line;
@@ -498,6 +497,4 @@ async function init() {
   choose(0);
   start.disabled = false;
 }
-init().catch((e) =>
-  notice("Detectie mislukt. Herlaad de pagina. " + String(e)),
-);
+init().catch((e) => notice("Detection failed. Reload the page. " + String(e)));

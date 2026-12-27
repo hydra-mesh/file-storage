@@ -1,6 +1,5 @@
 {
   "name": "@hydra-mesh/file-storage",
-  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,15 +8,18 @@
     "check": "tsc --noEmit",
     "e2e": "playwright test",
     "build:lib": "vite build --config vite.library.mjs && tsc -p tsconfig.library.json",
-    "prepack": "npm run build:lib",
-    "lint": "prettier --check src/library/*.ts scripts/*-library.mjs vite.library.mjs tsconfig.library.json",
+    "lint": "prettier --check src/library/*.ts scripts/*-library.mjs scripts/docs.mjs scripts/release.mjs vite.library.mjs tsconfig.library.json",
     "test:consumer": "node scripts/consumer-library.mjs",
     "test:faults": "node scripts/fault-library.mjs",
-    "test:load": "node scripts/load-library.mjs"
+    "test:load": "node scripts/load-library.mjs",
+    "test:release": "node scripts/release.mjs",
+    "test:extended": "node scripts/consumer-library.mjs 47291 500 && node scripts/capabilities-library.mjs && node scripts/corrupt-library.mjs && node scripts/chaos-library.mjs 47291 1000 && node scripts/fault-library.mjs",
+    "test:live": "node scripts/live.mjs",
+    "test:docs": "node scripts/docs.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@hydra-mesh/brand": "https://codeload.github.com/hydra-mesh/brand/tar.gz/b229e93b1b0d4abc189ca8d7bb0b669104193e28",
+    "@hydra-mesh/brand": "https://codeload.github.com/hydra-mesh/brand/tar.gz/2b4ed6146c396d471e48ac2e19c3777df293dff2",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "fast-check": "^5.0.1",
@@ -28,9 +30,9 @@
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Versioned browser file storage with IndexedDB, OPFS and external providers",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "exports": {
     ".": {
       "types": "./lib/index.d.ts",
@@ -43,8 +45,24 @@
     "lib/index.d.ts",
     "lib/contract.d.ts",
     "THIRD_PARTY.md",
-    "src/library/README.md"
+    "src/library/README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "sideEffects": false,
-  "repository": "github:hydra-mesh/file-storage"
+  "repository": "github:hydra-mesh/file-storage",
+  "author": "Sander van Damme",
+  "homepage": "https://hydra-mesh.github.io/file-storage/",
+  "bugs": "https://github.com/hydra-mesh/file-storage/issues",
+  "keywords": [
+    "opfs",
+    "indexeddb",
+    "browser",
+    "file-storage",
+    "streams"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

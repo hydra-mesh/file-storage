@@ -35,7 +35,7 @@ base(
     if (!accessible)
       expect(await page.locator("#use-opfs").isChecked()).toBe(false);
     await page.locator("#start").click();
-    await expect(page.locator("#status")).toContainText("Klaar");
+    await expect(page.locator("#status")).toContainText("Done");
     await expect(page.locator("tbody tr")).toHaveCount(
       2 * (await page.locator("#choices input:checked").count()),
     );
@@ -66,7 +66,7 @@ test("keyboard, integrity, local report, import, isolation and cleanup", async (
   const start = page.locator("#start");
   await start.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#status")).toContainText("Klaar");
+  await expect(page.locator("#status")).toContainText("Done");
   const selected = await page.locator("#choices input:checked").count();
   const winKit =
     process.platform === "win32" && test.info().project.name === "webkit";
@@ -94,12 +94,12 @@ test("keyboard, integrity, local report, import, isolation and cleanup", async (
   await expect(page.locator("#status")).toContainText(/Error/);
   await page.locator("#file").setInputFiles(file);
   await expect(page.locator("article")).toHaveCount(2);
-  await page.getByLabel("Maatstaf in grafiek").selectOption("p95Ms");
+  await page.getByLabel("Chart metric").selectOption("p95Ms");
   await expect(page.locator(".series")).toHaveCount(2 * selected);
-  await page.getByLabel("Proef in grafiek").selectOption("read");
+  await page.getByLabel("Chart operation").selectOption("read");
   await expect(page.locator(".series")).toHaveCount(2 * selected);
   await page.locator("#clean").click();
-  await expect(page.locator("#status")).toContainText("gewist");
+  await expect(page.locator("#status")).toContainText("cleared");
   expect(
     await page.evaluate(
       async () => await (await caches.match("/sentinel"))?.text(),
@@ -141,7 +141,7 @@ test("layout, accessibility and reduced motion", async ({
 test("large guard, cancellation, recovery and another successful run", async ({
   page,
 }) => {
-  await page.getByText("Grote bestanden", { exact: true }).first().click();
+  await page.getByText("Large files", { exact: true }).first().click();
   const dialog = page.waitForEvent("dialog");
   const click = page.locator("#start").click();
   await (await dialog).dismiss();
@@ -150,14 +150,14 @@ test("large guard, cancellation, recovery and another successful run", async ({
   await page.locator("#suites button").nth(1).click();
   await page.locator("#start").click();
   await page.locator("#start").click();
-  await expect(page.locator("#status")).toContainText("Geannuleerd");
+  await expect(page.locator("#status")).toContainText("Cancelled");
   await page.locator("#suites button").nth(6).click();
   await page.locator("#start").click();
   if ((await page.locator("#use-opfs").getAttribute("disabled")) !== null) {
     await expect(page.locator("#status")).toContainText("BLOCKED");
     return;
   }
-  await expect(page.locator("#status")).toContainText("Klaar", {
+  await expect(page.locator("#status")).toContainText("Done", {
     timeout: process.platform === "win32" ? 60000 : 30000,
   });
   await expect(page.locator("article").first().locator("tbody tr")).toHaveCount(
@@ -197,7 +197,7 @@ test("offline after load, concurrent tabs and reload", async ({
   await page.reload();
   await expect(page.locator("#use-memory")).toBeChecked();
   await page.locator("#start").click();
-  await expect(page.locator("#status")).toContainText("Klaar");
+  await expect(page.locator("#status")).toContainText("Done");
   await browserContext.setOffline(true);
   try {
     await page.locator("#suites button").nth(6).click();
@@ -206,7 +206,7 @@ test("offline after load, concurrent tabs and reload", async ({
       await expect(page.locator("#status")).toContainText("BLOCKED");
       return;
     }
-    await expect(page.locator("#status")).toContainText("Klaar", {
+    await expect(page.locator("#status")).toContainText("Done", {
       timeout: process.platform === "win32" ? 60000 : 30000,
     });
   } finally {

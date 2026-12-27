@@ -1,6 +1,8 @@
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../../README.md).
+
 # Browserprofielen, workers en terugnavigatie
 
-[De proef](matrix-library.mjs) serveert de gebouwde ESM-library via een tijdelijke HTTP-server op 127.0.0.1. Iedere rij krijgt een eigen leeg browserprofiel en synthetische gegevens. Een persistent profiel heeft een tijdelijke profielmap, een vluchtig profiel gebruikt een nieuwe Playwright-context. Beide worden na de rij gesloten. De proef doet geen uitspraak over privévensters van andere browsers.
+[De proef](../../../scripts/matrix-library.mjs) serveert de gebouwde ESM-library via een tijdelijke HTTP-server op 127.0.0.1. Iedere rij krijgt een eigen leeg browserprofiel en synthetische gegevens. Een persistent profiel heeft een tijdelijke profielmap, een vluchtig profiel gebruikt een nieuwe Playwright-context. Beide worden na de rij gesloten. De proef doet geen uitspraak over privévensters van andere browsers.
 
 ## Uitvoeren
 
@@ -25,7 +27,7 @@ Het argument is het uitvoerbestand en wordt overschreven. De JSON bevat de Git-r
 
 ## Resultaten op Linux
 
-[Gemeten op 97ce1bb](../results/matrix-library.json) met dezelfde bundel als de herstelproef. **11 geslaagd, 2 geblokkeerd, 0 mislukt.** De speciale Chromium-rij gaf `bfcache: true` en de oude instantie las de nieuwe versie. De andere geslaagde rijen kwamen via een gewone navigatie terug.
+[Gemeten op 97ce1bb](../../../results/matrix-library.json) met dezelfde bundel als de herstelproef. **11 geslaagd, 2 geblokkeerd, 0 mislukt.** De speciale Chromium-rij gaf `bfcache: true` en de oude instantie las de nieuwe versie. De andere geslaagde rijen kwamen via een gewone navigatie terug.
 
 | Browser en omgeving | Persistent | Vluchtig |
 | --- | --- | --- |

@@ -5,5 +5,10 @@ playwright-report/
 *.local
 results/local/
 desktop.json
-lib/
 *.tgz
+release/
+heap.jsonl
+# Only the package entry points belong in version control.
+lib/*.d.ts
+!lib/contract.d.ts
+!lib/index.d.ts

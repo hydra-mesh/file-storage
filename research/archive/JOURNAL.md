@@ -1,3 +1,5 @@
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../README.md).
+
 # Onderzoekslog
 
 - Start 7d9c990. Alleen een titel, geen tests, builds, implementatie, bugfixhistorie of gemelde mislukte runs. Pages stond op workflow. Opdracht beperkt tot fase 1.

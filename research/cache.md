@@ -1,3 +1,5 @@
+> Historical research in Dutch. See the [current guide](../README.md).
+
 # Wat moet zich aanpassen?
 
 **Houd drie beslissingen los.** Plaatsing kiest de duurzame kopie. Caching kiest welke gelezen bytes in RAM blijven. Voorlezen bepaalt welke nog niet gevraagde bytes de app alvast leest. Een winst bij warme reads bewijst geen voordeel van verplaatsing tussen databases.

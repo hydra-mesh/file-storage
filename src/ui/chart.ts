@@ -2,12 +2,12 @@ import type { Report } from "./report";
 import type { Row } from "../core";
 type Point = { name: string; value: number; status: string };
 const metrics = [
-  ["medianMs", "Mediaan (ms)"],
+  ["medianMs", "Median (ms)"],
   ["p95Ms", "p95 (ms)"],
   ["p99Ms", "p99 (ms)"],
-  ["mbps", "Doorvoer (MB/s)"],
-  ["hitRate", "Cachetreffers (%)"],
-  ["uiP95Ms", "p95 voor assets (ms)"],
+  ["mbps", "Throughput (MB/s)"],
+  ["hitRate", "Cache hits (%)"],
+  ["uiP95Ms", "Asset p95 (ms)"],
 ] as const;
 type Metric = (typeof metrics)[number][0];
 
@@ -39,10 +39,10 @@ export function chart(reports: Report[], area: HTMLElement) {
   const panel = document.createElement("section");
   panel.className = "chart";
   const choose = document.createElement("select");
-  choose.setAttribute("aria-label", "Proef in grafiek");
+  choose.setAttribute("aria-label", "Chart operation");
   for (const name of operations) choose.add(new Option(name, name));
   const metric = document.createElement("select");
-  metric.setAttribute("aria-label", "Maatstaf in grafiek");
+  metric.setAttribute("aria-label", "Chart metric");
   const bars = document.createElement("div");
   function draw() {
     bars.replaceChildren();
@@ -71,14 +71,14 @@ export function chart(reports: Report[], area: HTMLElement) {
       bar.style.width = (peak ? (100 * point.value) / peak : 0) + "%";
       track.append(bar);
       const value = document.createElement("b");
-      value.textContent = point.value.toLocaleString("nl-NL", {
+      value.textContent = point.value.toLocaleString("en-US", {
         maximumFractionDigits: 3,
       });
       line.append(label, track, value);
       bars.append(line);
     }
     if (!points.length)
-      bars.textContent = "Geen meetbare waarden. Bekijk de status per proef.";
+      bars.textContent = "No measurements available. Check each test status.";
   }
   function options() {
     metric.replaceChildren();
@@ -98,7 +98,7 @@ export function chart(reports: Report[], area: HTMLElement) {
   if (reports.length > 1) {
     const note = document.createElement("p");
     note.textContent =
-      "Controleer per rapport of bestandsgrootte, blokken en herhalingen overeenkomen.";
+      "Check that file size, block size and repetitions match across reports.";
     panel.append(note);
   }
   area.append(panel);

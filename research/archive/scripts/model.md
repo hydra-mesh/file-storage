@@ -1,6 +1,8 @@
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../../README.md).
+
 # GGUF-bereiken, sessiebestanden en verplaatsing
 
-[model.mjs](model.mjs) bouwt [model.worker.ts](model.worker.ts) in het geheugen. Voer de proef na `npm ci` en installatie van de Playwright-engines uit vanaf de projectroot. Gebruik een nieuwe uitvoernaam per experiment. De runner voegt regels toe en bewaart ook mislukte proeven. Start geen andere prestatietest tegelijk.
+[model.mjs](../../../scripts/model.mjs) bouwt [model.worker.ts](../../../scripts/model.worker.ts) in het geheugen. Voer de proef na `npm ci` en installatie van de Playwright-engines uit vanaf de projectroot. Gebruik een nieuwe uitvoernaam per experiment. De runner voegt regels toe en bewaart ook mislukte proeven. Start geen andere prestatietest tegelijk.
 
 ```sh
 node scripts/model.mjs chromium,firefox,webkit results/model.jsonl

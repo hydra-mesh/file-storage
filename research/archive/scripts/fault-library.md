@@ -1,3 +1,5 @@
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../../README.md).
+
 # Herstel van de gebouwde library
 
 Voer deze proef uit op een geïsoleerde Linux-testmachine met Node 24, vanuit de projectroot. Gebruik na `npm ci` de volgende opdrachten.
@@ -8,7 +10,7 @@ npm run build:lib
 node scripts/fault-library.mjs > results/fault.local
 ```
 
-[De runner](fault-library.mjs) importeert `lib/index.js` in Chromium vanuit een onderschepte localhost-pagina. De uitvoer bevat commit, bundelhash, browserversie en resultaten per proef. Een fout beëindigt de opdracht met een niet-nul exitcode. Tijdelijke profielen bevatten uitsluitend synthetische gegevens. De harde stop gebruikt headless Chromium zonder sandbox, beëindigt uitsluitend het zelf gestarte proces en wordt buiten Linux overgeslagen.
+[De runner](../../../scripts/fault-library.mjs) importeert `lib/index.js` in Chromium vanuit een onderschepte localhost-pagina. De uitvoer bevat commit, bundelhash, browserversie en resultaten per proef. Een fout beëindigt de opdracht met een niet-nul exitcode. Tijdelijke profielen bevatten uitsluitend synthetische gegevens. De harde stop gebruikt headless Chromium zonder sandbox, beëindigt uitsluitend het zelf gestarte proces en wordt buiten Linux overgeslagen.
 
 ## Wat moet de gebruiker na de storing terugzien?
 
@@ -23,7 +25,7 @@ Alle bevestigde testbestanden bestaan uit 524.288 bytes met één herkenbare waa
 | Bestand beschadigd | Kort het OPFS-bestand in of verwijder het | `CORRUPT`. Expliciet vervangen lukt daarna |
 | Processtop | Stuur SIGKILL na de eerste write, na OPFS-close of direct na bevestiging van save | Bij herstart respectievelijk oud, oud en nieuw. Eén fysiek bestand na herstel. Nieuwe vervanging lukt |
 
-De test voor parallelle lezers is geïnspireerd op [Transformers.js #1544](https://github.com/huggingface/transformers.js/issues/1544) en die voor onbehandelde afwijzingen op [idb #320](https://github.com/jakearchibald/idb/issues/320). Zie [verdere foutgeschiedenis](../research/library-risks.md). Voor quota gebruiken we kleine blokken omdat de browser bij grote blokken ook een onderbroken dataverbinding kan melden. Een processtop simuleert geen stroomuitval. Beschadiging met gelijke lengte vereist een afzonderlijke inhoudscontrole.
+De test voor parallelle lezers is geïnspireerd op [Transformers.js #1544](https://github.com/huggingface/transformers.js/issues/1544) en die voor onbehandelde afwijzingen op [idb #320](https://github.com/jakearchibald/idb/issues/320). Zie [verdere foutgeschiedenis](../../library-risks.md). Voor quota gebruiken we kleine blokken omdat de browser bij grote blokken ook een onderbroken dataverbinding kan melden. Een processtop simuleert geen stroomuitval. Beschadiging met gelijke lengte vereist een afzonderlijke inhoudscontrole.
 
 ## Twee gereproduceerde regressies op Chromium 161.0.8219.4 onder Linux
 

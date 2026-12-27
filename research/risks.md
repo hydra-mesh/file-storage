@@ -1,3 +1,5 @@
+> Historical research in Dutch. See the [current guide](../README.md).
+
 # Van foutmelding naar opslagproef
 
 Een upstreammelding wijst op een aanname die toetsing verdient. De oorspronkelijke programma’s en apparaten kunnen verschillen van het lab. Een gesloten ticket geldt niet als bewijs dat een specifieke versie gerepareerd is. Onderstaande uitspraken betreffen de genoemde Hydra-proef. De [herstelmatrix en herhaalcommando’s](../src/recovery/README.md) horen bij [de ruwe waarnemingen](../src/recovery/results.json).

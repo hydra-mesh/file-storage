@@ -1,6 +1,8 @@
+> Historical record in Dutch. Paths in commands refer to the original checkout. See the [current guide](../../../README.md).
+
 # Beschadiging van catalogus, hersteljournaal en inhoud
 
-De [runner](corrupt-library.mjs) gebruikt het gebouwde pakket en injecteert afwijkingen van buitenaf. Iedere engine draait in een apart tijdelijk browserprofiel, iedere proef in een eigen namespace. Playwright onderschept alle verzoeken van de testpagina. De fixture bestaat uit synthetische bytes. Gebruik dit uitsluitend in die wegwerpprofielen.
+De [runner](../../../scripts/corrupt-library.mjs) gebruikt het gebouwde pakket en injecteert afwijkingen van buitenaf. Iedere engine draait in een apart tijdelijk browserprofiel, iedere proef in een eigen namespace. Playwright onderschept alle verzoeken van de testpagina. De fixture bestaat uit synthetische bytes. Gebruik dit uitsluitend in die wegwerpprofielen.
 
 Voer na `npm ci` de volgende opdrachten uit vanaf de projectroot. De installatie van browserafhankelijkheden kan beheerdersrechten vragen.
 

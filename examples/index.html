@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
   <meta charset="utf-8" />
-  <title>Hydra Mesh · consumentproef</title>
-  <h1>Consumentproef met synthetische gegevens in RAM</h1>
-  <output id="result">Bezig…</output>
+  <title>Hydra Mesh · adapter example</title>
+  <h1>Adapter example with synthetic data in memory</h1>
+  <output id="result">Working…</output>
   <script type="module">
     import { readGreeting } from "./consumer.js";
     import { checkWorker } from "./consumer.ts";
@@ -21,9 +21,9 @@
             r.samples.some((s) => s.bytes !== 4097),
         )
       )
-        throw Error("Onverwachte uitvoer");
+        throw Error("Unexpected output");
       output.textContent =
-        name + " · JavaScript-leesproef en TypeScript-worker geslaagd.";
+        name + " · JavaScript read and TypeScript worker passed.";
       output.dataset.status = "PASS";
     } catch (error) {
       output.textContent = String(error);

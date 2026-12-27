@@ -1,15 +1,14 @@
-# Onderzoek naar lokale bestandsopslag
+# Research archive
 
-**Eerste selectie.** Gebruik voor de proef twee rechtstreekse OPFS-paden, een blokindeling in IndexedDB met en zonder `idb`, de Cache API voor complete responses en RAM als bovengrens voor dezelfde blokindeling. Toets afzonderlijk of een generatiewijzer in IndexedDB een onderbroken OPFS-vervanging kan opvangen. De kosten van een transactie per blok horen bij de gekozen proefopzet. Ze zijn geen ondergrens voor IndexedDB.
+Use the [current library](../src/library/README.md) for application development. The original findings and early test reports below are preserved in Dutch so that measurements, counterexamples and their context remain together. Relative paths in shell examples refer to their original checkout. The release API supersedes the proposed contract.
 
-| Vraag | Onderbouwing |
+| Question | Historical evidence |
 | --- | --- |
-| Waarop kunnen we per browser rekenen? | [API’s, compatibiliteitsgegevens en quota](browser.md) |
-| Wat levert een bestaande library op? | [Broninspectie, bundelgroottes, rechten en onderhoud](libraries.md) |
-| Welke consumer heeft welk toegangspad nodig? | [Hydra-revisies, externe projecten en integratievoorstel](integration.md) |
-| Hoe kiezen we tussen cachen en verplaatsen? | [Werkset, algoritmen en beslisproef](cache.md) |
-| Wat kan er misgaan? | [Eerdere fouten en afgeleide proeven](risks.md) |
+| What did the prototype compare? | [Phase 1 report](archive/REPORT.md), [proposed API](archive/API.md), [journal](archive/JOURNAL.md) |
+| What browser and library options were considered? | [Browser behavior](browser.md), [libraries](libraries.md), [cache policy](cache.md) |
+| Which runtimes own models? | [Integration](integration.md), [providers](providers.md) |
+| What failed? | [Risks](risks.md), [library regressions](library-risks.md), [review](review.md) |
+| How did the prototype work? | [Core](archive/src/core/README.md), [recovery](archive/src/recovery/README.md), [adapter examples](archive/examples/README.md) |
+| How were results collected? | [Commands](archive/results/README.md), [test matrix](archive/tests/README.md), [0.1](archive/tests/library.md), [0.2](archive/tests/deep.md), [individual protocols](archive/scripts/) |
 
-Dit zijn **brongegevens en hypothesen**. Versienummers van browsers komen uit compatibiliteitsdocumentatie. Cijfers uit andere projecten blijven bij hun oorspronkelijke opstelling. Gebruik de [eigen resultaten](../results/) voor uitspraken over de gemeten machine. `PASS` vereist dat de concrete proef is uitgevoerd en het vooraf gekozen criterium haalt. Een werkende API of een gesloten melding volstaat daarvoor niet.
-
-De [opdracht voor library-review](https://github.com/hydra-mesh/prompts/blob/d5e3438c6100887470a2d4c51dbc92859900eade/library-review/README.md) stuurt de keuze van risico’s. Voor fase 1 zijn de gebouwde benchmark en zijn worker de consumer. De productiebibliotheek en haar npm-contract wachten op het architectuurbesluit.
+The current [test guide](../docs/testing.md) distinguishes package tests from historical measurements. See the [decision](../DECISIONS.md) for the placement rule that shipped.

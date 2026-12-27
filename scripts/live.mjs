@@ -51,7 +51,7 @@ try {
   }
   await page.locator("#clean").click();
   await page.waitForFunction(() =>
-    document.querySelector("#status").textContent.includes("gewist"),
+    document.querySelector("#status").textContent.includes("cleared"),
   );
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
