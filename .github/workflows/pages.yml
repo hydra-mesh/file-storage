@@ -35,6 +35,7 @@ jobs:
       - run: node scripts/analyse.mjs && git diff --exit-code results/TABLES.md
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run e2e
+      - run: node tests/android-reload.mjs
       - name: Test the actual release tarball
         run: |
           export HYDRA_TARBALL="$(echo release/*.tgz)"

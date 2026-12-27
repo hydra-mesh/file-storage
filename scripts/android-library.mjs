@@ -13,6 +13,13 @@ const url = "http://127.0.0.1:" + port + "/";
 console.log(adb("shell", "getprop", "ro.build.fingerprint"));
 console.log(adb("shell", "pm", "list", "packages", "chrome"));
 const html = `<!doctype html><title>Hydra device test</title><script type=module>
+// Chrome can replace its initial document during onboarding. No storage
+// operation may start until this document has remained visible for 6 s.
+let visibleSince=performance.now();
+document.addEventListener("visibilitychange",()=>{visibleSince=performance.now()});
+while(document.hidden || performance.now()-visibleSince<6000){
+ await new Promise(resolve=>setTimeout(resolve,250));
+}
 const visit=await (await fetch('/visit',{method:'POST'})).text();
 let info={ua:navigator.userAgent,visit,round:0};
 try {
