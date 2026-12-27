@@ -83,7 +83,14 @@ try {
   launch();
   for (let i = 0; i < 48 && (!result || completed.size < visits); i++) {
     await delay(2500);
-    if (!result && i % 4 === 2) {
+    // First-run Chrome dialogs can consume the initial VIEW intent.
+    // Once any document has registered, never retry or hide its result.
+    if (visits > 0) continue;
+    if (i === 7 || i === 19) {
+      console.log("No test document yet. Retrying loopback navigation.");
+      launch();
+    }
+    if (i % 4 === 2) {
       try {
         adb("shell", "uiautomator", "dump", "/sdcard/test.xml");
         const nodes = adb("shell", "cat", "/sdcard/test.xml").split("<node ");
@@ -113,6 +120,7 @@ try {
     }
   }
   console.log("HYDRA_ANDROID", JSON.stringify(result));
+  assert.ok(visits, "Chrome never opened the local test document");
   assert.equal(result?.status, "PASS");
   assert.equal(completed.size, visits);
   assert.equal(result.round, 3);

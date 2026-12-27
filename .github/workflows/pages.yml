@@ -25,6 +25,11 @@ jobs:
       - run: npm run test:release
       - run: npm test
       - run: npm run lint
+      - name: Check missed Android navigation and error propagation
+        run: |
+          node tests/android-navigation.mjs normal
+          node tests/android-navigation.mjs lost
+          node tests/android-navigation.mjs fail
       - run: node scripts/threshold-report.mjs | diff - results/THRESHOLD.md
       - run: node scripts/check-results.mjs
       - run: node scripts/analyse.mjs && git diff --exit-code results/TABLES.md
